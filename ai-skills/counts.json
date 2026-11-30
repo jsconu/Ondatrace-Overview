@@ -5,12 +5,12 @@
     "agensiUses": null
   },
   "coach": {
-    "count": 4,
+    "count": 5,
     "label": "downloads",
     "agensiUses": null
   },
   "total": {
-    "count": 219,
+    "count": 220,
     "label": "Total downloads"
   }
 }
