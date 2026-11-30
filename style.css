@@ -1167,3 +1167,14 @@ main a:not(.btn):not(.card-link):not(.tpl-preview) { color: var(--accent-ink); t
 .celestial-agent .hn-hub { fill: #0f766e; }
 .celestial-agent .hn-hub-ring { stroke: #d4c79d; }
 .celestial-agent .helm-card figcaption { color: #d6e8df; }
+
+/* Keep the capability label visible while comparing products on a narrow screen. */
+.compare-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: .75rem; }
+.compare-table { width: 100%; min-width: 44rem; border-spacing: 0; text-align: left; }
+.compare-table th, .compare-table td { padding: .8rem; vertical-align: top; border-bottom: 1px solid var(--border); }
+.compare-table tr:last-child td, .compare-table tbody tr:last-child th { border-bottom: 0; }
+.compare-table tr > :first-child { position: sticky; left: 0; width: 21%; background: var(--bg); }
+.compare-table tr > :nth-child(2) { background: var(--accent-ink-bg); }
+.compare-table thead { background: var(--bg-alt); }
+.compare-check { color: var(--accent-ink); font-weight: 700; }
+#compare details summary { cursor: pointer; }
