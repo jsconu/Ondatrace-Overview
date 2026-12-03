@@ -101,6 +101,10 @@
     }
     .skill-cards .hero-ctas :is(.btn-primary, .btn-wide) { grid-column: 1 / -1; }
     .skill-cards { align-items: start; }
+    @media (min-width: 761px) {
+      .skill-cards #pmo-skills, .skill-cards #career-coach { grid-column: 1; }
+      .skill-cards #ondatrace { grid-column: 2; grid-row: 1 / span 2; }
+    }
     @media (max-width: 420px) {
       .skill-cards .hero-ctas { grid-template-columns: 1fr; }
     }
