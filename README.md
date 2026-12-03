@@ -4,7 +4,7 @@
 
 [Try the fictional demo](https://ondatrace.com/try/) · [Design decisions](https://ondatrace.com/agent/#decisions) · [How I build with AI](AI_COLLABORATION.md)
 
-**Status:** Private working prototype under active development, with design-partner validation as the next step. The demo illustrates intended workflows using fictional initiatives; it does not establish customer adoption, production reliability, or measured time savings.
+**Status:** Ondatrace Delivery Agents are open source and the hosted app is open for sign-up at app.ondatrace.com. The demo illustrates intended workflows using fictional initiatives; it does not establish customer adoption, production reliability, or measured time savings.
 
 Ondatrace starts with the messy systems where work already happens, organizes what they collectively say, and surfaces the few things across projects that deserve management attention.
 
@@ -136,7 +136,7 @@ See [AI_COLLABORATION.md](AI_COLLABORATION.md).
 
 ## Status
 
-Ondatrace is a private working prototype under active development, with design-partner validation as the next step. Implemented prototype capabilities and the fictional demo should be distinguished from results validated in customer environments.
+Ondatrace Delivery Agents are open source ([jsconu/ondatrace-delivery-agents](https://github.com/jsconu/ondatrace-delivery-agents)), and the hosted app is open for sign-up. Implemented prototype capabilities and the fictional demo should be distinguished from results validated in customer environments.
 
 ## Maintaining the site
 
