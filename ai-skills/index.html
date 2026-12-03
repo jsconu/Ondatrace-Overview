@@ -100,17 +100,27 @@
       line-height: 1.3;
     }
     .skill-cards .hero-ctas :is(.btn-primary, .btn-wide) { grid-column: 1 / -1; }
-    @media (min-width: 761px) {
-      .skill-cards .hub-product {
-        display: grid;
-        grid-row: span 7;
-        grid-template-rows: subgrid;
-        row-gap: inherit;
-      }
-    }
+    .skill-cards { align-items: start; }
     @media (max-width: 420px) {
       .skill-cards .hero-ctas { grid-template-columns: 1fr; }
     }
+    .skill-cards .hub-product > .skill-title { align-self: start; }
+    .skill-cards .hub-product .hero-ctas { margin-top: 4px; }
+    .card-more { border-top: 1px solid var(--border); padding-top: .9rem; }
+    .card-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-ink); }
+    .card-more summary::-webkit-details-marker { display: none; }
+    .card-more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+    .card-more[open] summary::before { transform: rotate(45deg); }
+    .card-more summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+    .card-more-body { display: grid; gap: 12px; margin-top: 12px; }
+    .ways .card { display: flex; flex-direction: column; gap: 10px; }
+    .ways .card .btn { margin-top: auto; align-self: flex-start; }
+    .ways h3 { margin: 0; }
+    .way-tag { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+    .ways dl { margin: 0 0 8px; display: grid; gap: 2px; }
+    .ways dt { font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+    .ways dd { margin: 0; color: var(--ink); line-height: 1.45; }
+    .ways .way-featured { border-color: var(--accent-ink); }
   </style>
 </head>
 <body>
@@ -146,7 +156,11 @@
           <article class="hub-product" id="pmo-skills">
             <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span>For you</span></p>
             <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h6"/><path d="M8 8h6M8 11.5h3.5"/><circle cx="16" cy="15" r="3.6"/><path d="m18.6 17.6 2.4 2.4"/></svg></span>PMO Skills</h2>
-            <p>Free, open-source skills you add to the AI assistant you already use. Hand it a status report, a meeting, or a plan and get a sharper answer right now. Each skill works inside one conversation and keeps no shared record.</p>
+            <p>Free, open-source skills that give the AI assistant you already use a sharper answer, right now.</p>
+            <details class="card-more">
+              <summary>See how it works</summary>
+              <div class="card-more-body">
+              <p>Hand it a status report, a meeting, or a plan. Each skill works inside one conversation and keeps no shared record.</p>
             <p><strong>Try it:</strong> Ask your assistant whether a release slip affects your launch. It can check the project tools you already connected. You can also share a file or paste an excerpt.</p>
             <figure class="viz viz-solo" aria-label="PMO Skills: you share one document, the skill applies a method, and you get an answer in that conversation">
               <div class="viz-step"><span class="viz-k">You share</span>This week’s status report</div>
@@ -156,6 +170,8 @@
               <div class="viz-step viz-out"><span class="viz-k">You get</span>“Green” isn’t backed by the plan</div>
               <figcaption>One person · one conversation · nothing shared</figcaption>
             </figure>
+              </div>
+            </details>
             <p class="skill-count"><strong><span id="pmo-downloads">219</span></strong> <small>downloads</small></p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" aria-label="Download PMO Skills ZIP from GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
@@ -168,7 +184,11 @@
             <span id="delivery-agents" aria-hidden="true"></span>
             <p class="audience"><svg viewBox="0 0 56 24" aria-hidden="true" focusable="false"><circle cx="28" cy="7" r="3.2"/><path d="M21.5 21v-1.2a6.5 6.5 0 0 1 13 0V21"/><circle cx="15" cy="9.5" r="2.6"/><path d="M9.6 21v-.9a5.4 5.4 0 0 1 9-4"/><circle cx="41" cy="9.5" r="2.6"/><path d="M46.4 21v-.9a5.4 5.4 0 0 0-9-4"/></svg><span>For your team</span></p>
             <h2 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.4"/><rect x="9" y="9" width="6" height="6" rx="1.6"/><circle cx="12" cy="3" r="1.7"/><circle cx="19.8" cy="16.5" r="1.7"/><circle cx="4.2" cy="16.5" r="1.7"/><path d="M12 4.7V9M18.3 15.6 15 13.7M5.7 15.6 9 13.7"/></svg></span>Ondatrace Delivery Agents</h2>
-            <p>A shared brain for your team’s deadlines. Updates from the tools your team already connects to its assistant build one memory of every commitment, decision, and dependency. The agents read across it to find hidden risks no single person can see, like a slip in Slack that the plan in Jira hasn’t caught up with. Then the whole team works from the same evidence.</p>
+            <p>A shared brain for your team’s deadlines that finds the hidden risks no single person can see.</p>
+            <details class="card-more">
+              <summary>See how it works</summary>
+              <div class="card-more-body">
+              <p>Updates from the tools your team already connects to its assistant build one memory of every commitment, decision, and dependency. The agents read across it to catch things like a slip in Slack that the plan in Jira hasn’t caught up with. Then the whole team works from the same evidence.</p>
             <p><strong>Try it:</strong> See how a late dependency affects a customer promise and what the team can still do.</p>
             <figure class="viz viz-team" aria-label="Delivery Agents: updates from Jira, Slack, email and meetings go into a shared team memory, agents connect them and flag a hidden risk that the whole team sees">
               <ul class="viz-sources" aria-label="Updates from your tools"><li>Jira</li><li>Slack</li><li>Email</li><li>Meetings</li></ul>
@@ -180,18 +200,25 @@
               <div class="viz-alert"><span class="viz-k">Hidden risk found</span>A vendor slipped two weeks in Slack. The May 14 launch in Jira still says green.</div>
               <p class="viz-team-note"><span class="viz-avatars" aria-hidden="true"><i>PM</i><i>EN</i><i>CX</i></span>The whole team sees the same flag and the evidence</p>
             </figure>
-            <p class="skill-status">Open-source release in preparation</p>
+              </div>
+            </details>
+            <p class="skill-status">Hosted or self-hosted · <a href="#ways-to-get-it">compare</a> · open source (AGPL-3.0)</p>
             <div class="hero-ctas">
                <a class="btn btn-primary" href="../try/">Try the team demo</a>
                <a class="btn btn-ghost" href="../claude/">Set up Claude connector</a>
                <a class="btn btn-ghost" href="../thesis/" aria-label="How Ondatrace works">How it works</a>
-               <a class="btn btn-ghost btn-wide" href="https://registry.modelcontextprotocol.io/?q=com.ondatrace" aria-label="View Ondatrace on the official MCP Registry"><svg class="btn-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 11.8 3.7a2.8 2.8 0 0 1 4 4L9.4 14.1"/><path d="M9.5 13.9 16 7.4a2.8 2.8 0 0 1 4 4l-6.3 6.3a1 1 0 0 0 0 1.4l1.1 1.1"/><path d="M14 5.6 7.7 11.9a2.8 2.8 0 0 0 4 4l6.3-6.3"/></g></svg>View on MCP Registry</a>
+               <a class="btn btn-ghost" href="https://github.com/jsconu/ondatrace-delivery-agents" aria-label="View Ondatrace Delivery Agents on GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a>
+               <a class="btn btn-ghost" href="https://registry.modelcontextprotocol.io/?q=com.ondatrace" aria-label="View Ondatrace on the official MCP Registry"><svg class="btn-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 11.8 3.7a2.8 2.8 0 0 1 4 4L9.4 14.1"/><path d="M9.5 13.9 16 7.4a2.8 2.8 0 0 1 4 4l-6.3 6.3a1 1 0 0 0 0 1.4l1.1 1.1"/><path d="M14 5.6 7.7 11.9a2.8 2.8 0 0 0 4 4l6.3-6.3"/></g></svg>MCP Registry</a>
              </div>
           </article>
           <article class="hub-product" id="career-coach">
             <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span>For you</span></p>
             <h2 class="skill-title"><span class="skill-icon skill-icon-coach"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20.5h18"/><path d="M5 20.5v-4h4v-4h4v-4h4"/><path d="M17 8.5v-6l4 1.75-4 1.75"/></svg></span>Personal Career Coach</h2>
-            <p>Build a coaching rubric for your role. Use email, chat, and meeting transcripts you select to see how you handled real situations and choose one behavior to practice.</p>
+            <p>A private coach that turns your real work into one behavior to practice.</p>
+            <details class="card-more">
+              <summary>See how it works</summary>
+              <div class="card-more-body">
+              <p>Build a coaching rubric for your role. Use email, chat, and meeting transcripts you select to see how you handled real situations.</p>
             <p><strong>Try it:</strong> Ask the coach to set up a private Friday dashboard. Automatic updates need an assistant that can schedule a review, read your chosen sources, and edit the dashboard.</p>
             <figure class="viz viz-solo" aria-label="Personal Career Coach: you choose your own messages, the coach compares them with your role rubric, and you get one behavior to practice">
               <div class="viz-step"><span class="viz-k">You choose</span>Emails, chats and meetings</div>
@@ -201,6 +228,8 @@
               <div class="viz-step viz-out"><span class="viz-k">You get</span>One behavior to practice</div>
               <figcaption>One person · private to you</figcaption>
             </figure>
+              </div>
+            </details>
             <p class="skill-count"><strong><span id="coach-downloads">5</span></strong> <small>downloads</small></p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="https://github.com/jsconu/personal-career-coach/releases/latest/download/personal-career-coach.zip" aria-label="Download Personal Career Coach ZIP from GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
@@ -209,6 +238,52 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ways-to-get-it" aria-labelledby="ways-heading">
+      <div class="wrap">
+        <h2 id="ways-heading">Three ways to get it</h2>
+        <p class="section-lede">Download skills for yourself, use the hosted agents with your team, or run the agents on your own servers.</p>
+        <div class="cards cards-3 ways">
+          <div class="card">
+            <p class="way-tag">For you</p>
+            <h3>Download PMO Skills</h3>
+            <dl>
+              <dt>What you do</dt><dd>Download the ZIP and add the skills to the AI assistant you already use.</dd>
+              <dt>Shared team memory</dt><dd>No. Each skill works inside one conversation.</dd>
+              <dt>Your data</dt><dd>Stays in your assistant’s conversation.</dd>
+              <dt>What you run</dt><dd>Nothing.</dd>
+              <dt>Cost</dt><dd>Free and open source.</dd>
+            </dl>
+            <a class="btn btn-primary" href="#pmo-skills">Get PMO Skills</a>
+          </div>
+          <div class="card way-featured">
+            <p class="way-tag">For your team</p>
+            <h3>Use the hosted Delivery Agents</h3>
+            <dl>
+              <dt>What you do</dt><dd>Sign in at app.ondatrace.com and add the Ondatrace connector in Claude.</dd>
+              <dt>Shared team memory</dt><dd>Yes.</dd>
+              <dt>Your data</dt><dd>Kept in Ondatrace’s hosted service, as described in our <a href="../privacy/">privacy notice</a>.</dd>
+              <dt>What you run</dt><dd>Nothing. Ondatrace handles updates, backups and security.</dd>
+              <dt>Cost</dt><dd>Start with a free one-project account.</dd>
+            </dl>
+            <a class="btn btn-primary" href="../claude/">Set up the Claude connector</a>
+          </div>
+          <div class="card">
+            <p class="way-tag">For your team, on your servers</p>
+            <h3>Self-host Delivery Agents</h3>
+            <dl>
+              <dt>What you do</dt><dd>Run the open-source app and a PostgreSQL database at your own HTTPS address.</dd>
+              <dt>Shared team memory</dt><dd>Yes.</dd>
+              <dt>Your data</dt><dd>Stays in your own database and servers.</dd>
+              <dt>What you run</dt><dd>Everything. You own updates, backups and security.</dd>
+              <dt>Cost</dt><dd>Free software (AGPL-3.0). You pay for your own hosting and AI usage.</dd>
+            </dl>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting">Self-hosting guide</a>
+          </div>
+        </div>
+        <p class="section-note">Not sure? Start with PMO Skills for yourself, or <a href="../try/">try the team demo</a>.</p>
       </div>
     </section>
   </main>
