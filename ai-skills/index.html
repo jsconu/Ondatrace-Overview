@@ -113,6 +113,14 @@
     .card-more[open] summary::before { transform: rotate(45deg); }
     .card-more summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
     .card-more-body { display: grid; gap: 12px; margin-top: 12px; }
+    .ways .card { display: flex; flex-direction: column; gap: 10px; }
+    .ways .card .btn { margin-top: auto; align-self: flex-start; }
+    .ways h3 { margin: 0; }
+    .way-tag { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+    .ways dl { margin: 0 0 8px; display: grid; gap: 2px; }
+    .ways dt { font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+    .ways dd { margin: 0; color: var(--ink); line-height: 1.45; }
+    .ways .way-featured { border-color: var(--accent-ink); }
   </style>
 </head>
 <body>
@@ -194,7 +202,7 @@
             </figure>
               </div>
             </details>
-            <p class="skill-status">Free and open source · AGPL-3.0</p>
+            <p class="skill-status">Hosted or self-hosted · <a href="#ways-to-get-it">compare</a> · open source (AGPL-3.0)</p>
             <div class="hero-ctas">
                <a class="btn btn-primary" href="../try/">Try the team demo</a>
                <a class="btn btn-ghost" href="../claude/">Set up Claude connector</a>
@@ -230,6 +238,52 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ways-to-get-it" aria-labelledby="ways-heading">
+      <div class="wrap">
+        <h2 id="ways-heading">Three ways to get it</h2>
+        <p class="section-lede">Download skills for yourself, use the hosted agents with your team, or run the agents on your own servers.</p>
+        <div class="cards cards-3 ways">
+          <div class="card">
+            <p class="way-tag">For you</p>
+            <h3>Download PMO Skills</h3>
+            <dl>
+              <dt>What you do</dt><dd>Download the ZIP and add the skills to the AI assistant you already use.</dd>
+              <dt>Shared team memory</dt><dd>No. Each skill works inside one conversation.</dd>
+              <dt>Your data</dt><dd>Stays in your assistant’s conversation.</dd>
+              <dt>What you run</dt><dd>Nothing.</dd>
+              <dt>Cost</dt><dd>Free and open source.</dd>
+            </dl>
+            <a class="btn btn-primary" href="#pmo-skills">Get PMO Skills</a>
+          </div>
+          <div class="card way-featured">
+            <p class="way-tag">For your team</p>
+            <h3>Use the hosted Delivery Agents</h3>
+            <dl>
+              <dt>What you do</dt><dd>Sign in at app.ondatrace.com and add the Ondatrace connector in Claude.</dd>
+              <dt>Shared team memory</dt><dd>Yes.</dd>
+              <dt>Your data</dt><dd>Kept in Ondatrace’s hosted service, as described in our <a href="../privacy/">privacy notice</a>.</dd>
+              <dt>What you run</dt><dd>Nothing. Ondatrace handles updates, backups and security.</dd>
+              <dt>Cost</dt><dd>Start with a free one-project account.</dd>
+            </dl>
+            <a class="btn btn-primary" href="../claude/">Set up the Claude connector</a>
+          </div>
+          <div class="card">
+            <p class="way-tag">For your team, on your servers</p>
+            <h3>Self-host Delivery Agents</h3>
+            <dl>
+              <dt>What you do</dt><dd>Run the open-source app and a PostgreSQL database at your own HTTPS address.</dd>
+              <dt>Shared team memory</dt><dd>Yes.</dd>
+              <dt>Your data</dt><dd>Stays in your own database and servers.</dd>
+              <dt>What you run</dt><dd>Everything. You own updates, backups and security.</dd>
+              <dt>Cost</dt><dd>Free software (AGPL-3.0). You pay for your own hosting and AI usage.</dd>
+            </dl>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting">Self-hosting guide</a>
+          </div>
+        </div>
+        <p class="section-note">Not sure? Start with PMO Skills for yourself, or <a href="../try/">try the team demo</a>.</p>
       </div>
     </section>
   </main>
