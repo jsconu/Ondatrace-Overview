@@ -80,6 +80,8 @@
     .skill-icon-pmo { color: var(--accent-ink); background: var(--accent-ink-bg); }
     .skill-icon-agent { color: var(--accent-ink); background: var(--accent-ink-bg); }
     .skill-icon-coach { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .audience { margin: 0 0 10px; color: var(--accent-ink); line-height: 0; }
+    .audience svg { height: 30px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .skill-cards .btn-logo { width: 18px; height: 18px; flex: none; }
     .skill-cards .btn-logo-agensi { width: 26px; height: 14px; color: #5b5ff0; }
     .skill-cards .hub-product h2 { margin: 0; }
@@ -142,6 +144,7 @@
       <div class="wrap">
         <div class="hub-products skill-cards">
           <article class="hub-product" id="pmo-skills">
+            <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span class="sr-only">For one person</span></p>
             <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="4" width="15" height="17" rx="2.5"/><rect x="8.5" y="2.5" width="7" height="3.5" rx="1"/><path d="m8 11.5 1.6 1.6 2.9-3.1"/><path d="M14.5 11.5H16"/><path d="m8 16.5 1.6 1.6 2.9-3.1"/><path d="M14.5 16.5H16"/></svg></span>PMO Skills</h2>
             <p>Free, open-source skills for individuals. In the AI assistant you already use, review a status report, reconcile dates, trace a decision, or prepare a portfolio review.</p>
             <p><strong>Try it:</strong> Ask your assistant whether a release slip affects your launch. It can check the project tools you already connected. You can also share a file or paste an excerpt.</p>
@@ -154,8 +157,9 @@
           </article>
           <article class="hub-product" id="ondatrace">
              <span id="ondatrace-lite" aria-hidden="true"></span>
+             <p class="audience"><svg viewBox="0 0 56 24" aria-hidden="true" focusable="false"><circle cx="13" cy="8.2" r="2.2"/><path d="M8.4 21v-.8a4.6 4.6 0 0 1 9.2 0V21"/><circle cx="6.8" cy="10.2" r="1.9"/><path d="M2.8 21v-.8a4.0 4.0 0 0 1 8.0 0V21"/><circle cx="19.2" cy="10.2" r="1.9"/><path d="M15.2 21v-.8a4.0 4.0 0 0 1 8.0 0V21"/><circle cx="43" cy="8.2" r="2.2"/><path d="M38.4 21v-.8a4.6 4.6 0 0 1 9.2 0V21"/><circle cx="36.8" cy="10.2" r="1.9"/><path d="M32.8 21v-.8a4.0 4.0 0 0 1 8.0 0V21"/><circle cx="49.2" cy="10.2" r="1.9"/><path d="M45.2 21v-.8a4.0 4.0 0 0 1 8.0 0V21"/></svg><span class="sr-only">For teams</span></p>
              <h2 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.5" r="1.6"/><circle cx="19.4" cy="7.8" r="1.6"/><circle cx="19.4" cy="16.2" r="1.6"/><circle cx="12" cy="20.5" r="1.6"/><circle cx="4.6" cy="16.2" r="1.6"/><circle cx="4.6" cy="7.8" r="1.6"/><path d="M12 9V5.1M14.6 10.5l3.4-2M14.6 13.5l3.4 2M12 15v3.9M9.4 13.5 6 15.5M9.4 10.5 6 8.5"/></svg></span>Ondatrace</h2>
-             <p>An AI agent for project managers, product operations, and teams with deadlines. Ondatrace checks timelines and risks across tools and keeps commitments, decisions, and their evidence in a shared workspace so teammates can follow up.</p>
+             <p>A team of AI agents for project managers, product operations, and teams with deadlines. Ondatrace checks timelines and risks across tools and keeps commitments, decisions, and their evidence in a shared workspace so teammates can follow up.</p>
              <p><strong>Try it:</strong> See how a late dependency affects a customer promise and what the team can still do.</p>
              <p class="skill-status">Open-source release in preparation</p>
              <div class="hero-ctas">
