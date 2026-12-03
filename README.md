@@ -1,8 +1,8 @@
 # Ondatrace — Program Intelligence Across Projects
 
-**A public product and architecture case study for a private working prototype.**
+**A product and architecture case study for open-source enterprise delivery intelligence.**
 
-[Try the fictional demo](https://ondatrace.com/try/) · [Design decisions](https://ondatrace.com/agent/#decisions) · [How I build with AI](AI_COLLABORATION.md)
+[Explore the open-source implementation](https://github.com/jsconu/ondatrace-delivery-agents) · [Try the fictional demo](https://ondatrace.com/try/) · [Design decisions](https://ondatrace.com/agent/#decisions) · [How I build with AI](AI_COLLABORATION.md)
 
 **Status:** Ondatrace Delivery Agents are open source and the hosted app is open for sign-up at app.ondatrace.com. The demo illustrates intended workflows using fictional initiatives; it does not establish customer adoption, production reliability, or measured time savings.
 
@@ -80,9 +80,9 @@ Outcome check
 
 The important design choice is that **an LLM is not the authorization layer**. Models can interpret, explain, draft, and recommend. Deterministic rules, organization boundaries, policy, and explicit review decide what is allowed to happen.
 
-## Current prototype
+## Current implementation
 
-The private prototype includes:
+The implementation includes:
 
 - organization-scoped authentication and access
 - source connectors and normalized project signals
@@ -99,7 +99,7 @@ The private prototype includes:
 - OAuth credential refresh/reconnect handling
 - groundwork for treating humans, AI agents, and services as work actors
 
-The application source remains private. This repository documents the product thesis, architecture choices, safety boundaries, and representative demo.
+The open-source implementation is available in [Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents). This repository documents the product thesis, architecture choices, safety boundaries, and representative demo. The original development repository remains private.
 
 ## Representative demo
 
