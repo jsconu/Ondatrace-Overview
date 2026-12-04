@@ -1,7 +1,22 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>Ondatrace Delivery Agents | AI Skills and Agents</title>
-<link rel="canonical" href="https://ondatrace.com/ai-skills/">
-<meta name="robots" content="noindex">
-<script>location.replace('../ai-skills/' + (location.hash || '#ondatrace'));</script>
-<meta http-equiv="refresh" content="0; url=../ai-skills/#ondatrace">
-</head><body><p><a href="../ai-skills/#delivery-agents">Continue to Ondatrace Delivery Agents</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ondatrace Delivery Agents | Ondatrace</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ondatrace.com/">
+  <script>
+    (() => {
+      const sections = {"pricing":"consulting","ways-to-get-it":"ways-to-get-it","delivery-agents":"delivery-agents","ondatrace":"ondatrace"};
+      const old = location.hash.slice(1);
+      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "ondatrace";
+      location.replace('/' + location.search + '#' + target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/#ondatrace"></noscript>
+</head>
+<body>
+  <p>This page has moved. <a href="/#ondatrace">Continue to Ondatrace Delivery Agents</a>.</p>
+</body>
+</html>
