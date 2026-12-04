@@ -1,7 +1,22 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=../ai-skills/">
-<link rel="canonical" href="https://ondatrace.com/ai-skills/">
-<title>AI Skills | Ondatrace</title>
-</head><body><p><a href="../ai-skills/">Continue to AI Skills and Agents</a></p></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Skills and Agents | Ondatrace</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ondatrace.com/">
+  <script>
+    (() => {
+      const sections = {"pmo-skills":"pmo-skills","ondatrace":"ondatrace","delivery-agents":"delivery-agents","ways-to-get-it":"ways-to-get-it"};
+      const old = location.hash.slice(1);
+      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "ai-skills";
+      location.replace('/' + location.search + '#' + target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/#ai-skills"></noscript>
+</head>
+<body>
+  <p>This page has moved. <a href="/#ai-skills">Continue to AI Skills and Agents</a>.</p>
+</body>
+</html>
