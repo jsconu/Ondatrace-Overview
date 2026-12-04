@@ -1,63 +1,22 @@
----
-# Header, footer and stylesheet version come from _includes/ and _config.yml.
----
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>Contact | Ondatrace</title>
-  <meta name="description" content="Contact Ondatrace about AI skills, the AI agent or anything else at ondatrace@ondatrace.com.">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v={{ site.css_version }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Ondatrace | Ondatrace</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ondatrace.com/">
+  <script>
+    (() => {
+      const sections = {"hosted":"hosted"};
+      const old = location.hash.slice(1);
+      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "contact";
+      location.replace('/' + location.search + '#' + target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/#contact"></noscript>
 </head>
 <body>
-  <a href="#top" class="skip-link">Skip to main content</a>
-
-  {% include topbar.html current="contact" %}
-
-  <main id="top" tabindex="-1">
-    <section class="doc-hero">
-      <div class="wrap">
-        <p class="hero-eyebrow">Contact</p>
-        <h1>Get in touch</h1>
-        <p class="doc-lede">Email us at <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>. A real person reads every message.</p>
-        <div class="hero-ctas">
-          <a href="mailto:ondatrace@ondatrace.com" class="btn btn-primary btn-large">Email ondatrace@ondatrace.com</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>What you can write to us about</h2>
-        <div class="cards cards-2">
-          <a class="card card-link" id="hosted" href="mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents">
-            <h3>Hosted Delivery Agents</h3>
-            <p>We can host Delivery Agents for your team. Hosting requires a fee. Tell us your team size and the tools you use, and we’ll reply with options.</p>
-          </a>
-          <a class="card card-link" href="mailto:ondatrace@ondatrace.com?subject=AI%20skills">
-            <h3>AI skills</h3>
-            <p>Questions about the downloads, setup, or using a skill with your assistant.</p>
-          </a>
-          <a class="card card-link" href="mailto:ondatrace@ondatrace.com?subject=AI%20agent">
-            <h3>The AI agent</h3>
-            <p>Getting started with the agent, or feedback after trying the demo.</p>
-          </a>
-          <a class="card card-link" href="mailto:ondatrace@ondatrace.com?subject=Hello">
-            <h3>Anything else</h3>
-            <p>Consulting inquiries, PMO resource ideas, or anything else on your mind.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  {% include footer.html %}
-  <script src="/visits.js" defer></script>
+  <p>This page has moved. <a href="/#contact">Continue to Contact Ondatrace</a>.</p>
 </body>
 </html>
