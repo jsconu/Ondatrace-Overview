@@ -135,6 +135,8 @@
       line-height: 1.3;
     }
     .skill-cards .hero-ctas :is(.btn-primary, .btn-wide) { grid-column: 1 / -1; }
+    .skill-cards #pmo-skills .hero-ctas { grid-template-columns: minmax(0, 1fr); }
+    .skill-cards #pmo-skills .hero-ctas .btn { grid-column: 1 / -1; }
     .skill-cards { align-items: start; }
     @media (min-width: 761px) {
       .skill-cards #pmo-skills { grid-column: 1; }
