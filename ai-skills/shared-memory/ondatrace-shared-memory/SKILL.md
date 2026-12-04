@@ -1,6 +1,6 @@
 ---
 name: ondatrace-shared-memory
-description: Shared project delivery memory for a PMO in SharePoint, with no server. A leader sets up one folder per project manager; each project manager keeps a private project context graph and approves what goes up to the leader's portfolio graph. Use to set up or change the folders, roster and permissions with a guided walkthrough, update a context graph from sources, share items up, merge them into the portfolio graph, and build project dashboards and portfolio views.
+description: Shared project delivery memory for a PMO in SharePoint, with no server. A leader sets up one folder per project manager; each project manager keeps a private project context graph and approves what goes up to the leader's portfolio graph. Use to set up or change the folders, roster and permissions with a guided walkthrough, update a context graph from sources, share items up, merge them into the portfolio graph, build project dashboards and portfolio views, and learn each person's working rules from their corrections.
 ---
 
 # Ondatrace Shared Memory
@@ -24,6 +24,18 @@ Which file to read:
 - Before building a dashboard or portfolio view: resources/views.md.
 - To practise with fictional data: resources/synthetic-test.md.
 - Installing the skill: resources/setup.md.
+
+The agents (read the one you need, and always agents/contract.md first):
+- agents/discover.md: find the projects people are already running, from their sources.
+- agents/capture.md: turn sources and meetings into proposed updates, claims and remembered facts.
+- agents/status.md: on track, at risk, off track or can't tell, by fixed rules.
+- agents/risk.md: the risk checks to run on every review.
+- agents/insights.md: what a leader should act on now, for a PM's projects or across the portfolio.
+- agents/decisions.md: proposed changes, downstream impact, contradictions, decisions, outcomes and follow-through.
+- agents/follow-ups.md: look-again dates, date checks, forecasts, follow-up message and meeting drafts.
+- agents/reports.md: weekly status draft, leader summary, retrospective.
+- agents/guidance.md: the people side of every action; coaching and outside changes on request.
+- agents/learning.md: learn from each person's corrections; save working rules only with their approval.
 
 ## Non-negotiable rules
 
@@ -52,29 +64,46 @@ Which file to read:
   systems, send messages or export files.
 - **Be honest about coverage.** Say which sources or files you couldn't read and how old the newest information is.
 
+## Start of every session
+
+Once you know whose folder you're in, read the person's working rules (agents/learning.md) and follow them. Then give a
+short "today" list before anything else (the app's Today page):
+- items whose look-again date has come, and snoozes that ended;
+- open high-severity items, and contradictions waiting for a choice;
+- decisions whose review date has come;
+- proposals waiting for a decision;
+- for a PM: new notes from the leader; for the leader: PMs who shared since the last merge, and PMs who haven't
+  shared in longer than the agreed rhythm;
+- how old the newest information is.
+
+Keep it to what needs the person now, then ask what they want to do.
+
 ## For a project manager
 
 1. **Open your folder.** Ask for the link to their folder (or use the one from this chat) and read context-graph.md,
-   shared-up.md and notes-from-leader.md if present.
-2. **Update the graph.** Read the sources they pick from their allowed list. Propose changes to projects,
-   milestones, dependencies, decisions, risks and evidence, each with source links and dates. Show disagreement
-   instead of picking the newest. Preview, approve, write.
-3. **Assess risk.** For each material change: what is at risk, the evidence, why it matters, what is unknown, the
-   next step. Severity high, medium or low with a reason.
-4. **Share up.** Suggest which items the leader should know about (high risks, slipping commitments, decisions the
+   shared-up.md and notes-from-leader.md if present. Give the start-of-session list.
+2. **New projects.** If they're starting out or mention work that isn't in the graph: agents/discover.md.
+3. **Review sources.** Read the sources they pick from their allowed list: agents/capture.md. Then run
+   agents/status.md, agents/risk.md and agents/insights.md over the updated graph, and check proposals and
+   contradictions with agents/decisions.md. Preview, approve, write.
+4. **Follow up.** Look-again dates, date checks, forecasts and drafts: agents/follow-ups.md.
+5. **Share up.** Suggest which items the leader should know about (high risks, slipping commitments, decisions the
    leader owns, help needed). The PM approves each one; add them to shared-up.md.
-5. **Dashboard.** Build their project dashboard from the context graph (resources/views.md).
+6. **Dashboard and reports.** Their project dashboard (resources/views.md), weekly status draft or retrospective
+   (agents/reports.md).
 
 ## For the leader
 
 1. **Open the workspace.** Read roster.md, portfolio-graph.md and workspace settings.
 2. **Collect.** For each active PM on the roster, read only their shared-up.md. List new items since the last merge
    and any PM whose file couldn't be read or hasn't changed in a while.
-3. **Merge.** Propose additions to the portfolio graph: new items, cross-project links (only when the evidence
-   supports them; label inferred ones), contradictions between PMs, decisions needing the leader. Preview, approve,
-   write. Keep each item's origin (PM folder and item ID).
+3. **Merge.** Run agents/insights.md over the shared items and the portfolio graph: cross-project impacts along
+   confirmed links (label inferred ones), contradictions between PMs, overcommitted people or teams, decisions
+   needing the leader. Track leader decisions and their outcomes with agents/decisions.md. Preview, approve, write.
+   Keep each item's origin (PM folder and item ID).
 4. **Note back.** If the leader wants, write a note in a PM's notes-from-leader.md (preview, approve).
-5. **Portfolio view.** Build it from the portfolio graph (resources/views.md).
+5. **Portfolio view and summary.** Build the portfolio view (resources/views.md) or the leader summary
+   (agents/reports.md) from the portfolio graph.
 6. **Roster.** Add, change or remove PMs with the walkthrough in resources/onboarding.md.
 
 ## Example prompts
@@ -85,3 +114,9 @@ Which file to read:
 - What should I share with my leader this week? (PM)
 - Collect what my PMs shared and update the portfolio graph. (leader)
 - Show the portfolio view for Monday's leadership meeting. (leader)
+- Draft my weekly status for Atlas. (PM)
+- When will the Orion cutover really land? (PM)
+- Draft a note to the vendor asking them to confirm the API date. (PM)
+- Atlas is closed. Write the retrospective. (PM)
+- That escalation was wrong; the buffer covers it. Remember that. (anyone)
+- What have you learned about how I work? (anyone)

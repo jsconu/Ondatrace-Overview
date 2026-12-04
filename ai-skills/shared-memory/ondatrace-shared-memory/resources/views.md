@@ -16,13 +16,15 @@ at the top and what it was built from. Nothing updates on its own.
 
 ## Default: project dashboard (for a PM)
 
-1. **Needs you now:** open high and medium risks and issues, contradictions, decisions due, each with the next step.
-2. **Dates:** commitments with their confirmed dates and the latest reported ones; gaps marked.
-3. **Dependencies:** what the project waits on and what waits on it.
-4. **Decisions:** recent decisions, expected outcome, review date, what the evidence says so far.
-5. **Recent:** the last two weeks, newest first, folded.
-6. **Shared with the leader:** open shared-up items and any notes from the leader.
-7. **Coverage.**
+1. **Needs you now:** look-again dates that have come, open high and medium risks and issues, contradictions,
+   proposals waiting, decisions due for review, each with the next step.
+2. **Status:** each project's status by the rules in agents/status.md, with its reason and stale items.
+3. **Dates:** commitments with their confirmed dates and the latest reported ones; gaps marked.
+4. **Dependencies:** what the project waits on and what waits on it.
+5. **Decisions:** recent decisions, expected outcome, review date, follow-through, what the evidence says so far.
+6. **Recent:** the last two weeks, newest first, folded.
+7. **Shared with the leader:** open shared-up items and any notes from the leader.
+8. **Coverage.**
 
 ## Default: portfolio view (for the leader)
 

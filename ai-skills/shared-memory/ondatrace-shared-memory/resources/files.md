@@ -18,10 +18,12 @@ history.
 
 ## IDs
 
-- Context graph items: A-1, A-2, ... per PM.
+- Context graph: items A-1, claims C-1, proposals PR-1, decisions D-1, per PM.
 - Shared-up items: S-1, S-2, ... per PM.
-- Portfolio graph items: P-1, P-2, ...; cross-project links: L-1, L-2, ...
+- Portfolio graph: items P-1, links L-1, decisions D-1.
 - Notes from the leader: N-1, N-2, ...
+- Working rules: W-1, W-2, ... in each person's own file.
+- Facts use readable keys instead (`atlas-api-due`, `portfolio-shared-qa-team`); reuse a key to update a fact.
 
 Take the next number after the highest one in the file. Never reuse a number.
 

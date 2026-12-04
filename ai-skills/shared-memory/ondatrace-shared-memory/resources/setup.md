@@ -21,9 +21,35 @@ storage provider process the data; the skill sends nothing to Ondatrace.
 - Everything happens when someone asks: there are no background checks, alerts or live dashboards. Views are
   snapshots.
 - The leader can technically open every PM folder. The skill reads only what PMs share, but that's a rule, not a lock.
-- This doesn't replace the full Delivery Agents app, which enforces roles in a database and checks sources on a
-  schedule.
 - SharePoint is the tested storage. Other storage is untested.
+
+## Compared with the Delivery Agents app
+
+Included, and working the same way:
+- Capturing updates from notes, emails and transcripts, with where each came from (agents/capture.md)
+- Finding and organising your sources (agents/discover.md)
+- Project status with the same rules: off track, at risk, can't tell, on track (agents/status.md)
+- Risk checks: dependency chains, float, ownerless or blocked work, scope creep, reopened work, repeated slips
+  (agents/risk.md)
+- Insights: what to act on now, one per concern, remembered across sessions (agents/insights.md)
+- Proposed changes with the downstream check, contradictions, decisions, outcomes and follow-through
+  (agents/decisions.md)
+- Look again, snooze, date checks, forecasts and drafted messages or meetings (agents/follow-ups.md)
+- Weekly status, leader summary and retrospective (agents/reports.md)
+- The people side on every next step, coaching on request, and outside changes on request (agents/guidance.md)
+- PM dashboards and leader portfolio views (views.md)
+- Learning from corrections: working rules each person approves, kept in their own file (agents/learning.md)
+
+Reworked for a shared folder:
+- Roles are folder permissions the leader sets. The skill follows the rules; the storage enforces them.
+- "Today" is a list Claude gives at the start of each session, not a page that updates by itself.
+- Dashboards are snapshots made when asked.
+
+Not included:
+- Background checks on a schedule, and alerts
+- Sending messages or writing back to other tools (Claude drafts; you send)
+- One-click connectors and automatic imports (Claude reads what its connectors and your folder allow)
+- Live dashboards, scores and badges, and support cases
 
 Claude help:
 - https://support.claude.com/en/articles/12512198-how-to-create-custom-skills

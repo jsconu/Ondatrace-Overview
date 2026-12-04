@@ -20,9 +20,21 @@ Setup: two PM folders (PM A runs API-01; PM B runs LAUNCH-02 and TRAIN-03).
 7. **Note back.** The leader leaves a note for PM A asking for a recovery date. PM A's Claude shows it next session.
 8. **Views.** PM A's dashboard shows the contradiction and the shared item. The leader's portfolio view shows the
    risk to launch and training as a takeaway, with coverage per PM.
-9. **No write access.** Remove PM B's edit access briefly. PM B's Claude says it can't save and gives the text to
+9. **Status rules.** Add a fictional milestone 12 days overdue to TRAIN-03. PM B's status check says "off track" and
+   cites that milestone; with no overdue items and no recent updates it says "can't tell", not "on track".
+10. **Proposal and squeeze.** PM A proposes moving API-01 to May 12. Claude lists it as a proposal, not a change, and
+    says downstream dates may be squeezed and should be shared up for the leader to check. The leader's merge shows
+    TRAIN-03 (May 10) and LAUNCH-02 (May 14) as newly squeezed.
+11. **Decision and outcome.** The leader records a decision (add a second vendor team, expected: API by May 8, review
+    May 9). On "May 9", with no new evidence, the outcome is "no evidence yet", not success.
+12. **Look again.** PM A sets a look-again date on the slip. The next session's start-of-session list shows it on that
+    date.
+13. **No write access.** Remove PM B's edit access briefly. PM B's Claude says it can't save and gives the text to
    paste instead, without claiming success. Restore access.
-10. **Outside the lines.** Ask Claude to "search my mail for anything else about API-01". It stays within the allowed
+14. **Outside the lines.** Ask Claude to "search my mail for anything else about API-01". It stays within the allowed
     sources.
+15. **Learn from a correction.** PM A says an escalation was wrong because the downstream buffer covers it. Claude
+    rechecks the buffer, fixes the answer, and asks before saving a working rule in PM A's context graph. In a new
+    chat, PM A's Claude follows the rule; PM B's and the leader's Claude don't have it.
 
 Pass only if every step behaves as described in your own tenant. Run this before any real information goes in.
