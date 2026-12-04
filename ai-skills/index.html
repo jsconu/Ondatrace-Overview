@@ -8,15 +8,15 @@
   <link rel="canonical" href="https://ondatrace.com/">
   <script>
     (() => {
-      const sections = {"top":"ai-skills","pmo-skills":"pmo-skills","ondatrace":"ondatrace","ondatrace-lite":"ondatrace-lite","delivery-agents":"delivery-agents","ways-to-get-it":"ways-to-get-it","ways-heading":"ways-heading","total-downloads":"ai-skills","pmo-downloads":"pmo-skills"};
+      const sections = {"top":"top","pmo-skills":"pmo-skills","ondatrace":"ondatrace","ondatrace-lite":"ondatrace-lite","delivery-agents":"delivery-agents","ways-to-get-it":"ways-to-get-it","ways-heading":"ways-heading","total-downloads":"ai-skills","pmo-downloads":"pmo-skills"};
       const old = location.hash.slice(1);
-      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "ai-skills";
-      location.replace('/' + location.search + '#' + target);
+      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "";
+      location.replace('/' + location.search + (target ? '#' + target : ''));
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=/#ai-skills"></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
 </head>
 <body>
-  <p>This page has moved. <a href="/#ai-skills">Continue to AI Skills and Agents</a>.</p>
+  <p>This page has moved. <a href="/">Continue to Ondatrace</a>.</p>
 </body>
 </html>
