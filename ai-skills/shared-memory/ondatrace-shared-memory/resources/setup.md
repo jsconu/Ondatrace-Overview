@@ -2,7 +2,7 @@
 
 Everyone (the leader and each project manager) installs the same skill in their own Claude.
 
-1. Download the ZIP from https://ondatrace.com/#ways-to-get-it and, in Claude, go to **Customize > Skills > Create skill >
+1. Download the ZIP from https://ondatrace.com/#ondatrace and, in Claude, go to **Customize > Skills > Create skill >
    Upload a skill**. Turn the skill on. Your organization must allow custom skills and code execution and file creation.
 2. Connect your organization's approved Microsoft 365 connector. Saving to SharePoint needs write tools turned on by
    your admin; without them, Claude gives you the text to paste in yourself. Don't widen anyone's access just to make
