@@ -51,6 +51,8 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
 .rail-k{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--rail-muted);padding:0 4px}
 .rail .btn:not(.primary){background:transparent;border-color:rgba(214,235,231,.28);color:var(--rail-ink)}
 .rail .btn:not(.primary):hover{border-color:var(--rail-done);color:#fff}
+.rail-dl{flex-direction:column;gap:3px;min-height:44px;line-height:1.25;padding:9px 12px;text-align:center}
+.rail-dl small{font-weight:400;font-size:11.5px;line-height:1.35;color:var(--rail-muted);text-align:center}
 .rail-link{color:var(--rail-ink);font-size:13px;font-weight:600;text-decoration:none;padding:2px 4px}
 .rail-link:hover{color:#fff;text-decoration:underline}
 .persona{padding:12px;border-radius:10px;background:var(--rail-hi);font-size:13px;line-height:1.45}
@@ -155,6 +157,23 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
 .copied{font-size:13px;color:var(--ok)}
 .next{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
 
+/* skill list */
+.bundle{margin-top:40px}
+.skillgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:14px}
+.sg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px}
+.sg h3{font-size:14px;color:var(--brand-text)}
+.sg .sg-sub{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.sk{border-top:1px solid var(--line)}
+.sk summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0;font-size:14px;font-weight:600}
+.sk summary::-webkit-details-marker{display:none}
+.sk summary::before{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--brand-text);border-bottom:2px solid var(--brand-text);transform:rotate(-45deg);transition:transform .15s}
+.sk[open] summary::before{transform:rotate(45deg)}
+.sk summary:hover{color:var(--brand-text)}
+.sk .sk-body{padding:0 0 10px 14px;font-size:13.5px;color:var(--ink-2)}
+.sk .sk-body code{font:500 12px var(--mono);color:var(--muted)}
+.sk .sk-body .row{margin-top:8px;gap:12px;font-size:13px}
+.sk .try{font-size:11px;font-weight:600;color:var(--brand-ink);background:var(--brand);border-radius:99px;padding:1px 7px;margin-left:auto}
+
 /* finish */
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
 .group h3{font-size:14px;margin-bottom:6px;color:var(--brand-text)}
@@ -175,6 +194,8 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
       <a class="btn primary" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" data-cta="zip">Download ZIP</a>
       <a class="btn" href="https://github.com/jsconu/pmo-skills" data-cta="github" rel="noopener" target="_blank">View on GitHub</a>
       <a class="btn" href="https://www.agensi.io/r/JUSTIN?to=/creators/justin" data-cta="agensi" rel="sponsored noopener" target="_blank">Get on Agensi</a>
+      <span class="rail-k" style="margin-top:8px">For your team</span>
+      <a class="btn rail-dl" href="/try/" data-cta="agents-demo" rel="noopener" target="_blank">Try the Delivery Agents demo<small>Explore how agents work when plugged into an entire team</small></a>
       <a class="rail-link" href="../" rel="noopener" target="_blank">Visit ondatrace.com <span aria-hidden="true">→</span></a>
     </div>
     <div class="persona"><b>You are Sam Okoro</b><span>Project manager on Harbor, a warehouse system rollout (fictional). It's Monday morning and three things landed over the weekend.</span></div>
@@ -224,6 +245,11 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
             <button class="xcard" type="button" data-go="impact"><span class="n">2</span><div><b>The vendor slipped. Do you escalate?</b><span>Ten days of buffer, and one collision hiding in plain sight. <code>trace-the-impact</code></span></div></button>
             <button class="xcard" type="button" data-go="status"><span class="n">3</span><div><b>Did anyone approve the new date?</b><span>A status draft that quietly moved a milestone. <code>challenge-my-status</code></span></div></button>
           </div>
+        </div>
+        <div class="bundle">
+          <h2>All 25 skills in the bundle</h2>
+          <p class="section-intro">Grouped by the moment you need them. Click a skill to see what it does.</p>
+          <div class="skillgroups" data-skills></div>
         </div>
       </section>
 
@@ -522,8 +548,8 @@ No change requests raised since 1 February. Next steering: Monday 15 February.</
         </div>
         <div class="section">
           <h2>All 25 skills, by the moment you need them</h2>
-          <p class="section-intro">Each one downloads on its own if you only want a few.</p>
-          <div class="groups" id="groups"></div>
+          <p class="section-intro">Click a skill to see what it does. Each one downloads on its own if you only want a few.</p>
+          <div class="skillgroups" data-skills></div>
         </div>
         <div class="section panel">
           <h2>Working with a team?</h2>
@@ -586,16 +612,14 @@ document.addEventListener('click', e => {
     else note.textContent='Open “See what you’re copying” and select the text.';
   }
 });
-const groups = [
-  ['Frame the work',[['draft-the-charter'],['find-the-projects'],['interview-the-sponsor'],['prioritize-the-backlog']]],
-  ['Run the week',[['debrief-the-meeting'],['draft-the-stakeholder-update'],['triage-the-risks'],['write-the-weekly-update']]],
-  ['Test the status',[['challenge-my-status'],['reconcile-the-dates'],['review-a-change-request'],['trace-the-impact']]],
-  ['Run the portfolio',[['build-the-portfolio-report'],['choose-todays-focus'],['find-capacity-conflicts'],['group-portfolio-risks'],['prep-the-portfolio-review']]],
-  ['Follow the decision',[['check-the-decision'],['plan-change-adoption'],['plan-the-handoff'],['trace-a-decision']]],
-  ['Measure and learn',[['check-the-success-metrics'],['find-recurring-lessons'],['review-the-budget'],['run-the-retrospective']]],
-];
-document.getElementById('groups').innerHTML = groups.map(([g,list]) =>
-  `<div class="panel group"><h3>${g}</h3><ul>${list.map(([s])=>`<li><code>${s}</code><a href="https://github.com/jsconu/pmo-skills/releases/latest/download/${s}.zip">Download</a></li>`).join('')}</ul></div>`).join('');
+const groups = [["Frame the work", "Starting something new: the sponsor, the charter, the project list, the backlog.", [["draft-the-charter", "Turn kickoff notes, a sponsor interview or a request email into a project charter that labels every field as confirmed, inferred or unconfirmed and lists who can close each gap."], ["find-the-projects", "Sort a messy batch of notes, emails, tickets or chat exports into the candidate projects and initiatives they describe, with aliases and the boundaries that need a PMO lead to confirm."], ["interview-the-sponsor", "Interview a sponsor or requester about a new project, one question at a time, until the problem, authority, scope and success criteria are clear enough to charter."], ["prioritize-the-backlog", "Put a backlog or list of candidate work into a reasoned order while keeping pinned items and fixed commitments exactly where they are, and show what moved and why."]]], ["Run the week", "The weekly rhythm of one project: meetings, status, risks and messages.", [["debrief-the-meeting", "Turn a meeting transcript or notes into a handoff that separates what was said, what was decided and what was accepted, with owners and dates left blank where nobody gave them."], ["draft-the-stakeholder-update", "Draft an escalation, customer update or stakeholder message from agreed facts, keeping every material risk, off-track status or open high-severity issue visible rather than softened."], ["triage-the-risks", "Read a task list, dependency export and current risk log and find the emerging exposures, each with its trigger, the work affected and a response worth considering (avoid, mitigate, transfer or accept)."], ["write-the-weekly-update", "Write this week's project status update from last week's report and current evidence, covering what was finished, which milestones moved, which blockers persist and how long, and what decisions are needed."]]], ["Test the status", "Before anything goes to a sponsor: check the claims, the dates, the impact of a slip, and whether a change needs approval.", [["challenge-my-status", "Check a draft status report against the last approved report and the supporting evidence, and pick out the few claims a PM should challenge before sending, with both sources and replacement wording."], ["reconcile-the-dates", "Line up the dates in a schedule, a customer commitment and a delivery forecast, work out which refer to the same milestone, show the gap, and say what still needs approval."], ["review-a-change-request", "Review a proposed scope, backlog or schedule change against the baseline, identify which committed deliverables and milestones it touches, and route the decision to the right approver."], ["trace-the-impact", "Trace an upstream slip or change through its dependencies to find which downstream work is exposed, which can still proceed, and how much buffer is left."]]], ["Run the portfolio", "Across projects: steering, capacity, shared risks and where to spend today.", [["build-the-portfolio-report", "Combine several project status reports into one portfolio report for leadership, with a like-for-like view of every project, the decisions leadership needs to make, the risks and dependencies that cross projects, and the reports that are stale or don't hold up."], ["choose-todays-focus", "From current project briefs and pending decisions, pick the single most useful next action per project and order them for a leader's attention today."], ["find-capacity-conflicts", "Add up each person's allocated hours across projects and find who is over capacity, in which weeks and by how much, with a trade-off for the director to decide."], ["group-portfolio-risks", "Read risk registers from several projects and group similar exposures, with supporting examples, separating a genuinely shared cause from risks that only sound alike."], ["prep-the-portfolio-review", "Turn project briefs and the actions from the last review into a decision-first steering agenda, with the evidence behind each ask, the items the PM can handle without the committee, and a decision log to fill in at the close."]]], ["Follow the decision", "After the decision: did it work, did it land, who owns what, and are people ready.", [["check-the-decision", "Take a past decision, its expected result and fresh evidence, and say whether the intervention worked, what is still unknown and when to check again."], ["plan-change-adoption", "For a delivery change (a new system, process, date or scope change) and the groups it affects, propose the communications, training and adoption checks needed, labelled as recommendations."], ["plan-the-handoff", "Turn open reviews, follow-ups, owners and dates into a handoff that separates work that is assigned, work that is acknowledged by its owner and work that is actually done."], ["trace-a-decision", "Take an approved change and the team artifacts that should reflect it (plans, tickets, schedules, customer commitments, messages) and show where the decision appears, where the evidence still shows the old position, and who should verify adoption."]]], ["Measure and learn", "Money, metrics and lessons.", [["check-the-success-metrics", "Compare success metric definitions, targets and direction with the latest observations, showing movement against each target, missing measures and questions to ask."], ["find-recurring-lessons", "Compare decisions and their outcomes across comparable projects to find candidate lessons, the counterexamples, and the limits on applying them elsewhere."], ["review-the-budget", "From a budget, logged hours, rate assumptions and expenses, calculate actual spend, variance against budget and any unexplained gaps, with every figure traceable."], ["run-the-retrospective", "From a project's charter, decision history, delivery evidence and closeout notes, write a retrospective covering what happened, which interventions helped and what to repeat, with lessons specific enough for the next PM to use."]]]];
+const inDemo = {'debrief-the-meeting':'meeting','trace-the-impact':'impact','challenge-my-status':'status'};
+const esc = t => String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const label = n => n.charAt(0).toUpperCase()+n.slice(1).replace(/-/g,' ').split(' todays ').join(" today's ");
+const listHtml = groups.map(([g,sub,list]) =>
+  `<div class="sg"><h3>${esc(g)}</h3><p class="sg-sub">${esc(sub)}</p>${list.map(([n,d])=>
+    `<details class="sk"><summary>${esc(label(n))}${inDemo[n]?'<span class="try">In this demo</span>':''}</summary><div class="sk-body"><p>${esc(d)}</p><div class="row"><code>${n}</code><a href="https://github.com/jsconu/pmo-skills/releases/latest/download/${n}.zip">Download</a>${inDemo[n]?`<button type="button" class="btn small" data-go="${inDemo[n]}">Try it here</button>`:''}</div></div></details>`).join('')}</div>`).join('');
+document.querySelectorAll('[data-skills]').forEach(el => { el.innerHTML = listHtml; });
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1)||'start');
 })();
