@@ -22,7 +22,6 @@ AGENSI_LISTINGS = {
         "review-a-change-request", "review-the-budget", "run-the-retrospective",
         "trace-a-decision", "trace-the-impact", "triage-the-risks", "write-the-weekly-update",
     ],
-    "coach": ["personal-career-coach"],
 }
 
 
@@ -114,7 +113,7 @@ def main():
     html = path.read_text()
     snapshot = {}
     total = 0
-    for element, repo in (("pmo", "pmo-skills"), ("coach", "personal-career-coach")):
+    for element, repo in (("pmo", "pmo-skills"),):
         files = downloads_by_file(repo)
         downloads = sum(files.values())
         count = downloads
@@ -133,7 +132,7 @@ def main():
         row = f'<{tag}>{count:,}</span></strong> <small>{label}</small>'
         html = replace_element(html, f'<{tag}>[^<]*</span></strong> <small>[^<]*</small>', row)
         print(f"{repo}: {count:,} {label}")
-    title = "Total downloads"
+    title = "PMO Skills downloads"
     html = replace_element(html, r'<span id="total-downloads">[^<]*</span></strong> <small>[^<]*</small>',
                            f'<span id="total-downloads">{total:,}</span></strong> <small>{title}</small>')
     snapshot["total"] = {"count": total, "label": title}

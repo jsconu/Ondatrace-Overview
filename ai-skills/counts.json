@@ -4,13 +4,8 @@
     "label": "downloads",
     "agensiUses": null
   },
-  "coach": {
-    "count": 5,
-    "label": "downloads",
-    "agensiUses": null
-  },
   "total": {
-    "count": 224,
-    "label": "Total downloads"
+    "count": 219,
+    "label": "PMO Skills downloads"
   }
 }
