@@ -1086,6 +1086,8 @@ main a:not(.btn):not(.card-link):not(.tpl-preview) { color: var(--accent-ink); t
 .hero.celestial-home .hero-inner { max-width: 1080px; width: 100%; }
 .hero.celestial-home h1 { max-width: 570px; color: #fff; }
 .hero.celestial-home .hero-sub { max-width: 530px; color: #d6e8df; }
+.hero.celestial-home .hero-sub { margin-bottom: 26px; }
+.hero-workshop-note { margin: 12px 0 0; font-size: .95rem; color: #a6c9bf; }
 .hero.celestial-home .hero-eyebrow,
 .hero.celestial-agent .hero-eyebrow,
 .doc-hero.celestial-consulting .hero-eyebrow {

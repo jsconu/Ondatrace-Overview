@@ -3,5 +3,5 @@ include:
   - .well-known
 
 # Bump css_version when style.css changes, so browsers fetch the new file. Every page reads it.
-css_version: 32
+css_version: 33
 copyright_year: 2026
