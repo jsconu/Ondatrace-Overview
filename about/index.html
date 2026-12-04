@@ -1,65 +1,22 @@
----
-# Header, footer and stylesheet version come from _includes/ and _config.yml.
----
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>About Us | Ondatrace</title>
-  <meta name="description" content="Meet Justin Scoville, PMP, PgMP, founder of Ondatrace. Project and program experience across industries, with a practical, responsible approach to AI in PMOs.">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v={{ site.css_version }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Ondatrace | Ondatrace</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ondatrace.com/">
+  <script>
+    (() => {
+      const sections = {"founder-heading":"founder-heading"};
+      const old = location.hash.slice(1);
+      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "about";
+      location.replace('/' + location.search + '#' + target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/#about"></noscript>
 </head>
 <body>
-  <a href="#top" class="skip-link">Skip to main content</a>
-
-  {% include topbar.html current="about" %}
-
-  <main id="top" tabindex="-1">
-    <section class="doc-hero about-hero">
-      <div class="wrap">
-        <p class="hero-eyebrow">About Us</p>
-        <h1>Built from project experience.<br>Driven by what AI can make possible.</h1>
-        <p class="doc-lede">Ondatrace helps PMOs put AI to work with practical tools, shared standards and people in control.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="founder-heading">
-      <div class="wrap founder-layout">
-        <figure class="founder-portrait">
-          <img src="../img/justin-scoville.jpg" width="560" height="560" alt="Justin Scoville, founder of Ondatrace" fetchpriority="high">
-          <figcaption>Founder, Ondatrace</figcaption>
-        </figure>
-        <div class="founder-bio">
-          <p class="eyebrow">Meet the founder</p>
-          <h2 id="founder-heading">Justin Scoville</h2>
-          <p class="founder-credentials">PMP &middot; PgMP</p>
-          <p>Justin is a project and program leader with experience across software, financial services, education and the public sector. His work spans enterprise transformation, customer implementations, service operations, mergers and acquisitions, process improvement, and cross-functional delivery.</p>
-          <p>As a Project Management Professional (PMP) and Program Management Professional (PgMP), he brings a disciplined approach to connecting strategy with execution, managing risk and helping people navigate change. He understands the daily work of aligning teams, resolving dependencies and turning complex programs into clear next steps.</p>
-          <p>Justin founded Ondatrace out of enthusiasm for what AI can do for PMOs: reduce administrative work, connect insights across projects and give teams more time for decisions and delivery. He believes that enthusiasm comes with responsibility. His approach emphasizes protecting information, making evidence and uncertainty visible, testing what works, and keeping people accountable for consequential decisions.</p>
-          <a href="https://www.linkedin.com/in/justinscoville/" class="founder-link">Connect with Justin on LinkedIn <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="wrap">
-        <h2>AI that earns its place in your PMO</h2>
-        <p class="section-lede">The goal is useful, dependable support for the work your team already owns. Start with a real problem, introduce AI thoughtfully, and measure whether it helps.</p>
-        <div class="hero-ctas">
-          <a href="../consulting/" class="btn btn-primary">Explore AI consulting</a>
-          <a href="../contact/" class="btn btn-ghost">Get in touch</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  {% include footer.html %}
-  <script src="/visits.js" defer></script>
+  <p>This page has moved. <a href="/#about">Continue to About Ondatrace</a>.</p>
 </body>
 </html>
