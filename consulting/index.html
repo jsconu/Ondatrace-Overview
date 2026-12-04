@@ -1,72 +1,22 @@
----
-# Header, footer and stylesheet version come from _includes/ and _config.yml.
----
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Consulting for PMOs | Ondatrace</title>
-  <meta name="description" content="AI consulting for PMO leaders who want shared workflows, practical standards and clear ownership. Email Ondatrace to discuss your needs.">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="../img/teal-space-galleon.png" fetchpriority="high">
-  <link rel="stylesheet" href="../style.css?v={{ site.css_version }}">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ondatrace.com/">
+  <script>
+    (() => {
+      const sections = {"work-together":"consulting"};
+      const old = location.hash.slice(1);
+      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "consulting";
+      location.replace('/' + location.search + '#' + target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/#consulting"></noscript>
 </head>
 <body>
-  <a href="#top" class="skip-link">Skip to main content</a>
-
-  {% include topbar.html current="consulting" %}
-
-  <main id="top" tabindex="-1">
-    <section class="doc-hero celestial-consulting">
-      <div class="wrap">
-        <p class="hero-eyebrow">AI Consulting for PMOs</p>
-        <h1>Make AI work for your whole PMO, not just individual project managers.</h1>
-        <p class="doc-lede">AI can help your team move faster. But when every project manager builds separate agents and workflows, you can end up with duplicated effort, inconsistent outputs and fragmented oversight. I help PMO leaders choose high-value use cases, establish common standards and put AI to work across the portfolio.</p>
-        <div class="hero-ctas">
-          <a href="mailto:ondatrace@ondatrace.com?subject=PMO%20AI%20consulting" class="btn btn-primary btn-large">Email about consulting</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>Who it's for</h2>
-        <p class="section-lede">For PMO leaders who want a shared AI approach instead of a patchwork of personal prompts, bots and agents. You don't need a dedicated AI team to start; you need clear priorities, ownership and guardrails.</p>
-        <h3 class="subhead">What I help with</h3>
-        <ul>
-          <li>Identify repeatable, high-value use cases for status reporting, risk tracking, meeting follow-up and portfolio reviews</li>
-          <li>Spot dependencies, conflicting updates and emerging issues across projects instead of reviewing each project in isolation</li>
-          <li>Set shared rules for data access, human review, quality checks and responsible AI use</li>
-          <li>Decide when to use existing tools like Copilot, ChatGPT and Claude, and when a shared PMO workflow or agent is worth building</li>
-          <li>Reduce agent sprawl with common workflows, reusable practices and clear ownership across the PMO</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="work-together">
-      <div class="wrap">
-        <h2>Interested in consulting?</h2>
-        <p class="section-lede">Email me at <a href="mailto:ondatrace@ondatrace.com?subject=PMO%20AI%20consulting">ondatrace@ondatrace.com</a>. Tell me what your PMO is working on and where you’d like help.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>About Justin</h2>
-        <p>I've spent years leading programs and improving how teams deliver work. I also build Ondatrace Delivery Agents and open-source PMO Skills, which keeps me close to both the possibilities and limitations of AI in project management. My focus is helping your team adopt what actually works, with shared practices rather than a collection of disconnected experiments. I'll recommend tools based on your needs and clearly disclose when that's my own product. <a href="../about/">Read my background and approach to responsible AI</a>.</p>
-        <div class="hero-ctas">
-          <a href="mailto:ondatrace@ondatrace.com?subject=PMO%20AI%20consulting" class="btn btn-primary">Email about consulting</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  {% include footer.html %}
-  <script src="/visits.js" defer></script>
+  <p>This page has moved. <a href="/#consulting">Continue to AI Consulting for PMOs</a>.</p>
 </body>
 </html>
