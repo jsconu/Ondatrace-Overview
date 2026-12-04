@@ -199,6 +199,8 @@
           <article class="hub-product" id="ondatrace">
             <span id="ondatrace-lite" aria-hidden="true"></span>
             <span id="delivery-agents" aria-hidden="true"></span>
+            <span id="ways-to-get-it" aria-hidden="true"></span>
+            <span id="ways-heading" aria-hidden="true"></span>
             <p class="audience"><svg viewBox="0 0 56 24" aria-hidden="true" focusable="false"><circle cx="28" cy="7" r="3.2"/><path d="M21.5 21v-1.2a6.5 6.5 0 0 1 13 0V21"/><circle cx="15" cy="9.5" r="2.6"/><path d="M9.6 21v-.9a5.4 5.4 0 0 1 9-4"/><circle cx="41" cy="9.5" r="2.6"/><path d="M46.4 21v-.9a5.4 5.4 0 0 0-9-4"/></svg><span>For your team</span></p>
             <h2 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.4"/><rect x="9" y="9" width="6" height="6" rx="1.6"/><circle cx="12" cy="3" r="1.7"/><circle cx="19.8" cy="16.5" r="1.7"/><circle cx="4.2" cy="16.5" r="1.7"/><path d="M12 4.7V9M18.3 15.6 15 13.7M5.7 15.6 9 13.7"/></svg></span>Ondatrace Delivery Agents</h2>
             <p>A shared brain for your team’s deadlines that finds the hidden risks no single person can see.</p>
@@ -220,7 +222,7 @@
               <p class="card-more-links"><a href="/thesis/">How it works</a> · <a href="https://registry.modelcontextprotocol.io/?q=com.ondatrace">Listed on the MCP Registry</a></p>
               </div>
             </details>
-            <p class="skill-status">Shared folder, hosted or self-hosted · <a href="#ways-to-get-it">compare</a> · open source (AGPL-3.0)</p>
+            <p class="skill-status">Shared folder, hosted or self-hosted · open source (AGPL-3.0)</p>
             <div class="hero-ctas">
                <a class="btn btn-primary" href="/try/">Try the team demo</a>
                <a class="btn btn-ghost btn-wide" href="/ai-skills/shared-memory/ondatrace-shared-memory.zip" download><span class="btn-kind">Requires a shared folder</span>Download Claude skill</a>
@@ -233,69 +235,6 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="ways-to-get-it" aria-labelledby="ways-heading">
-      <div class="wrap">
-        <h2 id="ways-heading">Four ways to get it</h2>
-        <p class="section-lede">Download skills for yourself, share a folder with your team, use the hosted agents, or run the full app on your own servers.</p>
-        <div class="cards cards-2 ways">
-          <div class="card">
-            <p class="way-tag">For you</p>
-            <h3>Download PMO Skills</h3>
-            <dl>
-              <dt>What you do</dt><dd>Download the ZIP and add the skills to the AI assistant you already use.</dd>
-              <dt>Shared team memory</dt><dd>No. Each skill works inside one conversation.</dd>
-              <dt>Your data</dt><dd>Stays in your assistant’s conversation.</dd>
-              <dt>What you run</dt><dd>Nothing.</dd>
-              <dt>Cost</dt><dd>Free and open source.</dd>
-            </dl>
-            <a class="btn btn-primary" href="#pmo-skills">Get PMO Skills</a>
-          </div>
-          <div class="card">
-            <p class="way-tag">For your team</p>
-            <h3>Shared-folder Delivery Agents skill</h3>
-            <dl>
-              <dt>What you do</dt><dd>Everyone uploads the Claude skill. The leader follows a guided setup that creates a SharePoint workspace with a private folder for each project manager.</dd>
-              <dt>You need</dt><dd>Custom skills and an approved connector with suitable file access. Manual upload is possible if write tools are disabled.</dd>
-              <dt>Shared team memory</dt><dd>Each project manager keeps a context graph and approves what goes up to the leader’s portfolio graph. Project dashboards and portfolio views on request.</dd>
-              <dt>Agents included</dt><dd>Capture, status, risk, insights, decisions and outcomes, follow-ups and forecasts, weekly status and leader summaries, retrospectives, coaching. The same rules as the hosted app, and it learns each person's working rules from their corrections, with their approval.</dd>
-              <dt>Your data</dt><dd>Stored in your chosen shared folder and processed by your approved AI assistant. No Ondatrace account.</dd>
-              <dt>What you run</dt><dd>No dedicated server. Reviews run when requested; no app-enforced approvals or continuous monitoring.</dd>
-              <dt>Cost</dt><dd>Free, open-source skill (AGPL-3.0). Your AI and storage costs still apply.</dd>
-            </dl>
-            <p>The setup walks you through the folders and permissions step by step, then a practice run with fictional projects before real work.</p>
-            <a class="btn btn-primary" href="/ai-skills/shared-memory/ondatrace-shared-memory.zip" download>Download Claude skill (ZIP)</a>
-            <a href="https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory">View skill source and setup guide</a>
-          </div>
-          <div class="card way-featured">
-            <p class="way-tag">For your team</p>
-            <h3>Use the hosted Delivery Agents</h3>
-            <dl>
-              <dt>What you do</dt><dd>Contact us. We set up a workspace for your team at app.ondatrace.com, and you add the Ondatrace connector in Claude.</dd>
-              <dt>You need</dt><dd>A paid Claude plan (Pro, Max, Team or Enterprise).</dd>
-              <dt>Shared team memory</dt><dd>Yes.</dd>
-              <dt>Your data</dt><dd>Kept in Ondatrace’s hosted service, as described in our <a href="/privacy/">privacy notice</a>.</dd>
-              <dt>What you run</dt><dd>Nothing. Ondatrace handles updates, backups and security.</dd>
-              <dt>Cost</dt><dd>Hosting requires a fee; contact us for options. The AI work runs on your own Claude plan, so you pay Anthropic for your own AI usage.</dd>
-            </dl>
-            <a class="btn btn-primary" href="#hosted">Ask about hosted options</a>
-            <a href="/claude/">Already a customer? Set up the Claude connector</a>
-          </div>
-          <div class="card">
-            <p class="way-tag">For your team, on your servers</p>
-            <h3>Self-host Delivery Agents</h3>
-            <dl>
-              <dt>What you do</dt><dd>Run the open-source app and a PostgreSQL database at your own HTTPS address.</dd>
-              <dt>Shared team memory</dt><dd>Yes.</dd>
-              <dt>Your data</dt><dd>Stays in your own database and servers.</dd>
-              <dt>What you run</dt><dd>Everything. You own updates, backups and security.</dd>
-              <dt>Cost</dt><dd>Free software (AGPL-3.0). You pay for your own hosting and AI usage.</dd>
-            </dl>
-            <a class="btn btn-ghost" href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting">Self-hosting guide</a>
-          </div>
-        </div>
-        <p class="section-note">Not sure? Start with PMO Skills for yourself, or <a href="/try/">try the team demo</a>.</p>
-      </div>
-    </section>
     <section class="section" id="demo">
       <div class="wrap">
         <h2>Try the interactive demo</h2>
