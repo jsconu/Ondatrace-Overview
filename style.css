@@ -1088,6 +1088,7 @@ main a:not(.btn):not(.card-link):not(.tpl-preview) { color: var(--accent-ink); t
 .hero.celestial-home .hero-sub { max-width: 530px; color: #d6e8df; }
 .hero.celestial-home .hero-sub { margin-bottom: 26px; }
 .hero-workshop-note { margin: 12px 0 0; font-size: .95rem; color: #a6c9bf; }
+.hero.celestial-home .hero-events-heading { margin: 0 0 12px; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #a6fff0; }
 .hero.celestial-home .btn-ghost.btn-closed, .hero.celestial-home .btn-ghost.btn-closed:hover { cursor: default; transform: none; color: #9fb8b1; border-color: rgba(202, 229, 246, .25); border-style: dashed; }
 .hero.celestial-home .hero-eyebrow,
 .hero.celestial-agent .hero-eyebrow,
