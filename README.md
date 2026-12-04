@@ -1,11 +1,11 @@
 # Ondatrace Website
 
-This repository maintains the public website at [ondatrace.com](https://ondatrace.com), including the interactive demo, AI Skills pages, product documentation and policy pages.
+This repository maintains the public website at [ondatrace.com](https://ondatrace.com), including the interactive demo, AI Skills and Agents section, product documentation and policy pages.
 
 For the open-source application, product thesis, architecture, evaluation materials, and AI-assisted development methodology, visit **[Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents)**.
 
 - [Interactive demo](https://ondatrace.com/try/)
-- [AI Skills](https://ondatrace.com/ai-skills/)
+- [AI Skills](https://ondatrace.com/#ai-skills)
 - [AI development methodology](https://github.com/jsconu/ondatrace-delivery-agents/blob/main/docs/AI_COLLABORATION.md)
 
 ## Maintaining the site
