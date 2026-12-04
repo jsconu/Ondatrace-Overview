@@ -89,6 +89,7 @@
     }
     .skill-status { font-size: .95rem; font-weight: 600; }
     .skill-count strong { font-size: clamp(2rem, 3.5vw, 2.75rem); color: var(--ink); }
+    .skill-count small.count-since { font-size: .75rem; font-weight: 500; opacity: .75; }
     @media (max-width: 760px) {
       .skill-intro { grid-template-columns: 1fr; }
     }
@@ -149,7 +150,7 @@
     /* Old link anchors at the top of a card: keep them, but out of the layout. */
     .skill-cards .hub-product { position: relative; }
     .skill-cards .hub-product > span[aria-hidden="true"]:empty { position: absolute; top: 0; left: 0; }
-    /* Side by side, both cards share one row grid so label, title, text, "See how it works" and buttons line up. */
+    /* Side by side, both cards share one row grid so label, title, text, "After you download", count and buttons line up. */
     @media (min-width: 761px) {
       .skill-cards { align-items: stretch; }
       /* A size container can't share its parent's rows, so the diagram's container moves to the fold-out body. */
@@ -175,6 +176,9 @@
     .ways dd { margin: 0; color: var(--ink); line-height: 1.45; }
     .ways .way-featured { border-color: var(--accent-ink); }
     .card-more-links { font-size: .9rem; }
+    .card-steps { font-size: .95rem; gap: 8px; }
+    .card-steps p, .card-steps ol { margin: 0; }
+    .card-steps ol { padding-left: 1.25rem; display: grid; gap: 6px; }
     .btn-kind { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 999px; padding: 2px 7px; margin-right: 2px; }
   </style>
 </head>
@@ -207,24 +211,23 @@
             <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h6"/><path d="M8 8h6M8 11.5h3.5"/><circle cx="16" cy="15" r="3.6"/><path d="m18.6 17.6 2.4 2.4"/></svg></span>PMO Skills</h2>
             <p>Free, open-source skills that turns your AI assistant (Claude, ChatGPT, etc.) into an experienced project manager.</p>
             <details class="card-more">
-              <summary>See how it works</summary>
-              <div class="card-more-body">
-              <p>Give your AI assistant a status report, meeting transcript or project plan. The skills help you analyze your work and decide what to do next.</p>
-            <p><strong>Try it:</strong> Ask your assistant whether a release slip affects your launch. It can check the project tools you already connected. You can also share a file or paste an excerpt.</p>
-            <figure class="viz viz-solo" aria-label="PMO Skills: you share one document, the skill applies a method, and you get an answer in that conversation">
-              <div class="viz-step"><span class="viz-k">You share</span>This week’s status report</div>
-              <span class="viz-arrow" aria-hidden="true"></span>
-              <div class="viz-step"><span class="viz-k">The skill checks</span>Dates and claims against the evidence</div>
-              <span class="viz-arrow" aria-hidden="true"></span>
-              <div class="viz-step viz-out"><span class="viz-k">You get</span>“Green” isn’t backed by the plan</div>
-              <figcaption>One person · one conversation · nothing shared</figcaption>
-            </figure>
+              <summary>After you download</summary>
+              <div class="card-more-body card-steps">
+                <p><strong>Claude (web, desktop or mobile)</strong></p>
+                <ol>
+                  <li>Unzip the download. Inside is one ZIP per skill.</li>
+                  <li>In Claude’s settings, turn on code execution and file creation, then upload each skill ZIP you want under Skills (see <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" rel="noopener" target="_blank">Claude’s help page</a>).</li>
+                  <li>Start a chat and ask in your own words, for example “Check the Harbor status draft before I send it.”</li>
+                </ol>
+                <p><strong>ChatGPT, Gemini, Copilot and others:</strong> use <em>Download one file</em> below to get <em>pmo-skills-all.md</em>, attach it to a Project, GPT or Gem, and tell it to follow the matching skill when your request fits.</p>
+                <p><strong>Claude Code:</strong> install straight from GitHub with the <a href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" rel="noopener" target="_blank">two commands in the README</a>.</p>
               </div>
             </details>
-            <p class="skill-count"><strong><span id="pmo-downloads">219</span></strong> <small>downloads</small></p>
+            <p class="skill-count"><strong><span id="pmo-downloads">225</span></strong> <small>downloads</small> <small class="count-since">since 11/2026</small></p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="/try-skills/" rel="noopener" target="_blank">Try the demo</a>
-              <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" aria-label="Download PMO Skills ZIP from GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
+              <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" aria-label="Download PMO Skills ZIP from GitHub"><span class="btn-kind">Claude · 25 skill ZIPs</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
+              <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.md" aria-label="Download PMO Skills as one file for ChatGPT, Gemini, Copilot and other assistants"><span class="btn-kind">ChatGPT · Gemini · Copilot</span>Download one file</a>
               <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills" aria-label="View PMO Skills on GitHub" rel="noopener" target="_blank"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a>
               <a class="btn btn-ghost" href="https://www.agensi.io/r/JUSTIN?to=/creators/justin" rel="sponsored noopener" aria-label="Get PMO Skills on Agensi" target="_blank"><svg class="btn-logo btn-logo-agensi" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 6 5.3 1.5h4.9L13 6l-2.8 4.5H5.3z"/><path d="M11 6l2.8-4.5h4.9L21.5 6l-2.8 4.5h-4.9z"/><path d="M0.5 6h2.4M21.1 6h2.4M9.6 6h4.8" stroke-linecap="round"/></g></svg>Get on Agensi</a>
             </div>
@@ -239,28 +242,24 @@
             <h2 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.4"/><rect x="9" y="9" width="6" height="6" rx="1.6"/><circle cx="12" cy="3" r="1.7"/><circle cx="19.8" cy="16.5" r="1.7"/><circle cx="4.2" cy="16.5" r="1.7"/><path d="M12 4.7V9M18.3 15.6 15 13.7M5.7 15.6 9 13.7"/></svg></span>Ondatrace Delivery Agents</h2>
             <p>A shared brain and operating system for your team that surfaces hidden risks, discrepancies, and timeline threats proactively across tools you connect to Claude.</p>
             <details class="card-more">
-              <summary>See how it works</summary>
-              <div class="card-more-body">
-              <p>Updates from the tools your team already connects to its assistant build one memory of every commitment, decision, and dependency. The agents read across it to catch things like a slip in Slack that the plan in Jira hasn’t caught up with. Then the whole team works from the same evidence.</p>
-            <p><strong>Try it:</strong> See how a late dependency affects a customer promise and what the team can still do.</p>
-            <figure class="viz viz-team" aria-label="Delivery Agents: updates from Jira, Slack, email and meetings go into a shared team memory, agents connect them and flag a hidden risk that the whole team sees">
-              <ul class="viz-sources" aria-label="Updates from your tools"><li>Jira</li><li>Slack</li><li>Email</li><li>Meetings</li></ul>
-              <div class="viz-brain">
-                <p class="viz-brain-title">Shared team memory</p>
-                <p class="viz-brain-sub">Commitments · decisions · dependencies · evidence</p>
-                <ul class="viz-agents" aria-label="Agents"><li>Timelines</li><li>Risks</li><li>Decisions</li></ul>
-              </div>
-              <div class="viz-alert"><span class="viz-k">Hidden risk found</span>A vendor slipped two weeks in Slack. The May 14 launch in Jira still says green.</div>
-              <p class="viz-team-note"><span class="viz-avatars" aria-hidden="true"><i>PM</i><i>EN</i><i>CX</i></span>The whole team sees the same flag and the evidence</p>
-            </figure>
-              <p class="card-more-links"><a href="/thesis/" rel="noopener" target="_blank">How it works</a> · <a href="https://registry.modelcontextprotocol.io/?q=com.ondatrace" rel="noopener" target="_blank">Listed on the MCP Registry</a></p>
+              <summary>After you download</summary>
+              <div class="card-more-body card-steps">
+                <p><strong>Claude skill (shared folder)</strong></p>
+                <ol>
+                  <li>Upload <em>ondatrace-shared-memory.zip</em> as it is under Skills in Claude’s settings and turn it on (see <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" rel="noopener" target="_blank">Claude’s help page</a>). Your organization must allow custom skills.</li>
+                  <li>Connect the Microsoft 365 connector.</li>
+                  <li><strong>Leader:</strong> start a chat and say “Set up Ondatrace shared memory for my PMO.” Claude walks you through the roster, a private SharePoint site, folders, permissions and a practice run.</li>
+                  <li><strong>Each project manager:</strong> install the same skill, then say “Start my Ondatrace project folder:” followed by the link your leader sent.</li>
+                </ol>
+                <p><strong>Source code (self-hosted):</strong> unzip it and follow <a href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting" rel="noopener" target="_blank">Self-hosting in the README</a>. You need Python, PostgreSQL and someone to run the server.</p>
               </div>
             </details>
+            <p class="skill-count"><strong><span id="agents-downloads">0</span></strong> <small>downloads</small> <small class="count-since">since 12/2026</small></p>
             <div class="hero-ctas">
                <a class="btn btn-primary" href="/try/" rel="noopener" target="_blank">Try the team demo</a>
-               <a class="btn btn-ghost btn-wide" href="/ai-skills/shared-memory/ondatrace-shared-memory.zip" download><span class="btn-kind">Serverless · Shared folder</span>Download Claude skill</a>
+               <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents/releases/latest/download/ondatrace-shared-memory.zip"><span class="btn-kind">Serverless · Shared folder</span>Download Claude skill</a>
                <a class="btn btn-ghost btn-wide" href="#hosted" rel="noopener" target="_blank"><span class="btn-kind">MCP · Hosted by Ondatrace</span>Ask about hosting</a>
-               <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents/archive/refs/heads/main.zip" aria-label="Download Ondatrace Delivery Agents source ZIP from GitHub"><span class="btn-kind">MCP · Self-hosted</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download source code</a>
+               <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents/releases/latest/download/ondatrace-delivery-agents-source.zip" aria-label="Download Ondatrace Delivery Agents source ZIP from GitHub"><span class="btn-kind">MCP · Self-hosted</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download source code</a>
                <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents" aria-label="View Ondatrace Delivery Agents on GitHub" rel="noopener" target="_blank"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a>
              </div>
           </article>
@@ -352,15 +351,14 @@
           const response = await fetch("/ai-skills/counts.json", { cache: "no-cache" });
           if (!response.ok) return;
           const counts = await response.json();
-          const keys = ["pmo"];
+          const keys = ["pmo", "agents"];
           if (!keys.every(key => Number.isSafeInteger(counts[key]?.count) &&
               counts[key].count >= 0 && typeof counts[key].label === "string")) return;
-          if (counts.total.count !== counts.pmo.count) return;
           try {
-            const pmo = await githubDownloads("pmo-skills");
-            const livePmo = liveCount(pmo, counts.pmo);
-            counts.pmo = livePmo;
-            counts.total.count = livePmo.count;
+            const [pmo, agents] = await Promise.all([
+              githubDownloads("pmo-skills"), githubDownloads("ondatrace-delivery-agents")]);
+            counts.pmo = liveCount(pmo, counts.pmo);
+            counts.agents = liveCount(agents, counts.agents);
             hasLiveCounts = true;
           } catch {
             if (hasLiveCounts) return;

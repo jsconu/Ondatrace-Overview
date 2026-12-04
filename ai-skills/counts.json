@@ -1,11 +1,12 @@
 {
   "pmo": {
-    "count": 219,
+    "count": 225,
     "label": "downloads",
     "agensiUses": null
   },
-  "total": {
-    "count": 219,
-    "label": "PMO Skills downloads"
+  "agents": {
+    "count": 0,
+    "label": "downloads",
+    "agensiUses": null
   }
 }

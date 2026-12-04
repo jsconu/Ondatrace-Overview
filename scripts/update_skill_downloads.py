@@ -1,4 +1,6 @@
-"""Refresh the static AI Skills page with one complete snapshot of GitHub downloads and Agensi listing uses."""
+"""Write ai-skills/counts.json: GitHub release downloads (plus Agensi listing uses) for PMO Skills and Delivery Agents.
+
+The homepage reads this snapshot and refreshes the GitHub part live."""
 
 import json
 import os
@@ -76,7 +78,7 @@ def downloads_by_file(repository):
             if asset["state"] == "uploaded" and asset["name"].endswith((".zip", ".md")):
                 totals[asset["name"]] += asset["download_count"]
     if not totals:
-        raise ValueError(f"No published skill assets found in {repository}")
+        raise ValueError(f"No published download assets found in {repository}")
     return totals
 
 
@@ -101,24 +103,14 @@ def log_pmo_ranking(files, listing_uses):
     print(f"Full PMO bundle: {bundles:,} downloads")
 
 
-def replace_element(html, pattern, replacement):
-    html, matches = re.subn(pattern, lambda _: replacement, html)
-    if matches != 1:
-        raise ValueError(f"Expected one dashboard element matching {pattern}")
-    return html
-
-
 def main():
-    path = Path(__file__).resolve().parents[1] / "ai-skills/index.html"
-    html = path.read_text()
     snapshot = {}
-    total = 0
-    for element, repo in (("pmo", "pmo-skills"),):
+    for element, repo in (("pmo", "pmo-skills"), ("agents", "ondatrace-delivery-agents")):
         files = downloads_by_file(repo)
         downloads = sum(files.values())
         count = downloads
         label = "downloads"
-        listing_uses = {slug: agensi_uses(slug) for slug in AGENSI_LISTINGS[element]}
+        listing_uses = {slug: agensi_uses(slug) for slug in AGENSI_LISTINGS.get(element, [])}
         if element == "pmo":
             log_pmo_ranking(files, listing_uses)
         live = [n for n in listing_uses.values() if n is not None]
@@ -127,17 +119,9 @@ def main():
             count += uses
             label = f"combined · {downloads:,} GitHub + {uses:,} Agensi downloads"
         snapshot[element] = {"count": count, "label": label, "agensiUses": sum(live) if live else None}
-        total += count
-        tag = f'span id="{element}-downloads"'
-        row = f'<{tag}>{count:,}</span></strong> <small>{label}</small>'
-        html = replace_element(html, f'<{tag}>[^<]*</span></strong> <small>[^<]*</small>', row)
         print(f"{repo}: {count:,} {label}")
-    title = "PMO Skills downloads"
-    html = replace_element(html, r'<span id="total-downloads">[^<]*</span></strong> <small>[^<]*</small>',
-                           f'<span id="total-downloads">{total:,}</span></strong> <small>{title}</small>')
-    snapshot["total"] = {"count": total, "label": title}
-    path.write_text(html)
-    path.with_name("counts.json").write_text(json.dumps(snapshot, indent=2) + "\n")
+    path = Path(__file__).resolve().parents[1] / "ai-skills/counts.json"
+    path.write_text(json.dumps(snapshot, indent=2) + "\n")
 
 
 if __name__ == "__main__":
