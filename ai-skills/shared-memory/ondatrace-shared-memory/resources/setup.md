@@ -58,3 +58,5 @@ Claude help:
 
 Full application: https://github.com/jsconu/ondatrace-delivery-agents
 License: AGPL-3.0; see LICENSE.
+
+Private six-category delivery leadership coaching and project-relevant industry watch are available on request in resources/agents/guidance.md. Industry research requires the assistant's web search; neither uses a server-side model or runs on a schedule.
