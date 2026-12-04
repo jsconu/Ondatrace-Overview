@@ -5,6 +5,18 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Social visitors should see the homepage hero, not an old section anchor.
+    (() => {
+      const referrer = document.referrer ? new URL(document.referrer).hostname : "";
+      const source = new URLSearchParams(location.search).get("utm_source") || "";
+      const fromLinkedIn = /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/i.test(referrer) || /linkedin|lnkd\.in/i.test(source);
+      const sameSite = referrer === location.hostname;
+      if (location.hash && fromLinkedIn && !sameSite) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>Ondatrace | Validate Project Timelines and Risks Across Tools</title>

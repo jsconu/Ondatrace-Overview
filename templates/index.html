@@ -9,14 +9,17 @@
   <script>
     (() => {
       const sections = {"pmo-skills":"pmo-skills","ondatrace":"ondatrace","delivery-agents":"delivery-agents","ways-to-get-it":"ways-to-get-it"};
+      const referrer = document.referrer ? new URL(document.referrer).hostname : "";
+      const source = new URLSearchParams(location.search).get("utm_source") || "";
+      const fromLinkedIn = /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/i.test(referrer) || /linkedin|lnkd\.in/i.test(source);
       const old = location.hash.slice(1);
-      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "ai-skills";
-      location.replace('/' + location.search + '#' + target);
+      const target = !fromLinkedIn && Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "";
+      location.replace('/' + location.search + (target ? '#' + target : ''));
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=/#ai-skills"></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
 </head>
 <body>
-  <p>This page has moved. <a href="/#ai-skills" rel="noopener" target="_blank">Continue to AI Skills and Agents</a>.</p>
+  <p>This page has moved. <a href="/" rel="noopener" target="_blank">Continue to AI Skills and Agents</a>.</p>
 </body>
 </html>

@@ -9,8 +9,11 @@
   <script>
     (() => {
       const sections = {"top":"top","pmo-skills":"pmo-skills","ondatrace":"ondatrace","ondatrace-lite":"ondatrace-lite","delivery-agents":"delivery-agents","ways-to-get-it":"ways-to-get-it","ways-heading":"ways-heading","total-downloads":"ai-skills","pmo-downloads":"pmo-skills"};
+      const referrer = document.referrer ? new URL(document.referrer).hostname : "";
+      const source = new URLSearchParams(location.search).get("utm_source") || "";
+      const fromLinkedIn = /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/i.test(referrer) || /linkedin|lnkd\.in/i.test(source);
       const old = location.hash.slice(1);
-      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "";
+      const target = !fromLinkedIn && Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "";
       location.replace('/' + location.search + (target ? '#' + target : ''));
     })();
   </script>

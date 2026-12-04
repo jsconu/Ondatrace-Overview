@@ -9,14 +9,17 @@
   <script>
     (() => {
       const sections = {"pricing":"consulting","ways-to-get-it":"ways-to-get-it","delivery-agents":"delivery-agents","ondatrace":"ondatrace"};
+      const referrer = document.referrer ? new URL(document.referrer).hostname : "";
+      const source = new URLSearchParams(location.search).get("utm_source") || "";
+      const fromLinkedIn = /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/i.test(referrer) || /linkedin|lnkd\.in/i.test(source);
       const old = location.hash.slice(1);
-      const target = Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "ondatrace";
-      location.replace('/' + location.search + '#' + target);
+      const target = !fromLinkedIn && Object.prototype.hasOwnProperty.call(sections, old) ? sections[old] : "";
+      location.replace('/' + location.search + (target ? '#' + target : ''));
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=/#ondatrace"></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
 </head>
 <body>
-  <p>This page has moved. <a href="/#ondatrace" rel="noopener" target="_blank">Continue to Ondatrace Delivery Agents</a>.</p>
+  <p>This page has moved. <a href="/" rel="noopener" target="_blank">Continue to Ondatrace Delivery Agents</a>.</p>
 </body>
 </html>
