@@ -146,6 +146,18 @@
       .skill-cards .hero-ctas { grid-template-columns: 1fr; }
     }
     .skill-cards .hub-product > .skill-title { align-self: start; }
+    /* Old link anchors at the top of a card: keep them, but out of the layout. */
+    .skill-cards .hub-product { position: relative; }
+    .skill-cards .hub-product > span[aria-hidden="true"]:empty { position: absolute; top: 0; left: 0; }
+    /* Side by side, both cards share one row grid so label, title, text, "See how it works" and buttons line up. */
+    @media (min-width: 761px) {
+      .skill-cards { align-items: stretch; }
+      /* A size container can't share its parent's rows, so the diagram's container moves to the fold-out body. */
+      .skill-cards .hub-product { container-type: normal; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
+      .skill-cards .card-more-body { container-type: inline-size; }
+      .skill-cards .hub-product > .skill-title { align-self: center; }
+      .skill-cards #ondatrace .hero-ctas { grid-row: 6; }
+    }
     .skill-cards .hub-product .hero-ctas { margin-top: 4px; }
     .card-more { border-top: 1px solid var(--border); padding-top: .9rem; }
     .card-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-ink); }
