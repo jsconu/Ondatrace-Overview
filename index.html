@@ -33,6 +33,124 @@
   }
 }
   </script>
+  <style>
+    #top [id] { scroll-margin-top: 7rem; }
+    @media (max-width: 520px) { #top [id] { scroll-margin-top: 10rem; } }
+    .skill-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr);
+      align-items: center;
+      gap: clamp(1.75rem, 5vw, 5rem);
+    }
+    .skill-total {
+      margin: 0;
+      padding: .35rem 0 .35rem clamp(1.4rem, 3vw, 3rem);
+      border-inline-start: 3px solid var(--accent-ink);
+      display: grid;
+      gap: .4rem;
+    }
+    .skill-total strong, .skill-count strong {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+    .skill-total strong {
+      font-size: clamp(3.75rem, 7vw, 6.25rem);
+      color: var(--accent-ink);
+      overflow-wrap: anywhere;
+    }
+    .skill-total small, .skill-count small {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .skill-count, .skill-status {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .skill-count {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .4rem .65rem;
+    }
+    .skill-status { font-size: .95rem; font-weight: 600; }
+    .skill-count strong { font-size: clamp(2rem, 3.5vw, 2.75rem); color: var(--ink); }
+    @media (max-width: 760px) {
+      .skill-intro { grid-template-columns: 1fr; }
+    }
+    .skill-cards { row-gap: 16px; }
+    #ondatrace { position: relative; }
+    #ondatrace-lite, #delivery-agents { position: absolute; inset-block-start: 0; }
+    .skill-title { display: flex; align-items: center; gap: 14px; }
+    .skill-icon {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+    }
+    .skill-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .skill-icon-pmo { color: var(--accent-ink); background: var(--accent-ink-bg); }
+    .skill-icon-agent { color: var(--accent-ink); background: var(--accent-ink-bg); }
+    .audience { margin: 0 0 10px; color: var(--accent-ink) !important; display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+    .audience svg { height: 30px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .skill-cards .btn-logo { width: 18px; height: 18px; flex: none; }
+    .skill-cards .btn-logo-agensi { width: 26px; height: 14px; color: #5b5ff0; }
+    .skill-cards .hub-product h2 { margin: 0; }
+    .skill-cards .hero-ctas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 0;
+      align-content: start;
+    }
+    .skill-cards .hero-ctas .btn {
+      min-width: 0;
+      min-height: 44px;
+      gap: 8px;
+      padding: 10px 12px;
+      line-height: 1.3;
+    }
+    .skill-cards .hero-ctas :is(.btn-primary, .btn-wide) { grid-column: 1 / -1; }
+    .skill-cards { align-items: start; }
+    @media (min-width: 761px) {
+      .skill-cards #pmo-skills { grid-column: 1; }
+      .skill-cards #ondatrace { grid-column: 2; }
+    }
+    @media (max-width: 420px) {
+      .skill-cards .hero-ctas { grid-template-columns: 1fr; }
+    }
+    .skill-cards .hub-product > .skill-title { align-self: start; }
+    .skill-cards .hub-product .hero-ctas { margin-top: 4px; }
+    .card-more { border-top: 1px solid var(--border); padding-top: .9rem; }
+    .card-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-ink); }
+    .card-more summary::-webkit-details-marker { display: none; }
+    .card-more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+    .card-more[open] summary::before { transform: rotate(45deg); }
+    .card-more summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+    .card-more-body { display: grid; gap: 12px; margin-top: 12px; }
+    .ways .card { display: flex; flex-direction: column; gap: 10px; }
+    .ways .card .btn { margin-top: auto; align-self: flex-start; }
+    .ways h3 { margin: 0; }
+    .way-tag { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+    .ways dl { margin: 0 0 8px; display: grid; gap: 2px; }
+    .ways dt { font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+    .ways dd { margin: 0; color: var(--ink); line-height: 1.45; }
+    .ways .way-featured { border-color: var(--accent-ink); }
+    .card-more-links { font-size: .9rem; }
+    .btn-kind { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 999px; padding: 2px 7px; margin-right: 2px; }
+  </style>
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to main content</a>
@@ -46,25 +164,49 @@
         <p class="hero-sub">
           Ondatrace builds AI agents and skills for project managers, product operations, and anyone working toward a shared deadline. Check one report on your own, or give your team a shared brain that finds the hidden risks across your tools.
         </p>
-        <div class="hero-ctas">
-          <a href="try/" class="btn btn-primary btn-large">Try the interactive demo</a>
-          <a href="ai-skills/#ways-to-get-it" class="btn btn-ghost btn-large">Turbocharge your PMO with our team of Delivery Agents</a>
-          <a href="ai-skills/#pmo-skills" class="btn btn-ghost btn-large">Download 26 free PMO Skills for Claude</a>
-        </div>
-        <p class="section-note">Ondatrace Delivery Agents are <a href="https://github.com/jsconu/ondatrace-delivery-agents">open source on GitHub</a>. The interactive demo uses fictional data.</p>
       </div>
     </section>
 
-    <section class="section" id="products">
+    <section class="section" id="ai-skills" aria-label="AI Skills and Agents">
       <div class="wrap">
-        <h2>What we offer</h2>
-        <p class="section-lede">PMO Skills for you, in one conversation. Delivery Agents for your team, with a shared memory that keeps watch on every deadline.</p>
-        <div class="hub-products hub-products-3">
-
-          <article class="hub-product hub-product-team">
+        <div class="hub-products skill-cards">
+          <article class="hub-product" id="pmo-skills">
+            <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span>For you</span></p>
+            <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h6"/><path d="M8 8h6M8 11.5h3.5"/><circle cx="16" cy="15" r="3.6"/><path d="m18.6 17.6 2.4 2.4"/></svg></span>PMO Skills</h2>
+            <p>Free, open-source skills that turns your AI assistant (Claude, ChatGPT, etc.) into an experienced project manager.</p>
+            <details class="card-more">
+              <summary>See how it works</summary>
+              <div class="card-more-body">
+              <p>Hand it a status report, a meeting, or a plan. Each skill works inside one conversation and keeps no shared record.</p>
+            <p><strong>Try it:</strong> Ask your assistant whether a release slip affects your launch. It can check the project tools you already connected. You can also share a file or paste an excerpt.</p>
+            <figure class="viz viz-solo" aria-label="PMO Skills: you share one document, the skill applies a method, and you get an answer in that conversation">
+              <div class="viz-step"><span class="viz-k">You share</span>This week’s status report</div>
+              <span class="viz-arrow" aria-hidden="true"></span>
+              <div class="viz-step"><span class="viz-k">The skill checks</span>Dates and claims against the evidence</div>
+              <span class="viz-arrow" aria-hidden="true"></span>
+              <div class="viz-step viz-out"><span class="viz-k">You get</span>“Green” isn’t backed by the plan</div>
+              <figcaption>One person · one conversation · nothing shared</figcaption>
+            </figure>
+              </div>
+            </details>
+            <p class="skill-count"><strong><span id="pmo-downloads">219</span></strong> <small>downloads</small></p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" aria-label="Download PMO Skills ZIP from GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
+              <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills" aria-label="View PMO Skills on GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a>
+              <a class="btn btn-ghost" href="https://www.agensi.io/r/JUSTIN?to=/creators/justin" rel="sponsored" aria-label="Get PMO Skills on Agensi"><svg class="btn-logo btn-logo-agensi" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 6 5.3 1.5h4.9L13 6l-2.8 4.5H5.3z"/><path d="M11 6l2.8-4.5h4.9L21.5 6l-2.8 4.5h-4.9z"/><path d="M0.5 6h2.4M21.1 6h2.4M9.6 6h4.8" stroke-linecap="round"/></g></svg>Get on Agensi</a>
+            </div>
+          </article>
+          <article class="hub-product" id="ondatrace">
+            <span id="ondatrace-lite" aria-hidden="true"></span>
+            <span id="delivery-agents" aria-hidden="true"></span>
             <p class="audience"><svg viewBox="0 0 56 24" aria-hidden="true" focusable="false"><circle cx="28" cy="7" r="3.2"/><path d="M21.5 21v-1.2a6.5 6.5 0 0 1 13 0V21"/><circle cx="15" cy="9.5" r="2.6"/><path d="M9.6 21v-.9a5.4 5.4 0 0 1 9-4"/><circle cx="41" cy="9.5" r="2.6"/><path d="M46.4 21v-.9a5.4 5.4 0 0 0-9-4"/></svg><span>For your team</span></p>
-            <h3 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.4"/><rect x="9" y="9" width="6" height="6" rx="1.6"/><circle cx="12" cy="3" r="1.7"/><circle cx="19.8" cy="16.5" r="1.7"/><circle cx="4.2" cy="16.5" r="1.7"/><path d="M12 4.7V9M18.3 15.6 15 13.7M5.7 15.6 9 13.7"/></svg></span>Delivery Agents</h3>
-            <p>A shared brain for your team’s deadlines. It remembers every commitment, decision, and dependency, and its agents find the hidden risks no single person can see.</p>
+            <h2 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.4"/><rect x="9" y="9" width="6" height="6" rx="1.6"/><circle cx="12" cy="3" r="1.7"/><circle cx="19.8" cy="16.5" r="1.7"/><circle cx="4.2" cy="16.5" r="1.7"/><path d="M12 4.7V9M18.3 15.6 15 13.7M5.7 15.6 9 13.7"/></svg></span>Ondatrace Delivery Agents</h2>
+            <p>A shared brain for your team’s deadlines that finds the hidden risks no single person can see.</p>
+            <details class="card-more">
+              <summary>See how it works</summary>
+              <div class="card-more-body">
+              <p>Updates from the tools your team already connects to its assistant build one memory of every commitment, decision, and dependency. The agents read across it to catch things like a slip in Slack that the plan in Jira hasn’t caught up with. Then the whole team works from the same evidence.</p>
+            <p><strong>Try it:</strong> See how a late dependency affects a customer promise and what the team can still do.</p>
             <figure class="viz viz-team" aria-label="Delivery Agents: updates from Jira, Slack, email and meetings go into a shared team memory, agents connect them and flag a hidden risk that the whole team sees">
               <ul class="viz-sources" aria-label="Updates from your tools"><li>Jira</li><li>Slack</li><li>Email</li><li>Meetings</li></ul>
               <div class="viz-brain">
@@ -75,107 +217,271 @@
               <div class="viz-alert"><span class="viz-k">Hidden risk found</span>A vendor slipped two weeks in Slack. The May 14 launch in Jira still says green.</div>
               <p class="viz-team-note"><span class="viz-avatars" aria-hidden="true"><i>PM</i><i>EN</i><i>CX</i></span>The whole team sees the same flag and the evidence</p>
             </figure>
+              <p class="card-more-links"><a href="/thesis/">How it works</a> · <a href="https://registry.modelcontextprotocol.io/?q=com.ondatrace">Listed on the MCP Registry</a></p>
+              </div>
+            </details>
+            <p class="skill-status">Shared folder, hosted or self-hosted · <a href="#ways-to-get-it">compare</a> · open source (AGPL-3.0)</p>
             <div class="hero-ctas">
-              <a href="try/" class="btn btn-primary">Try the team demo</a>
-              <a href="ai-skills/#delivery-agents" class="btn btn-ghost">About Delivery Agents</a>
-            </div>
-          </article>
-
-          <article class="hub-product">
-            <h3>AI consulting</h3>
-            <p>Put AI to work across your PMO with shared workflows, standards and a practical plan.</p>
-            <figure class="hub-visual hub-today" aria-label="What Ondatrace consulting can help with">
-              <p class="hub-today-title">A coordinated AI approach</p>
-              <ul>
-                <li>Prioritized use cases</li>
-                <li>Shared data and review standards</li>
-                <li>A 30/60/90-day roadmap</li>
-              </ul>
-            </figure>
-            <p class="hub-note">Interested in consulting? Email ondatrace@ondatrace.com.</p>
-            <div class="hero-ctas">
-              <a href="consulting/" class="btn btn-ghost">About consulting</a>
-              <a href="mailto:ondatrace@ondatrace.com?subject=PMO%20AI%20consulting" class="btn btn-ghost">Email about consulting</a>
-            </div>
-          </article>
-
-          <article class="hub-product">
-            <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span>For you</span></p>
-            <h3 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h6"/><path d="M8 8h6M8 11.5h3.5"/><circle cx="16" cy="15" r="3.6"/><path d="m18.6 17.6 2.4 2.4"/></svg></span>PMO Skills</h3>
-            <p>Give the AI you already use a method for checking a deadline, preparing an update, or tracing a decision. Get a sharper answer right now in one conversation.</p>
-            <figure class="viz viz-solo" aria-label="PMO Skills: you share one document, the skill applies a method, and you get an answer in that conversation">
-              <div class="viz-step"><span class="viz-k">You share</span>This week’s status report</div>
-              <span class="viz-arrow" aria-hidden="true"></span>
-              <div class="viz-step"><span class="viz-k">The skill checks</span>Dates and claims against the evidence</div>
-              <span class="viz-arrow" aria-hidden="true"></span>
-              <div class="viz-step viz-out"><span class="viz-k">You get</span>“Green” isn’t backed by the plan</div>
-              <figcaption>One person · one conversation · nothing shared</figcaption>
-            </figure>
-            <p class="hub-note">Free and open source. Use the full collection in your own assistant.</p>
-            <div class="hero-ctas">
-              <a href="ai-skills/#pmo-skills" class="btn btn-primary">Get PMO Skills</a>
-            </div>
+               <a class="btn btn-primary" href="/try/">Try the team demo</a>
+               <a class="btn btn-ghost btn-wide" href="/ai-skills/shared-memory/ondatrace-shared-memory.zip" download><span class="btn-kind">Requires a shared folder</span>Download Claude skill</a>
+               <a class="btn btn-ghost btn-wide" href="#hosted"><span class="btn-kind">Hosted</span>Ask about hosting</a>
+               <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents/archive/refs/heads/main.zip" aria-label="Download Ondatrace Delivery Agents source ZIP from GitHub"><span class="btn-kind">Self-hosted</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
+               <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents" aria-label="View Ondatrace Delivery Agents on GitHub"><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View on GitHub</a>
+             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="start">
+    <section class="section section-alt" id="ways-to-get-it" aria-labelledby="ways-heading">
       <div class="wrap">
-        <h2>Where to start</h2>
-        <p class="section-lede">Is a green project slipping? See <a href="ai-project-risk-review/">how a PMO can use AI to check project risks across tools</a>.</p>
-        <div class="cards cards-3">
+        <h2 id="ways-heading">Four ways to get it</h2>
+        <p class="section-lede">Download skills for yourself, share a folder with your team, use the hosted agents, or run the full app on your own servers.</p>
+        <div class="cards cards-2 ways">
           <div class="card">
-            <h3>You have a status update to write</h3>
-            <p>Follow the <a href="weekly-pmo-status-report/">weekly PMO status report example</a> to separate confirmed progress from forecasts.</p>
+            <p class="way-tag">For you</p>
+            <h3>Download PMO Skills</h3>
+            <dl>
+              <dt>What you do</dt><dd>Download the ZIP and add the skills to the AI assistant you already use.</dd>
+              <dt>Shared team memory</dt><dd>No. Each skill works inside one conversation.</dd>
+              <dt>Your data</dt><dd>Stays in your assistant’s conversation.</dd>
+              <dt>What you run</dt><dd>Nothing.</dd>
+              <dt>Cost</dt><dd>Free and open source.</dd>
+            </dl>
+            <a class="btn btn-primary" href="#pmo-skills">Get PMO Skills</a>
           </div>
           <div class="card">
-            <h3>Your projects live in too many tools</h3>
-            <p>See <a href="trace-project-decisions/">how to trace a decision across Jira and meeting notes</a> and find which commitment still needs an update.</p>
+            <p class="way-tag">For your team</p>
+            <h3>Shared-folder Delivery Agents skill</h3>
+            <dl>
+              <dt>What you do</dt><dd>Everyone uploads the Claude skill. The leader follows a guided setup that creates a SharePoint workspace with a private folder for each project manager.</dd>
+              <dt>You need</dt><dd>Custom skills and an approved connector with suitable file access. Manual upload is possible if write tools are disabled.</dd>
+              <dt>Shared team memory</dt><dd>Each project manager keeps a context graph and approves what goes up to the leader’s portfolio graph. Project dashboards and portfolio views on request.</dd>
+              <dt>Agents included</dt><dd>Capture, status, risk, insights, decisions and outcomes, follow-ups and forecasts, weekly status and leader summaries, retrospectives, coaching. The same rules as the hosted app, and it learns each person's working rules from their corrections, with their approval.</dd>
+              <dt>Your data</dt><dd>Stored in your chosen shared folder and processed by your approved AI assistant. No Ondatrace account.</dd>
+              <dt>What you run</dt><dd>No dedicated server. Reviews run when requested; no app-enforced approvals or continuous monitoring.</dd>
+              <dt>Cost</dt><dd>Free, open-source skill (AGPL-3.0). Your AI and storage costs still apply.</dd>
+            </dl>
+            <p>The setup walks you through the folders and permissions step by step, then a practice run with fictional projects before real work.</p>
+            <a class="btn btn-primary" href="/ai-skills/shared-memory/ondatrace-shared-memory.zip" download>Download Claude skill (ZIP)</a>
+            <a href="https://github.com/jsconu/Ondatrace-Overview/tree/master/ai-skills/shared-memory/ondatrace-shared-memory">View skill source and setup guide</a>
+          </div>
+          <div class="card way-featured">
+            <p class="way-tag">For your team</p>
+            <h3>Use the hosted Delivery Agents</h3>
+            <dl>
+              <dt>What you do</dt><dd>Contact us. We set up a workspace for your team at app.ondatrace.com, and you add the Ondatrace connector in Claude.</dd>
+              <dt>You need</dt><dd>A paid Claude plan (Pro, Max, Team or Enterprise).</dd>
+              <dt>Shared team memory</dt><dd>Yes.</dd>
+              <dt>Your data</dt><dd>Kept in Ondatrace’s hosted service, as described in our <a href="/privacy/">privacy notice</a>.</dd>
+              <dt>What you run</dt><dd>Nothing. Ondatrace handles updates, backups and security.</dd>
+              <dt>Cost</dt><dd>Hosting requires a fee; contact us for options. The AI work runs on your own Claude plan, so you pay Anthropic for your own AI usage.</dd>
+            </dl>
+            <a class="btn btn-primary" href="#hosted">Ask about hosted options</a>
+            <a href="/claude/">Already a customer? Set up the Claude connector</a>
           </div>
           <div class="card">
-            <h3>Your team is trying AI on its own</h3>
-            <p><a href="mailto:ondatrace@ondatrace.com?subject=PMO%20AI%20consulting">Email us about consulting</a> for help choosing shared AI workflows and standards.</p>
+            <p class="way-tag">For your team, on your servers</p>
+            <h3>Self-host Delivery Agents</h3>
+            <dl>
+              <dt>What you do</dt><dd>Run the open-source app and a PostgreSQL database at your own HTTPS address.</dd>
+              <dt>Shared team memory</dt><dd>Yes.</dd>
+              <dt>Your data</dt><dd>Stays in your own database and servers.</dd>
+              <dt>What you run</dt><dd>Everything. You own updates, backups and security.</dd>
+              <dt>Cost</dt><dd>Free software (AGPL-3.0). You pay for your own hosting and AI usage.</dd>
+            </dl>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting">Self-hosting guide</a>
           </div>
         </div>
+        <p class="section-note">Not sure? Start with PMO Skills for yourself, or <a href="/try/">try the team demo</a>.</p>
       </div>
     </section>
-
-    <section class="section" id="reading">
+    <section class="section" id="demo">
       <div class="wrap">
-        <h2>Free reading</h2>
-        <p class="section-lede">How we think about project evidence and follow-through.</p>
-        <div class="cards cards-3">
-          <a class="card card-link" href="thesis/">
-            <h3>Why we built Delivery Agents this way</h3>
-            <p>The six ideas behind the agents and what would prove us wrong.</p>
-          </a>
-          <a class="card card-link" href="decisions/">
-            <h3>Design decisions</h3>
-            <p>What we decided about evidence, people's control over the agents and security.</p>
-          </a>
-          <a class="card card-link" href="try/">
-            <h3>A week at a sample company</h3>
-            <p>Play the VP of Delivery at a made-up company and see what slips through the cracks.</p>
-          </a>
+        <h2>Try the interactive demo</h2>
+        <p class="section-lede">Explore how Delivery Agents help a team spot risks across its tools. The demo uses fictional data.</p>
+        <a href="/try/" class="btn btn-primary">Open the interactive demo</a>
+      </div>
+    </section>
+
+    <section class="doc-hero celestial-consulting" id="consulting">
+      <div class="wrap">
+        <p class="hero-eyebrow">AI Consulting for PMOs</p>
+        <h2>Make AI work for your whole PMO, not just individual project managers.</h2>
+        <p class="doc-lede">AI can help your team move faster. But when every project manager builds separate agents and workflows, you can end up with duplicated effort, inconsistent outputs and fragmented oversight. I help PMO leaders choose high-value use cases, establish common standards and put AI to work across the portfolio.</p>
+        <div class="hero-ctas">
+          <a href="mailto:ondatrace@ondatrace.com?subject=PMO%20AI%20consulting" class="btn btn-primary btn-large">Email about consulting</a>
+          <a href="mailto:ondatrace@ondatrace.com?subject=Delivery%20Agents%20assisted%20setup%20and%20pricing" class="btn btn-ghost btn-large">Contact me for assisted Delivery Agents setup</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="about" aria-labelledby="about-heading">
-      <div class="wrap founder-intro">
-        <img src="img/justin-scoville.jpg" width="560" height="560" alt="Justin Scoville, founder of Ondatrace" loading="lazy">
-        <div>
-          <p class="eyebrow">About Us</p>
-          <h2 id="about-heading">PMO experience. A responsible approach to AI.</h2>
-          <p>Founded by Justin Scoville, PMP, PgMP, Ondatrace brings project and program experience across software, financial services, education and the public sector. Justin is passionate about helping PMOs use AI to reduce admin work and improve decisions, with clear evidence, thoughtful safeguards and people in control.</p>
-          <a href="about/" class="btn btn-primary">Meet Justin</a>
+    <section class="section">
+      <div class="wrap">
+        <h2>Who it's for</h2>
+        <p class="section-lede">For PMO leaders who want a shared AI approach instead of a patchwork of personal prompts, bots and agents. You don't need a dedicated AI team to start; you need clear priorities, ownership and guardrails.</p>
+        <h3 class="subhead">What I help with</h3>
+        <ul>
+          <li>Identify repeatable, high-value use cases for status reporting, risk tracking, meeting follow-up and portfolio reviews</li>
+          <li>Spot dependencies, conflicting updates and emerging issues across projects instead of reviewing each project in isolation</li>
+          <li>Set shared rules for data access, human review, quality checks and responsible AI use</li>
+          <li>Decide when to use existing tools like Copilot, ChatGPT and Claude, and when a shared PMO workflow or agent is worth building</li>
+          <li>Reduce agent sprawl with common workflows, reusable practices and clear ownership across the PMO</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="doc-hero about-hero" id="about">
+      <div class="wrap">
+        <p class="hero-eyebrow">About Us</p>
+        <h2>Built from project experience.<br>Driven by what AI can make possible.</h2>
+        <p class="doc-lede">Ondatrace helps PMOs put AI to work with practical tools, shared standards and people in control.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="founder-heading">
+      <div class="wrap founder-layout">
+        <figure class="founder-portrait">
+          <img src="/img/justin-scoville.jpg" width="560" height="560" alt="Justin Scoville, founder of Ondatrace" loading="lazy">
+          <figcaption>Founder, Ondatrace</figcaption>
+        </figure>
+        <div class="founder-bio">
+          <p class="eyebrow">Meet the founder</p>
+          <h2 id="founder-heading">Justin Scoville</h2>
+          <p class="founder-credentials">PMP &middot; PgMP</p>
+          <p>Justin is a project and program leader with experience across software, financial services, education and the public sector. His work spans enterprise transformation, customer implementations, service operations, mergers and acquisitions, process improvement, and cross-functional delivery.</p>
+          <p>As a Project Management Professional (PMP) and Program Management Professional (PgMP), he brings a disciplined approach to connecting strategy with execution, managing risk and helping people navigate change. He understands the daily work of aligning teams, resolving dependencies and turning complex programs into clear next steps.</p>
+          <p>Justin founded Ondatrace out of enthusiasm for what AI can do for PMOs: reduce administrative work, connect insights across projects and give teams more time for decisions and delivery. He believes that enthusiasm comes with responsibility. His approach emphasizes protecting information, making evidence and uncertainty visible, testing what works, and keeping people accountable for consequential decisions.</p>
+          <a href="https://www.linkedin.com/in/justinscoville/" class="founder-link">Connect with Justin on LinkedIn <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>AI that earns its place in your PMO</h2>
+        <p class="section-lede">The goal is useful, dependable support for the work your team already owns. Start with a real problem, introduce AI thoughtfully, and measure whether it helps.</p>
+        <div class="hero-ctas">
+          <a href="#consulting" class="btn btn-primary">Explore AI consulting</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+    </section>
+    <section class="doc-hero" id="contact">
+      <div class="wrap">
+        <p class="hero-eyebrow">Contact</p>
+        <h2>Get in touch</h2>
+        <p class="doc-lede">Email us at <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>. A real person reads every message.</p>
+        <div class="hero-ctas">
+          <a href="mailto:ondatrace@ondatrace.com" class="btn btn-primary btn-large">Email ondatrace@ondatrace.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>What you can write to us about</h2>
+        <div class="cards cards-2">
+          <a class="card card-link" id="hosted" href="mailto:ondatrace@ondatrace.com?subject=Hosted%20Delivery%20Agents">
+            <h3>Hosted Delivery Agents</h3>
+            <p>We can host Delivery Agents for your team. Hosting requires a fee. Tell us your team size and the tools you use, and we’ll reply with options.</p>
+          </a>
+          <a class="card card-link" href="mailto:ondatrace@ondatrace.com?subject=AI%20skills">
+            <h3>AI skills</h3>
+            <p>Questions about the downloads, setup, or using a skill with your assistant.</p>
+          </a>
+          <a class="card card-link" href="mailto:ondatrace@ondatrace.com?subject=AI%20agent">
+            <h3>The AI agent</h3>
+            <p>Getting started with the agent, or feedback after trying the demo.</p>
+          </a>
+          <a class="card card-link" href="mailto:ondatrace@ondatrace.com?subject=Hello">
+            <h3>Anything else</h3>
+            <p>Consulting inquiries, PMO resource ideas, or anything else on your mind.</p>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   {% include footer.html home="true" trust="true" %}
+  <script>
+    (() => {
+      const interval = 15 * 60 * 1000;
+      const format = new Intl.NumberFormat("en-US");
+      let lastCheck = 0;
+      let hasLiveCounts = false;
+
+      async function githubDownloads(repository) {
+        let total = 0;
+        for (let page = 1; ; page++) {
+          const url = new URL("https://api.github.com/repos/jsconu/" + repository + "/releases");
+          url.searchParams.set("per_page", "100");
+          url.searchParams.set("page", page);
+          const response = await fetch(url, { cache: "no-cache" });
+          if (!response.ok) throw new Error("GitHub counts unavailable");
+          const releases = await response.json();
+          for (const release of releases) {
+            if (release.draft) continue;
+            for (const asset of release.assets) {
+              if (asset.state === "uploaded" && /\.(zip|md)$/.test(asset.name)) {
+                total += asset.download_count;
+              }
+            }
+          }
+          if (releases.length < 100) return total;
+        }
+      }
+
+      function liveCount(downloads, snapshot) {
+        const uses = snapshot.agensiUses;
+        if (uses === null) return { count: downloads, label: "downloads" };
+        if (!Number.isSafeInteger(uses) || uses < 0) throw new Error("Invalid Agensi count");
+        return {
+          count: downloads + uses,
+          label: "combined · " + format.format(downloads) + " GitHub + " +
+            format.format(uses) + " Agensi downloads"
+        };
+      }
+      let pending = false;
+
+      async function refresh() {
+        if (document.hidden || pending || Date.now() - lastCheck < interval) return;
+        pending = true;
+        lastCheck = Date.now();
+        try {
+          const response = await fetch("/ai-skills/counts.json", { cache: "no-cache" });
+          if (!response.ok) return;
+          const counts = await response.json();
+          const keys = ["pmo"];
+          if (!keys.every(key => Number.isSafeInteger(counts[key]?.count) &&
+              counts[key].count >= 0 && typeof counts[key].label === "string")) return;
+          if (counts.total.count !== counts.pmo.count) return;
+          try {
+            const pmo = await githubDownloads("pmo-skills");
+            const livePmo = liveCount(pmo, counts.pmo);
+            counts.pmo = livePmo;
+            counts.total.count = livePmo.count;
+            hasLiveCounts = true;
+          } catch {
+            if (hasLiveCounts) return;
+          }
+          for (const key of keys) {
+            const number = document.getElementById(key + "-downloads");
+            number.textContent = format.format(counts[key].count);
+            number.closest("p").querySelector("small").textContent = counts[key].label;
+          }
+        } catch {
+          // Keep the last complete snapshot visible if the request fails.
+        } finally {
+          pending = false;
+        }
+      }
+
+      refresh();
+      setInterval(refresh, interval);
+      document.addEventListener("visibilitychange", refresh);
+    })();
+  </script>
   <script src="/visits.js?v=sample-week-1" defer></script>
 </body>
 </html>
