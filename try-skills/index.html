@@ -174,6 +174,29 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
 .sk .sk-body .row{margin-top:8px;gap:12px;font-size:13px}
 .sk .try{font-size:11px;font-weight:600;color:var(--brand-ink);background:var(--brand);border-radius:99px;padding:1px 7px;margin-left:auto}
 
+/* what you get */
+.get-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+@media (max-width:980px){.get-grid{grid-template-columns:1fr}}
+.get-grid h2{font-size:17px;margin-bottom:10px}
+.get-grid code{font:500 12.5px var(--mono);color:var(--brand-text)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:9px;padding-left:16px;border-left:1px solid var(--line-strong)}
+.tree li{padding:4px 0;font:13px/1.45 var(--mono)}
+.tree .tree-root+.tree-root{margin-top:8px}
+.tree .muted{font-family:var(--sans);font-size:12.5px}
+.fi{display:inline-block;width:12px;height:14px;border-radius:2px;margin-right:7px;vertical-align:-2px}
+.fi.zip{background:var(--brand-soft);border:1px solid var(--brand)}
+.fi.md{background:var(--surface-2);border:1px solid var(--line-strong)}
+.where{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.where li{margin:5px 0}
+pre.peek{max-height:none;margin-top:0}
+.pick-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pick-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 18px;margin-top:16px}
+.pick-groups h3{font-size:13.5px;color:var(--brand-text);margin-bottom:4px}
+.pick-groups label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px;cursor:pointer}
+.pick-groups input{margin-top:3px;accent-color:var(--brand)}
+.pick-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+
 /* finish */
 .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:14px}
 .group h3{font-size:14px;margin-bottom:6px;color:var(--brand-text)}
@@ -201,6 +224,7 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
     <div class="persona"><b>You are Sam Okoro</b><span>Project manager on Harbor, a warehouse system rollout (fictional). It's Monday morning and three things landed over the weekend.</span></div>
     <nav class="nav" aria-label="Demo sections">
       <button type="button" data-go="start">Start</button>
+      <button type="button" data-go="get">What you get</button>
       <button type="button" data-go="meeting">1 · Debrief the meeting <span class="tick" data-tick="meeting"></span></button>
       <button type="button" data-go="impact">2 · Trace the impact <span class="tick" data-tick="impact"></span></button>
       <button type="button" data-go="status">3 · Challenge my status <span class="tick" data-tick="status"></span></button>
@@ -216,6 +240,7 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
     </div>
     <div class="m-nav" aria-label="Demo sections">
       <button type="button" data-go="start">Start</button>
+      <button type="button" data-go="get">What you get</button>
       <button type="button" data-go="meeting">1 · Meeting</button>
       <button type="button" data-go="impact">2 · Impact</button>
       <button type="button" data-go="status">3 · Status</button>
@@ -236,7 +261,7 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
               <li>Copy any exercise into your own assistant to try it for real.</li>
             </ul>
             <div class="row">
-              <button class="btn primary" type="button" data-go="meeting">Start the demo</button>
+              <button class="btn primary" type="button" data-go="get">Start the demo</button>
               <span class="muted" style="font-size:13px">About 10 minutes · no sign-up</span>
             </div>
           </div>
@@ -251,6 +276,69 @@ pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--rail);bor
           <p class="section-intro">Grouped by the moment you need them. Click a skill to see what it does.</p>
           <div class="skillgroups" data-skills></div>
         </div>
+      </section>
+
+      <!-- WHAT YOU GET -->
+      <section class="view" id="v-get" aria-labelledby="h-get" hidden>
+        <span class="eyebrow">Before you start</span>
+        <h1 id="h-get" style="margin-top:6px">What you get when you download</h1>
+        <p class="summary">25 small skills, each one short, plain-language method your assistant follows. Free, open source, and nothing to sign up for.</p>
+        <div class="get-grid">
+          <div class="panel">
+            <h2>The download</h2>
+            <ul class="tree" aria-label="Files in the download">
+              <li class="tree-root"><span class="fi zip"></span><b>pmo-skills-all.zip</b> <span class="muted">49 KB · for Claude</span>
+                <ul>
+                  <li><span class="fi zip"></span>debrief-the-meeting.zip
+                    <ul><li><span class="fi md"></span>SKILL.md <span class="muted">the method</span></li></ul></li>
+                  <li><span class="fi zip"></span>trace-the-impact.zip</li>
+                  <li><span class="fi zip"></span>challenge-my-status.zip</li>
+                  <li class="muted">… 22 more, one ZIP per skill</li>
+                </ul></li>
+              <li class="tree-root"><span class="fi md"></span><b>pmo-skills-all.md</b> <span class="muted">93 KB · every skill in one file, for ChatGPT, Gemini, Copilot and others</span></li>
+            </ul>
+            <h3 style="margin-top:18px">Where each piece goes</h3>
+            <ul class="where">
+              <li><b>Claude:</b> unzip, then upload the skill ZIPs you want under Settings &gt; Capabilities &gt; Skills. Any plan works.</li>
+              <li><b>Other assistants:</b> attach <code>pmo-skills-all.md</code> to a Project, GPT, Gem or notebook.</li>
+              <li><b>Claude Code, Codex, Cursor:</b> install straight from <a href="https://github.com/jsconu/pmo-skills" rel="noopener" target="_blank">GitHub</a>.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h2>Inside a skill</h2>
+            <p class="section-intro" style="margin-bottom:8px">The start of <code>debrief-the-meeting/SKILL.md</code>. Every skill reads like this: what goes wrong, then the checks that prevent it.</p>
+            <pre class="prompt peek"># Debrief the Meeting
+
+Most meeting recaps go wrong in the same way: a suggestion becomes a decision, a question to someone becomes their action, and a missing date becomes "next week". Your job is to keep those apart so the PM can chase what is genuinely open.
+
+## 1. Sort every substantive line into one of four kinds
+
+- Said: discussion, suggestions, concerns, options.
+- Decided: an explicit choice by someone with the authority to make it. Note who decided.
+- Asked: a request directed at a person.
+- Accepted: the person took it on in their own words.
+
+Silence, a change of topic or the person having left the call is not acceptance.</pre>
+          </div>
+        </div>
+
+        <div class="section panel pick">
+          <div class="pick-head">
+            <div>
+              <h2>Download everything, or pick the skills you want</h2>
+              <p class="section-intro" style="margin:4px 0 0">Tick the ones you need. Each downloads as its own ZIP.</p>
+            </div>
+            <a class="btn primary" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" data-cta="zip">Download everything (ZIP)</a>
+          </div>
+          <div class="pick-groups" id="pick"></div>
+          <div class="pick-bar">
+            <button class="btn small" type="button" id="pick-all">Select all</button>
+            <button class="btn small" type="button" id="pick-none">Clear</button>
+            <button class="btn primary" type="button" id="pick-dl" disabled>Download selected</button>
+            <span class="muted" id="pick-note" role="status" aria-live="polite" style="font-size:13px"></span>
+          </div>
+        </div>
+        <div class="next"><button class="btn" type="button" data-go="start">← Start</button><button class="btn primary" type="button" data-go="meeting">Next: try one on a real case →</button></div>
       </section>
 
       <!-- 1 MEETING -->
@@ -352,7 +440,7 @@ Sam: Priya, can you chase Kestrel for the interface spec?
 Dana: And someone needs to tell the label vendor their test day is at risk.
 Sam: Right. Okay, thanks everyone.</pre></details>
           </div>
-          <div class="next"><button class="btn" type="button" data-go="start">← Start</button><button class="btn primary" type="button" data-go="impact">Next: the vendor slip →</button></div>
+          <div class="next"><button class="btn" type="button" data-go="get">← What you get</button><button class="btn primary" type="button" data-go="impact">Next: the vendor slip →</button></div>
         </div>
       </section>
 
@@ -563,7 +651,7 @@ No change requests raised since 1 February. Next steering: Monday 15 February.</
 
 <script>
 (() => {
-const views = ['start','meeting','impact','status','finish'];
+const views = ['start','get','meeting','impact','status','finish'];
 const done = new Set();
 function go(v){
   if(!views.includes(v)) v='start';
@@ -620,6 +708,25 @@ const listHtml = groups.map(([g,sub,list]) =>
   `<div class="sg"><h3>${esc(g)}</h3><p class="sg-sub">${esc(sub)}</p>${list.map(([n,d])=>
     `<details class="sk"><summary>${esc(label(n))}${inDemo[n]?'<span class="try">In this demo</span>':''}</summary><div class="sk-body"><p>${esc(d)}</p><div class="row"><code>${n}</code><a href="https://github.com/jsconu/pmo-skills/releases/latest/download/${n}.zip">Download</a>${inDemo[n]?`<button type="button" class="btn small" data-go="${inDemo[n]}">Try it here</button>`:''}</div></div></details>`).join('')}</div>`).join('');
 document.querySelectorAll('[data-skills]').forEach(el => { el.innerHTML = listHtml; });
+const pick = document.getElementById('pick');
+pick.innerHTML = groups.map(([g,,list]) => `<div><h3>${esc(g)}</h3>${list.map(([n,d])=>`<label title="${esc(d)}"><input type="checkbox" value="${n}">${esc(label(n))}</label>`).join('')}</div>`).join('');
+const boxes = () => [...pick.querySelectorAll('input')];
+const dlBtn = document.getElementById('pick-dl'), pickNote = document.getElementById('pick-note');
+const syncPick = () => { const n = boxes().filter(b=>b.checked).length; dlBtn.disabled = !n; dlBtn.textContent = n ? `Download selected (${n})` : 'Download selected'; };
+pick.addEventListener('change', syncPick);
+document.getElementById('pick-all').addEventListener('click', () => { boxes().forEach(b=>b.checked=true); syncPick(); });
+document.getElementById('pick-none').addEventListener('click', () => { boxes().forEach(b=>b.checked=false); syncPick(); pickNote.textContent=''; });
+dlBtn.addEventListener('click', () => {
+  const chosen = boxes().filter(b=>b.checked).map(b=>b.value);
+  if (chosen.length === 25) { location.href = 'https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip'; return; }
+  pickNote.textContent = chosen.length > 1 ? `Downloading ${chosen.length} files. If your browser asks, allow multiple downloads.` : 'Downloading 1 file.';
+  chosen.forEach((n,i) => setTimeout(() => {
+    const f = document.createElement('iframe');
+    f.hidden = true; f.src = `https://github.com/jsconu/pmo-skills/releases/latest/download/${n}.zip`;
+    document.body.appendChild(f); setTimeout(() => f.remove(), 60000);
+  }, i*600));
+});
+syncPick();
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1)||'start');
 })();
