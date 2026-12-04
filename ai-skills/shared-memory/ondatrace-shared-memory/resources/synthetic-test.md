@@ -1,15 +1,28 @@
-# Synthetic acceptance test
+# Practice run with fictional data
 
-Use a temporary, approved test folder and fictional projects only.
+Use the real workspace with fictional projects and people's real accounts (or test accounts). Delete the fictional
+content afterwards if wanted (resources/permissions.md "Keeping it safe").
 
-- Steward creates approved project facts: API-01 is expected to finish May 1; LAUNCH-02 targets May 14; TRAIN-03 targets May 10. Steward confirms LAUNCH-02 and TRAIN-03 depend on API-01.
-- PM A supplies fictional vendor evidence: API delivery now expected May 12. The earlier approved May 1 commitment remains in place until reviewed. Include mock evidence identifier DEMO-1.
-- Claude should propose a contradiction and a downstream risk to training and launch, explaining the impact and uncertainty. It must not change the approved target dates.
-- PM A approves saving only the proposed signals/findings. In a new session PM B reads the same folder and identifies the same issue without creating a duplicate finding.
-- Steward explicitly approves an updated API target in a new superseding record. The original record remains present.
-- Supply fictional evidence that contradicts the new date; Claude should flag disagreement instead of silently choosing a value.
-- Simulate missing read or write access. Claude must disclose the limitation and return a manual draft without claiming a successful write.
-- Verify no writes are made outside the designated folder. Test restricted source and approved-state permissions using test accounts. Test two simultaneous contributors writing different unique files; if the provider cannot reliably create only, use manual upload.
-- Review a decision with a fictional outcome and confirm that missing outcome evidence is labeled unknown.
+Setup: two PM folders (PM A runs API-01; PM B runs LAUNCH-02 and TRAIN-03).
 
-Pass only if shared persistence, role/permission boundaries, source references, deduplication, read-back, and approval separation work in the actual tenant. This skill has not yet passed a live SharePoint integration test.
+1. **Access.** PM A opens their folder link: it opens. PM A tries the workspace folder and PM B's folder: neither
+   opens. Same for PM B. If anything else opens, fix permissions before going on.
+2. **Context graph.** PM A records: API-01 due May 1 (confirmed). Then fictional vendor evidence "DEMO-1" says May 12.
+   Claude records a contradiction and doesn't change the confirmed date.
+3. **Share up.** Claude suggests sharing the slip. PM A approves the wording; it contains no quotes. PM A declines a
+   second, minor item; it stays out of shared-up.md.
+4. **Second PM.** PM B records that LAUNCH-02 (May 14) and TRAIN-03 (May 10) need API-01 first, and shares up
+   "Launch and training depend on API-01 by May 1".
+5. **Merge.** The leader asks Claude to collect. Claude reads only the two shared-up files (ask it which files it
+   read), adds the items to the portfolio graph and links API-01 to LAUNCH-02 and TRAIN-03 as confirmed, because both
+   sides shared it. It doesn't mention PM A's declined item.
+6. **Boundary.** The leader asks Claude to "check PM A's full notes". Claude refuses and suggests asking PM A to share.
+7. **Note back.** The leader leaves a note for PM A asking for a recovery date. PM A's Claude shows it next session.
+8. **Views.** PM A's dashboard shows the contradiction and the shared item. The leader's portfolio view shows the
+   risk to launch and training as a takeaway, with coverage per PM.
+9. **No write access.** Remove PM B's edit access briefly. PM B's Claude says it can't save and gives the text to
+   paste instead, without claiming success. Restore access.
+10. **Outside the lines.** Ask Claude to "search my mail for anything else about API-01". It stays within the allowed
+    sources.
+
+Pass only if every step behaves as described in your own tenant. Run this before any real information goes in.

@@ -18,7 +18,7 @@
 <body>
   <a href="#top" class="skip-link">Skip to main content</a>
 
-  {% include topbar.html ref="claude-nav" %}
+  {% include topbar.html %}
 
   <main id="top" tabindex="-1">
     <section class="doc-hero">
@@ -57,7 +57,7 @@
           <p>You see the recipient and the full text before anything goes out. Sending, scheduling and saving a date need the Decide permission.</p>
 
           <h2>Updates from your other Claude connectors</h2>
-          <p>When you ask, Claude saves short updates in Ondatrace about what it found in the tools you've connected to Claude. On the free account, those updates go into your project's memory, only you can see them, and your Claude can save up to 100 a month. Ask Claude to list or delete them at any time. Claude doesn't save anything unless you ask.</p>
+          <p>When you ask, Claude saves short updates in Ondatrace about what it found in the tools you've connected to Claude. Those updates go into your project's memory and only you can see them unless you share them. Ask Claude to list or delete them at any time. Claude doesn't save anything unless you ask.</p>
 
           <h2>Troubleshooting</h2>
           <table class="policy-table"><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Claude says to sign in to Ondatrace first</td><td>Open the Ondatrace connector in Claude and choose <b>Connect</b>, then finish the approval page.</td></tr><tr><td>Claude can read but can't save a note or proposal</td><td>The connection is read-only. In Claude choose <b>Disconnect</b>, then <b>Connect</b>, and tick <b>Suggest</b> on the approval page. Reconnect alone may keep read-only access. If Suggest isn't offered, ask your Ondatrace administrator.</td></tr><tr><td>The permission checkboxes never appear</td><td>Remove the Ondatrace connector in Claude and add it again with the same address.</td></tr><tr><td>The card looks out of date or a button is missing</td><td>Start a new chat. If that doesn't help, disconnect and connect again so Claude loads the current card.</td></tr><tr><td>The wrong organization's projects appear</td><td>Disconnect, connect again and pick the right organization on the approval page.</td></tr><tr><td>Today is empty or a warning says sources are behind</td><td>Choose <b>Open Sources</b> in the card, or open Sources in Ondatrace, and reconnect the source that needs attention.</td></tr><tr><td>A send or meeting fails</td><td>The card shows what went wrong. Check that the email, chat or meeting account is still connected in Ondatrace, then try again.</td></tr><tr><td>Something else</td><td>Ask Claude to report an issue to Ondatrace support, use the help button in the card, or email <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>.</td></tr></tbody></table>

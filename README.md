@@ -13,8 +13,8 @@ For the open-source application, product thesis, architecture, evaluation materi
 ### Header, footer and stylesheet version
 
 Pages share one header (`_includes/topbar.html`) and one footer (`_includes/footer.html`); GitHub
-Pages renders them with Jekyll. A page passes its sign-up `ref`, the nav item to mark as `current`,
-and `home`, `trust` or `minimal` where it differs. After changing `style.css`, bump `css_version` in
+Pages renders them with Jekyll. A page passes the nav item to mark as `current`, and `home`,
+`trust` or `minimal` where it differs. After changing `style.css`, bump `css_version` in
 `_config.yml` once instead of editing every page. The demo, agent, templates and try pages, and the
 trust page's header and footer, keep their own markup.
 

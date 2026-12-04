@@ -1,4 +1,4 @@
-{%- comment -%} The site header. ref: the sign-up link's ?ref= value. current: the nav page to mark. home: on the homepage (links from the root). minimal: sign-up and demo only. {%- endcomment -%}
+{%- comment -%} The site header. current: the nav page to mark. home: on the homepage (links from the root). minimal: sign-in and demo only. {%- endcomment -%}
 {%- if include.home -%}{%- assign root = "" -%}{%- assign brand = "#top" -%}{%- else -%}{%- assign root = "../" -%}{%- assign brand = "../" -%}{%- endif -%}
 <header class="topbar">
     <div class="wrap topbar-inner">
@@ -10,7 +10,6 @@
         <a href="{{ root }}about/" class="nav-key"{% if include.current == "about" %} aria-current="page"{% endif %}>About Us</a>
         <a href="{{ root }}contact/" class="nav-key"{% if include.current == "contact" %} aria-current="page"{% endif %}>Contact</a>
 {%- endunless %}
-        <a href="https://app.ondatrace.com/signup?ref={{ include.ref }}" class="btn btn-nav-signup">Sign up</a>
         <a href="https://app.ondatrace.com/login" class="nav-extra">Sign in</a>
         <a href="{{ root }}try/" class="btn btn-small">Try the {% if include.minimal %}team {% endif %}demo</a>
       </nav>

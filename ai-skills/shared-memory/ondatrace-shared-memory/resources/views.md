@@ -1,0 +1,51 @@
+# Project dashboards and portfolio views
+
+A view is built on request as an artifact in the chat (an HTML page). It's a snapshot: show "As of <date and time>"
+at the top and what it was built from. Nothing updates on its own.
+
+## Rules for every view
+
+- A PM's dashboard comes only from that PM's context graph. The leader's portfolio view comes only from the portfolio
+  graph. Never fill gaps from anywhere else.
+- Show confirmed items as fact; label reported and inferred ones; show contradictions as contradictions.
+- Each item shows its ID so people can find it in the file.
+- End with coverage: files read, anything that couldn't be read, and how recent the newest information is (per PM in
+  the portfolio view).
+- Keep it calm: the few things that need action first, details folded beneath.
+- Save a copy only when asked: the leader's to reports/ as Markdown, a PM's in their own folder.
+
+## Default: project dashboard (for a PM)
+
+1. **Needs you now:** open high and medium risks and issues, contradictions, decisions due, each with the next step.
+2. **Dates:** commitments with their confirmed dates and the latest reported ones; gaps marked.
+3. **Dependencies:** what the project waits on and what waits on it.
+4. **Decisions:** recent decisions, expected outcome, review date, what the evidence says so far.
+5. **Recent:** the last two weeks, newest first, folded.
+6. **Shared with the leader:** open shared-up items and any notes from the leader.
+7. **Coverage.**
+
+## Default: portfolio view (for the leader)
+
+1. **Needs your decision:** at most five items, one sentence each, with who asked.
+2. **Projects at a glance:** one row per project: on track, at risk, off track or unknown; next key date; main reason.
+3. **Cross-project risks:** linked items, confirmed or inferred.
+4. **Contradictions between PMs.**
+5. **Decisions to review.**
+6. **Coverage:** PMs who haven't shared since the last merge, and files that couldn't be read.
+
+Takeaways only, as they were shared. Never add detail the PM didn't share.
+
+## Choosing views
+
+During setup (leader: walkthrough A7; PM: walkthrough C4), or whenever someone asks:
+
+1. Show the default as a short list and ask whether to keep it.
+2. Ask:
+   - What do you use this view for, and when (weekly meeting, monthly review, steering committee)?
+   - Which sections, in what order? Anything to add, such as budget notes, a RAID log or one line per workstream?
+   - How far back should "recent" go?
+   - Which projects (all, or a named group)?
+3. Offer extra views only when they serve a real decision, such as a steering-committee page for one program or a
+   dependency map.
+4. Save the choice (leader: settings.md; PM: the Dashboard section of their context graph), with preview and approval.
+5. Build a sample from current or fictional data, and adjust once more if they want.
