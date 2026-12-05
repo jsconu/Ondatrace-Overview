@@ -7,6 +7,7 @@
 <meta name="description" content="Interactive Ondatrace Delivery Agents demo: a fictional company, nine connected tools, and the cross-project risks no single tool shows.">
 <link rel="icon" href="../favicon.svg?v=5" type="image/svg+xml">
 <title>Ondatrace Delivery Agents Sample Week</title>
+<link rel="canonical" href="https://ondatrace.com/try/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -836,7 +837,7 @@ fieldset.q-block{border-top:1px dashed var(--ask-line);padding-bottom:18px}
           <div><b>More sources give earlier warnings</b><p>Each finding here needs at least two tools, and the most valuable ones draw on five or six. Every tool you leave out hides connections Delivery Agents can't see.</p></div>
         </div>
         <div class="tools" id="tools"></div>
-        <p class="avail-legend">The tools shown here are for illustration only. We'll add more connectors after launch.</p>
+        <p class="avail-legend">The tools shown here use fictional data. Real sources depend on the connectors and permissions configured in your AI assistant or MCP deployment.</p>
         <div class="connect-bar">
           <span class="muted" id="tool-summary" role="status" aria-live="polite"></span>
           <button class="btn primary" type="button" id="run">Read the sample week</button>
@@ -1001,7 +1002,7 @@ fieldset.q-block{border-top:1px dashed var(--ask-line);padding-bottom:18px}
       <!-- WRAP -->
       <section class="view" id="v-wrap" aria-labelledby="h-wrap" hidden>
         <div class="tester" style="padding:22px">
-          <div class="tester-label"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>For testers · not part of Delivery Agents</div>
+          <div class="tester-label"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Optional demo feedback · not part of Delivery Agents</div>
           <h1 id="h-wrap">What did you think?</h1>
           <p class="summary">Straight answers help most, including "I'd never use this." You can also email <a href="mailto:ondatrace@ondatrace.com">ondatrace@ondatrace.com</a>.</p>
           <div class="stats" id="stats"></div>
@@ -1041,14 +1042,14 @@ fieldset.q-block{border-top:1px dashed var(--ask-line);padding-bottom:18px}
         </div>
 
         <div class="section" id="responses-sec" hidden>
-          <h2>Tester responses</h2>
-          <p class="section-intro">Only you, the owner, can see this. It updates live as testers send feedback.</p>
+          <h2>Demo feedback</h2>
+          <p class="section-intro">Owner-only feedback view, when supported by the demo environment.</p>
           <div id="responses-sum"></div>
           <div class="responses" id="responses"></div>
         </div>
 
         <details class="fine" style="margin-top:18px"><summary>What you did in this session</summary><ol class="log" id="log" style="padding:0 18px 16px 38px"></ol></details>
-        <div class="row" style="margin-top:18px"><a class="btn primary" href="../contact/" rel="noopener" target="_blank">Talk to us about trying it with your team</a><button class="btn" type="button" id="restart">Start over</button></div>
+        <div class="row" style="margin-top:18px"><a class="btn primary" href="/#consulting" rel="noopener" target="_blank">Explore setup and hosting options</a><button class="btn" type="button" id="restart">Start over</button></div>
       </section>
     </main>
   </div>
@@ -2475,7 +2476,7 @@ $('restart').addEventListener('click',()=>{ try{localStorage.removeItem('ondatra
 function renderResponses(docs){
   $('responses-sec').hidden=false;
   const rs=docs.map(d=>d.data()).filter(Boolean).sort((a,b)=>String(b.submittedAt).localeCompare(String(a.submittedAt)));
-  if(!rs.length){ $('responses-sum').innerHTML='<p class="muted">No responses yet. Share this page with testers as Contributors (or invite outside testers by email as Editors) so they can send feedback.</p>'; $('responses').innerHTML=''; return; }
+  if(!rs.length){ $('responses-sum').innerHTML='<p class="muted">No responses yet. No feedback has been submitted in this demo environment.</p>'; $('responses').innerHTML=''; return; }
   const cnt=(k,v)=>rs.filter(r=>r[k]===v).length;
   const tally=INSIGHTS.map(i=>{ const c={Yes:0,Maybe:0,No:0}; rs.forEach(r=>{ const a=r.reactions?.[i.id]?.act; if(c[a]!==undefined) c[a]++; }); const m=rs.filter(r=>(r.missed||[]).includes(i.id)).length; return `<tr><td>${esc(i.kind)}</td><td class="n">${c.Yes}</td><td class="n">${c.Maybe}</td><td class="n">${c.No}</td><td class="n">${m}</td></tr>`; }).join('');
   $('responses-sum').innerHTML=`<p style="font-size:14px;margin-bottom:10px"><b>${rs.length}</b> ${rs.length===1?'response':'responses'} · portfolio: <b>${cnt('scope','Across my whole portfolio')}</b>, project: <b>${cnt('scope','On individual projects')}</b>, both: <b>${cnt('scope','Both equally')}</b> · track in Delivery Agents: <b>${cnt('track','In Ondatrace')}</b>, in current tools: <b>${cnt('track','In my current tools, with Ondatrace reading across them')}</b>, not sure: <b>${cnt('track','Not sure yet')}</b></p>
