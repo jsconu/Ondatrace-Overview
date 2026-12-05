@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.ondatrace/ondatrace",
-  "title": "Ondatrace",
-  "description": "See what needs attention across your projects. Project memory for PMOs.",
+  "title": "Ondatrace Delivery Agents",
+  "description": "Shared project memory and evidence-backed risk review across tools for PMOs and delivery teams.",
   "version": "1.0.0",
   "websiteUrl": "https://ondatrace.com/#ondatrace",
   "icons": [

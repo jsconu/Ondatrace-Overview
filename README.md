@@ -28,10 +28,8 @@ script. Each listing page embeds the same counter the Agensi creator dashboard s
 Listings still in review (not yet public) count as zero until they go live. Add new listings'
 slugs there. If GitHub or a public Agensi page cannot supply an exact count, the last complete
 snapshot stays visible.
-The former templates URL redirects to the skills page.
+Download totals are release-asset downloads and marketplace uses, not unique users or active installations. The former templates URL redirects to the homepage.
 
-### Store policies
+### Policies and search metadata
 
-The terms, refund policy, license and privacy notice (`terms/`, `refunds/`, `license/`,
-`privacy/`) are copies of the sources in the pmo-agents repo (`templates/policies/`). Change the
-source first, then update the page.
+Historical template purchase terms remain at `terms/`, `refunds/`, and `license/` and are marked noindex. Current repository licenses and hosted app terms are linked there. `trust/` and `privacy/` describe current offerings. Preserve historical purchase terms when updating current messaging. Keep `llms.txt`, homepage metadata and sitemap aligned with the current offerings.
