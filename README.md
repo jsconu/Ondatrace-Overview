@@ -15,8 +15,7 @@ For the open-source application, product thesis, architecture, evaluation materi
 Pages share one header (`_includes/topbar.html`) and one footer (`_includes/footer.html`); GitHub
 Pages renders them with Jekyll. A page passes the nav item to mark as `current`, and `home`,
 `trust` or `minimal` where it differs. After changing `style.css`, bump `css_version` in
-`_config.yml` once instead of editing every page. The demo, agent, templates and try pages, and the
-trust page's header and footer, keep their own markup.
+`_config.yml` once instead of editing every page. Some demos and redirect pages keep their own markup.
 
 ### AI skill downloads
 
@@ -28,8 +27,8 @@ script. Each listing page embeds the same counter the Agensi creator dashboard s
 Listings still in review (not yet public) count as zero until they go live. Add new listings'
 slugs there. If GitHub or a public Agensi page cannot supply an exact count, the last complete
 snapshot stays visible.
-Download totals are release-asset downloads and marketplace uses, not unique users or active installations. The former templates URL redirects to the homepage.
+Download totals are release-asset downloads and marketplace uses, not unique users or active installations.
 
 ### Policies and search metadata
 
-Historical template purchase terms remain at `terms/`, `refunds/`, and `license/` and are marked noindex. Current repository licenses and hosted app terms are linked there. `trust/` and `privacy/` describe current offerings. Preserve historical purchase terms when updating current messaging. Keep `llms.txt`, homepage metadata and sitemap aligned with the current offerings.
+`terms/` describes current services, `license/` links the software licenses, and `trust/` and `privacy/` describe deployment and data handling. Keep `llms.txt`, homepage metadata and sitemap aligned with the current offerings.

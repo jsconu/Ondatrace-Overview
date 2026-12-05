@@ -13,5 +13,7 @@
 - [PMO Skills demo](https://ondatrace.com/try-skills/): fictional scenarios.
 - [Trust and data flow](https://ondatrace.com/trust/)
 - [Privacy](https://ondatrace.com/privacy/)
+- [Open-source licenses](https://ondatrace.com/license/)
+- [Terms and services](https://ondatrace.com/terms/)
 
-No Lite or Solo software subscription plans. Download totals are not unique users or active installations. Historical template purchase policies are separate from current open-source offerings. Contact: ondatrace@ondatrace.com.
+The software is free; managed hosting and professional services are optional paid arrangements. Download totals are not unique users or active installations. Contact: ondatrace@ondatrace.com.
