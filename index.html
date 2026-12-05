@@ -187,6 +187,10 @@
     #contact h2 { margin: 4px 0 16px; }
     #contact .hero-ctas { margin: 0; }
     #contact .subhead { margin: 32px 0 14px; }
+    .setup-time { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; align-self: center; }
+    .skill-count .setup-break { display: none; }
+    @media (max-width: 1180px) { .skill-count { row-gap: .6rem; } .skill-count .setup-time { margin-left: 0; } .skill-count .setup-break { display: block; flex-basis: 100%; height: 0; } }
+    .setup-time svg { width: 15px; height: 15px; fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linecap: round; }
     .skill-cards .card-note { margin: 0; font-size: .85rem; line-height: 1.45; color: var(--ink-soft); }
     .skill-cards .hero-ctas .btn-half { flex-direction: column; gap: 6px; text-align: center; }
     .skill-cards .hero-ctas .btn-half .btn-kind { margin-right: 0; }
@@ -238,7 +242,7 @@
                 <p><strong>Claude Code:</strong> install straight from GitHub with the <a href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" rel="noopener" target="_blank">two commands in the README</a>.</p>
               </div>
             </details>
-            <p class="skill-count"><strong><span id="pmo-downloads">231</span></strong> <small>downloads</small> <small class="count-since">since 11/2026</small></p>
+            <p class="skill-count"><strong><span id="pmo-downloads">231</span></strong> <small>downloads</small> <small class="count-since">since 11/2026</small> <span class="setup-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5–10 min setup</span></p>
             <div class="hero-ctas">
               <a class="btn btn-primary" href="/try-skills/" rel="noopener" target="_blank">Try the demo</a>
               <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" aria-label="Download PMO Skills ZIP from GitHub"><span class="btn-kind">Claude · 25 skill ZIPs</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
@@ -272,7 +276,7 @@
                 <p><strong>Source code (self-hosted):</strong> unzip it and follow <a href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting" rel="noopener" target="_blank">Self-hosting in the README</a>. You need Python, PostgreSQL and someone to run the server.</p>
               </div>
             </details>
-            <p class="skill-count"><strong><span id="agents-downloads">5</span></strong> <small>downloads</small> <small class="count-since">since 12/2026</small></p>
+            <p class="skill-count"><strong><span id="agents-downloads">5</span></strong> <small>downloads</small> <small class="count-since">since 12/2026</small> <span class="setup-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15–30 min setup</span></p>
             <div class="hero-ctas">
                <a class="btn btn-primary" href="/try/" rel="noopener" target="_blank">Try the demo</a>
                <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents/releases/latest/download/ondatrace-shared-memory.zip" aria-label="Download the Ondatrace Delivery Agents Claude skill ZIP from GitHub"><span class="btn-kind">Claude · Requires shared folder</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
