@@ -1,0 +1,15 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "paths": [
+    "./ai-skills/shared-memory"
+  ],
+  "groupings": [
+    {
+      "title": "Team Delivery",
+      "description": "Shared project memory and portfolio intelligence for PMOs using authorized SharePoint access.",
+      "skills": [
+        "ondatrace-shared-memory"
+      ]
+    }
+  ]
+}
