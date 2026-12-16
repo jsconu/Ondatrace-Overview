@@ -1,13 +1,11 @@
-"""Write ai-skills/counts.json: GitHub release downloads (plus Agensi listing uses) for PMO Skills and Delivery Agents.
-
-The homepage reads this snapshot and refreshes the GitHub part live."""
+"""Refresh the homepage and both README badges from one filtered release snapshot."""
 
 import json
 import os
 import re
 from collections import Counter
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -68,15 +66,44 @@ def pages(url):
         page += 1
 
 
-def downloads_by_file(repository):
+# These are counts per asset ID, never visitor or account identifiers.
+# Add only confirmed single-file tests *outside* an already excluded full sweep.
+EXTRA_TESTS = {}
+MIN_SWEEP_SIZE = 10
+
+
+def filter_release(assets, previous):
+    """Compare a release with the last successful snapshot, using immutable asset IDs."""
+    files = {str(a["id"]): a for a in assets
+             if a["state"] == "uploaded" and a["name"].endswith((".zip", ".md"))}
+    raw = {key: a["download_count"] for key, a in files.items()}
+    if any(type(n) is not int or n < 0 for n in raw.values()):
+        raise ValueError("Invalid asset count")
+    # Skip detection on a changed set of files. A replacement starts fresh.
+    delta = [n - previous.get(key, [0, 0])[0] for key, n in raw.items()]
+    sweeps = 0
+    if len(files) >= MIN_SWEEP_SIZE and (not previous or files.keys() == previous.keys()):
+        sweeps = max(0, min(delta))
+    state = {}
+    adjusted = Counter()
+    for key, asset in files.items():
+        excluded = min(raw[key], previous.get(key, [0, 0])[1] + sweeps)
+        state[key] = [raw[key], excluded]
+        tests = EXTRA_TESTS.get(asset["id"], 0)
+        adjusted[asset["name"]] += max(0, raw[key] - excluded - tests)
+    return adjusted, state
+
+
+def downloads_by_file(repository, previous, current):
     base = f"https://api.github.com/repos/jsconu/{repository}/releases"
     totals = Counter()
     for release in pages(base):
         if release["draft"]:
             continue
-        for asset in pages(f"{base}/{release['id']}/assets"):
-            if asset["state"] == "uploaded" and asset["name"].endswith((".zip", ".md")):
-                totals[asset["name"]] += asset["download_count"]
+        key = str(release["id"])
+        assets = pages(f"{base}/{key}/assets")
+        counts, current[key] = filter_release(assets, previous.get(key, {}))
+        totals.update(counts)
     if not totals:
         raise ValueError(f"No published download assets found in {repository}")
     return totals
@@ -87,7 +114,7 @@ def log_pmo_ranking(files, listing_uses):
     bundles = 0
     for filename, count in files.items():
         skill = Path(filename).stem
-        if skill == "pmo-skills-all":
+        if skill in {"pmo-skills", "pmo-skills-all"}:
             bundles += count
         else:
             downloads[skill] += count
@@ -103,25 +130,60 @@ def log_pmo_ranking(files, listing_uses):
     print(f"Full PMO bundle: {bundles:,} downloads")
 
 
+def badge(key, downloads):
+    """Self-contained SVG for GitHub's image proxy. No web fonts or scripts."""
+    title, accent = (("PMO Skills", "#59e3cd") if key == "pmo"
+                     else ("Delivery Agents", "#ffc875"))
+    number = f"{downloads:,}"
+    label = f"{title} · {number} filtered downloads"
+    split = 176
+    width = split + 129 + max(0, len(number) - 3) * 11
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="44" viewBox="0 0 {width} 44" role="img" aria-label="{label}">
+  <title>{label}</title>
+  <rect x=".5" y=".5" width="{width-1}" height="43" rx="10" fill="#102432" stroke="#385260"/>
+  <g transform="translate(12 9)" fill="none" stroke="{accent}" stroke-width="1.6" stroke-linejoin="round">
+    <circle cx="13" cy="13" r="12"/>
+    <path d="M13 4 15.4 10.6 22 13 15.4 15.4 13 22 10.6 15.4 4 13 10.6 10.6Z"/>
+  </g>
+  <rect x="{split}" y="5" width="{width-split-5}" height="34" rx="6" fill="{accent}"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold">
+    <text x="46" y="27" fill="#f6fbff" font-size="13">{title}</text>
+    <text x="{width-83}" y="27" text-anchor="end" fill="#09232f" font-size="15">{number}</text>
+    <text x="{width-78}" y="26" fill="#09232f" font-size="11" font-weight="normal">downloads</text>
+  </g>
+</svg>
+'''
+
+
 def main():
+    root = Path(__file__).resolve().parents[1]
+    ledger = root / "scripts/release_counts.json"
+    previous = json.loads(ledger.read_text())
+    current = {}
+    path = root / "ai-skills/counts.json"
     snapshot = {}
     for element, repo in (("pmo", "pmo-skills"), ("agents", "ondatrace-delivery-agents")):
-        files = downloads_by_file(repo)
+        files = downloads_by_file(repo, previous, current)
         downloads = sum(files.values())
-        count = downloads
-        label = "downloads"
-        listing_uses = {slug: agensi_uses(slug) for slug in AGENSI_LISTINGS.get(element, [])}
-        if element == "pmo":
-            log_pmo_ranking(files, listing_uses)
-        live = [n for n in listing_uses.values() if n is not None]
-        if live:
-            uses = sum(live)
-            count += uses
-            label = f"combined · {downloads:,} GitHub + {uses:,} Agensi downloads"
-        snapshot[element] = {"count": count, "label": label, "agensiUses": sum(live) if live else None}
-        print(f"{repo}: {count:,} {label}")
-    path = Path(__file__).resolve().parents[1] / "ai-skills/counts.json"
+        uses = None
+        try:
+            listing_uses = {slug: agensi_uses(slug) for slug in AGENSI_LISTINGS.get(element, [])}
+            if element == "pmo":
+                log_pmo_ranking(files, listing_uses)
+            live = [n for n in listing_uses.values() if n is not None]
+            uses = sum(live) if live else None
+        except (URLError, TimeoutError, ValueError) as error:
+            print(f"Agensi unavailable for {repo}: {error}")
+            uses = json.loads(path.read_text())[element].get("agensiUses")
+        snapshot[element] = {"count": downloads, "label": "downloads", "agensiUses": uses}
+        print(f"{repo}: {downloads:,} filtered downloads")
+
+    for key, stats in snapshot.items():
+        (path.parent / f"{key}-downloads.svg").write_text(badge(key, stats["count"]))
     path.write_text(json.dumps(snapshot, indent=2) + "\n")
+    # One line per release keeps changes easy to review.
+    lines = [f'  "{key}": ' + json.dumps(current[key], sort_keys=True) for key in sorted(current)]
+    ledger.write_text("{\n" + ",\n".join(lines) + "\n}\n")
 
 
 if __name__ == "__main__":

@@ -19,15 +19,17 @@ Pages renders them with Jekyll. A page passes the nav item to mark as `current`,
 
 ### AI skill downloads
 
-The AI Skills page shows the total downloads of skill ZIP and Markdown assets across published
-GitHub releases. The workflow checks both totals every 15 minutes and rebuilds Pages when counts change.
-Open AI Skills pages refresh from the same published snapshot.
-It also adds the use counts of the Agensi listings named in `AGENSI_LISTINGS` in the refresh
-script. Each listing page embeds the same counter the Agensi creator dashboard shows as "Uses".
-Listings still in review (not yet public) count as zero until they go live. Add new listings'
-slugs there. If GitHub or a public Agensi page cannot supply an exact count, the last complete
-snapshot stays visible.
-Download totals are release-asset downloads and marketplace uses, not unique users or active installations.
+[PMO Skills](https://github.com/jsconu/pmo-skills) and [Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents) count ZIP and Markdown files downloaded from published GitHub releases. One person can download several files. Agensi uses are displayed separately when available. These counters cannot measure unique users or confirm installations.
+
+Every 15 minutes the scheduled workflow checks GitHub. When all files in a release of at least 10 eligible files gain downloads together between checks, we subtract the smallest increase from each file. For example, if 27 files gain one download each and the last gains three, two downloads count. The same rule applies to a new release's first snapshot. Partial sets, downloads spread over multiple checks and small releases stay in the total. An automated check can slip through, and a person downloading every file at once can be filtered out.
+
+On December 16, 2026 we applied this estimate once to historical totals, excluding 214 of 339 PMO Skills downloads across eight full sets. Past totals lack timing by file, so these earlier exclusions are estimates. Both Delivery Agents files were retained.
+
+The script saves each release ID and asset ID with its last raw count and cumulative sweep deductions in `scripts/release_counts.json`. Preserve this file across runs. To deduct confirmed individual test downloads outside those sweeps, add the numeric GitHub release asset ID and total extra test count to `EXTRA_TESTS` in `scripts/update_skill_downloads.py`. No visitor information is collected by the counter.
+
+The homepage reads [the snapshot](ai-skills/counts.json). The three GitHub READMEs share [the PMO Skills badge](ai-skills/pmo-downloads.svg) and [the Delivery Agents badge](ai-skills/agents-downloads.svg). GitHub may cache images between refreshes.
+
+Run the offline checks with `python3 -m unittest discover -s scripts -p test_skill_downloads.py`.
 
 ### Policies and search metadata
 
