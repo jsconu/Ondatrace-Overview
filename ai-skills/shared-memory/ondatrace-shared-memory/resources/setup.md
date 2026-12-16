@@ -18,10 +18,24 @@ storage provider process the data; the skill sends nothing to Ondatrace.
 
 ## Good to know
 
-- Everything happens when someone asks: there are no background checks, alerts or live dashboards. Views are
-  snapshots.
+- Reviews can run on a schedule through Claude's scheduled tasks (below). They read and draft; nothing is saved or
+  shared until you approve it. There are no alerts or live dashboards, and views are snapshots.
 - The leader can technically open every PM folder. The skill reads only what PMs share, but that's a rule, not a lock.
 - SharePoint is the tested storage. Other storage is untested.
+
+## Set up your scheduled runs
+
+Scheduled tasks need a paid Claude plan, and on Team and Enterprise plans an owner can turn them off. Each run uses
+your own Claude plan, connectors and this skill. Set each one up once, after your first session:
+
+- **Project manager:** a weekday morning task: "Use the Ondatrace shared memory skill to run my morning review for
+  my project folder: <your folder link>."
+- **Leader:** a weekly task before your leadership meeting: "Use the Ondatrace shared memory skill to run my weekly
+  collection for the workspace: <workspace link>."
+
+Open the run when it finishes, review the numbered changes and approve the ones you want saved or shared.
+
+Claude help: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork
 
 ## Compared with the Delivery Agents app
 
@@ -42,11 +56,13 @@ Included, and working the same way:
 
 Reworked for a shared folder:
 - Roles are folder permissions the leader sets. The skill follows the rules; the storage enforces them.
-- "Today" is a list Claude gives at the start of each session, not a page that updates by itself.
+- "Today" is a list Claude gives at the start of each session and each scheduled run, not a page that updates by
+  itself.
+- Scheduled checks run through Claude's scheduled tasks instead of a server, and wait for approval before saving.
 - Dashboards are snapshots made when asked.
 
 Not included:
-- Background checks on a schedule, and alerts
+- Alerts
 - Sending messages or writing back to other tools (Claude drafts; you send)
 - One-click connectors and automatic imports (Claude reads what its connectors and your folder allow)
 - Live dashboards, scores and badges, and support cases
@@ -59,4 +75,4 @@ Claude help:
 Full application: https://github.com/jsconu/ondatrace-delivery-agents
 License: AGPL-3.0; see LICENSE.
 
-Private six-category delivery leadership coaching and project-relevant industry watch are available on request in resources/agents/guidance.md. Industry research requires the assistant's web search; neither uses a server-side model or runs on a schedule.
+Private six-category delivery leadership coaching and project-relevant industry watch are available on request in resources/agents/guidance.md. Industry research requires the assistant's web search; neither uses a server-side model or runs as part of a scheduled run.

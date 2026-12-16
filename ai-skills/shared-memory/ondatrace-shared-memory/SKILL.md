@@ -60,8 +60,9 @@ The agents (read the one you need, and always resources/agents/contract.md first
 - **Preview every write** as a list of the changes, ask for approval, then read the file back and report what
   actually happened. Never delete history: mark items closed or superseded instead. If you can't write, give the
   person the full new text to paste in.
-- **Nothing runs on its own.** Everything happens when someone asks. Don't contact Ondatrace, write to source
-  systems, send messages or export files.
+- **Scheduled runs read and draft; people approve.** A run can start from the person's own Claude scheduled task
+  (see "Scheduled runs"). It never writes a file or shares anything until that person approves. Don't contact
+  Ondatrace, write to source systems, send messages or export files.
 - **Be honest about coverage.** Say which sources or files you couldn't read and how old the newest information is.
 
 ## Start of every session
@@ -77,6 +78,25 @@ short "today" list before anything else (the app's Today page):
 - how old the newest information is.
 
 Keep it to what needs the person now, then ask what they want to do.
+
+## Scheduled runs
+
+Each person can set up a Claude scheduled task that starts this skill for them (resources/setup.md "Set up your
+scheduled runs"). A scheduled run has no one there to approve, so:
+
+1. **Work only as the task's owner.** A PM's run stays in their own folder; the leader's run uses the workspace and
+   each PM's shared-up.md only. Read the person's working rules first (resources/agents/learning.md).
+2. **PM morning review.** Give the start-of-session list. Review the allowed sources since the last review
+   (resources/agents/capture.md), then run status, risk and insights over the graph as it would look with the
+   proposed changes. Suggest items worth sharing up.
+3. **Leader weekly collection.** Read each active PM's shared-up.md, list new items since the last merge and PMs who
+   haven't shared, and draft the merge into the portfolio graph and the leader summary (resources/agents/reports.md).
+4. **Write nothing.** No file changes, nothing added to shared-up.md, no notes to PMs. End the run with the
+   start-of-session list and every proposed change as a numbered preview. When the person opens the run and
+   approves items, follow the normal preview, write and read-back steps for those items only.
+5. **Report gaps.** Name any source or file you couldn't read and how old the newest information is. Never widen
+   access or try other sources to fill a gap.
+6. If nothing changed since the last review, say so in one line.
 
 ## For a project manager
 

@@ -89,7 +89,12 @@ Recommend it.
 
 Follow resources/views.md "Choosing views" for the leader's portfolio view, and save the choice in settings.md.
 
-### A8. Hand over to the PMs
+### A8. Schedule the weekly collection
+
+Help the leader set up their weekly scheduled task before the leadership meeting (resources/setup.md "Set up your
+scheduled runs"). Give them the exact prompt with the workspace link filled in.
+
+### A9. Hand over to the PMs
 
 Give the leader a short message to send each PM (their own folder link, how to install the skill from
 resources/setup.md, and to start with "Start my Ondatrace project folder: <link>"). Don't send it yourself.
@@ -118,6 +123,8 @@ Checkpoint per PM: both lists read back correctly.
    which sources are allowed (named channels, folders, Jira projects, meeting series). Preview, approve, write.
 4. Help them choose their dashboard sections (resources/views.md "Choosing views"), saved in their context graph.
 5. Do a first source review if they want, then suggest anything worth sharing up.
+6. Help them set up their weekday morning scheduled task (resources/setup.md "Set up your scheduled runs"), with
+   their folder link filled in.
 
 ## D. Remove a project manager (leader)
 
