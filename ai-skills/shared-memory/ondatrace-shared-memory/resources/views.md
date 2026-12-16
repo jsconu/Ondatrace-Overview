@@ -1,7 +1,7 @@
 # Project dashboards and portfolio views
 
 A view is built on request as an artifact in the chat (an HTML page). It's a snapshot: show "As of <date and time>"
-at the top and what it was built from. Nothing updates on its own.
+at the top and what it was built from. Nothing updates live; build a new view to refresh it.
 
 ## Rules for every view
 
