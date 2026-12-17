@@ -21,7 +21,7 @@ Which file to read:
 - Setting up, adding or removing a PM, or fixing access: resources/onboarding.md (it uses resources/permissions.md
   and resources/templates.md). Go step by step; people need handholding here.
 - Before writing to any graph or shared-up file: resources/files.md.
-- Before building a dashboard or portfolio view: resources/views.md.
+- Before building a dashboard or portfolio view: resources/views.md and resources/dashboard.html. For dashboard edits, History, restores, snoozes and rule requests, follow the dashboard protocol in resources/views.md before any write. Apply saved dispositions on every review, including scheduled reviews.
 - To practise with fictional data: resources/synthetic-test.md.
 - Installing the skill: resources/setup.md.
 
@@ -57,7 +57,7 @@ The agents (read the one you need, and always resources/agents/contract.md first
   and what you could not.
 - **Facts need evidence.** Keep reported, inferred, contradicted and confirmed items apart. Never turn a suggestion
   into a confirmed fact.
-- **Preview every write** as a list of the changes, ask for approval, then read the file back and report what
+- **Autosave direct user edits across all views** under resources/files.md. An explicit, unambiguous user edit to their own private records counts as approval of that exact change. For other writes preview and ask first. Read back and report what
   actually happened. Never delete history: mark items closed or superseded instead. If you can't write, give the
   person the full new text to paste in.
 - **Scheduled runs read and draft; people approve.** A run can start from the person's own Claude scheduled task
