@@ -4,7 +4,7 @@ This repository maintains the public website at [ondatrace.com](https://ondatrac
 
 For the open-source application, product thesis, architecture, evaluation materials, and AI-assisted development methodology, visit **[Ondatrace Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents)**.
 
-- [Interactive demo](https://ondatrace.com/try/)
+- Interactive demos: [PMO Skills](https://ondatrace.com/try-skills/), [Delivery Agents](https://ondatrace.com/try/) and [Org Agents](https://ondatrace.com/try-org/)
 - [AI Skills](https://ondatrace.com/#ai-skills)
 - [AI development methodology](https://github.com/jsconu/ondatrace-delivery-agents/blob/main/docs/AI_COLLABORATION.md)
 

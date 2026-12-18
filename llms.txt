@@ -12,6 +12,7 @@
 ## Demos and documentation
 - [Delivery Agents demo](https://ondatrace.com/try/): fictional data.
 - [PMO Skills demo](https://ondatrace.com/try-skills/): fictional scenarios.
+- [Org Agents demo](https://ondatrace.com/try-org/): fictional data.
 - [Trust and data flow](https://ondatrace.com/trust/)
 - [Privacy](https://ondatrace.com/privacy/)
 - [Open-source licenses](https://ondatrace.com/license/)
