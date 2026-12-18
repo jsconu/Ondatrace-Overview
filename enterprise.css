@@ -39,6 +39,7 @@ h1 em{display:block;color:var(--sea)}
 .feature h2{font-size:clamp(42px,4.6vw,76px);color:#fff}
 .feature p{max-width:560px;margin:22px 0;color:#f3faf8;font-size:18px;line-height:1.6}
 .feature .eyebrow{color:#97f1dd;font-size:14px;letter-spacing:.08em}
+.feature .feature-hook{font:normal clamp(25px,2.3vw,36px)/1.2 var(--serif);letter-spacing:-.02em;color:#97f1dd;text-wrap:balance}
 .feature .btn{background:var(--paper);color:var(--ink);margin-top:14px}
 .feature .btn:hover{background:#93e5d8}
 .preamble{max-width:880px;margin:0 auto;text-align:center;padding:100px 0 76px}
