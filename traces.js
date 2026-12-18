@@ -5,6 +5,22 @@
   if (!ctx) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let w, h, frame, visible = true, last = 0, elapsed = 0;
+  const nodes=Array.from(document.querySelectorAll('.team'));
+  let active=null;
+  function show(node){
+    if(active)active.setAttribute('aria-expanded','false');
+    active=node;
+    if(active)active.setAttribute('aria-expanded','true');
+  }
+  nodes.forEach(node=>{
+    node.onpointerenter=e=>{if(e.pointerType==='mouse')show(node)};
+    node.onpointerleave=e=>{if(e.pointerType==='mouse'&&active===node)show(null)};
+    node.onfocus=()=>{if(node.matches(':focus-visible'))show(node)};
+    node.onblur=()=>{if(active===node)show(null)};
+    node.onclick=e=>show(e.pointerType==='touch'&&active===node?null:node);
+  });
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.team'))show(null)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});
   function draw() {
     ctx.clearRect(0,0,w,h);
     const phase = elapsed / 4000;
@@ -22,19 +38,13 @@
       ctx.strokeStyle=i%11===0 ? '#006963' : 'rgba(8,139,132,.46)';
       ctx.stroke();
       if(i%11===0) {
-        const x=.29 + .15*(i/11) + .045*Math.sin(phase+i);
-        ctx.beginPath();
-        ctx.arc(x*w,y(x),Math.min(w/65,8),0,Math.PI*2);
-        ctx.fillStyle='#005853';
-        ctx.fill();
-        ctx.strokeStyle='#fafaf7';
-        ctx.lineWidth=2;
-        ctx.stroke();
+        const n=i/11,x=.12+.19*n;
+        nodes[n].style.transform='translate('+(x*w-22)+'px,'+(y(x)-22)+'px)';
       }
     }
   }
   function animate(now) {
-    if(now-last>=33) {
+    if(active){last=now} else if(now-last>=33) {
       elapsed += Math.min(60,now-last);
       last=now;
       draw();
@@ -56,4 +66,47 @@
   document.addEventListener('visibilitychange',update);
   reduce.addEventListener('change',update);
   update();
+})();
+(()=>{
+ const stars=document.querySelector('.stars');
+ for(let i=1;i<=115;i++){
+   const x=document.createElement('i');
+   x.style.cssText='left:'+i*61.803%100+'%;top:'+i*i*3.757%100+'%;width:'+(i%3+1)*.78+'px;aspect-ratio:1;animation-delay:-'+i*.79+'s';
+   stars.append(x);
+ }
+ const ship=document.querySelector('#voyager'),trail=document.querySelector('#course'),path=trail.firstElementChild,hero=document.querySelector('.intro');
+ const stops=[...document.querySelectorAll('main>section,.hub-product')];
+ const motion=matchMedia('(prefers-reduced-motion:reduce)');
+ ship.onclick=()=>{
+   const limit=document.documentElement.scrollHeight-innerHeight;
+   const positions=stops.map(s=>Math.min(limit,Math.max(0,s.getBoundingClientRect().top+scrollY-20)));
+   const index=positions.findLastIndex(y=>y<=scrollY+Math.min(140,innerHeight*.17));
+   let previous=Math.max(0,index-1);
+   while(previous>0&&positions[previous]>=scrollY-2)previous--;
+   scrollTo({top:positions[previous],behavior:motion.matches?'instant':'smooth'});
+ };
+ let queued=false;
+ function sail(){
+   queued=false;
+   const w=motion.matches?innerWidth*(innerWidth<=760 ? .08 : .06):trail.clientWidth,h=innerHeight,b=ship.clientWidth;
+   ship.style.visibility=scrollY<8?'hidden':'visible';
+   trail.style.visibility=ship.style.visibility;
+   if(!b)return;
+   const p=motion.matches ? .94 : Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+   const pos=t=>w/2+(w-b)*.35*Math.sin(4*Math.PI*t);
+   const y=t=>h*(.16+.76*t);
+   const edge=hero.getBoundingClientRect().bottom;
+   ship.style.color=edge>y(p)?'#ffdb8c':'#006e68';
+   ship.style.transform='translate('+(pos(p)-w+b/2)+'px,'+(y(p)-b/2)+'px) rotate('+(9*Math.cos(4*Math.PI*p))+'deg)';
+   trail.style.color=edge>y(p)?'#ffdb8c':'#006e68';
+   let d='';
+   for(let t=p-.22;t<=p-.5*b/h/.76;t+=.004)d+=(d?'L':'M')+pos(t)+' '+y(t);
+   path.setAttribute('d',d);
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(sail)}}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ new ResizeObserver(schedule).observe(document.body);
+ matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',schedule);
+ sail();
 })();
