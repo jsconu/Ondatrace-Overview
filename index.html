@@ -1,8 +1,8 @@
 ---
-# Header, footer and stylesheet version come from _includes/ and _config.yml.
+# Shared header and footer. Homepage styling lives in enterprise.css.
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <script>
@@ -18,21 +18,17 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>Ondatrace | AI for PMOs</title>
-  <meta name="description" content="Free open-source PMO Skills for individuals and Delivery Agents for teams. Connect evidence across tools to surface risks, discrepancies and timeline threats. Shared-folder skill, self-hosted MCP or optional managed hosting.">
-  <meta property="og:title" content="Ondatrace | AI for PMOs">
-  <meta property="og:description" content="Free open-source PMO Skills for individuals and Delivery Agents for teams. Connect evidence across tools to surface risks, discrepancies and timeline threats. Shared-folder skill, self-hosted MCP or optional managed hosting.">
+  <meta name="color-scheme" content="light">
+  <title>Ondatrace | AI for Enterprise and PMOs</title>
+  <meta name="description" content="AI for enterprise and PMOs. Connect work across teams with Ondatrace Org Agents, track project risks with Delivery Agents and plan individual work with PMO Skills.">
+  <meta property="og:title" content="Ondatrace | AI for Enterprise and PMOs">
+  <meta property="og:description" content="AI for enterprise and PMOs. Connect work across teams with Ondatrace Org Agents, track project risks with Delivery Agents and plan individual work with PMO Skills.">
   <meta property="og:url" content="https://ondatrace.com/">
   <link rel="canonical" href="https://ondatrace.com/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/teal-space-galleon.png" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v={{ site.css_version }}">
+  <link rel="stylesheet" href="enterprise.css?v=1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,8 +36,8 @@
   "@id": "https://ondatrace.com/#organization",
   "name": "Ondatrace",
   "legalName": "Ondatrace LLC",
-  "description": "Free open-source PMO Skills for individuals and Delivery Agents for teams. Connect evidence across tools to surface risks, discrepancies and timeline threats. Shared-folder skill, self-hosted MCP or optional managed hosting.",
-  "sameAs": ["https://github.com/jsconu/pmo-skills", "https://github.com/jsconu/ondatrace-delivery-agents"],
+  "description": "AI for enterprise and PMOs. Connect work across teams with Ondatrace Org Agents, track project risks with Delivery Agents and plan individual work with PMO Skills.",
+  "sameAs": ["https://github.com/jsconu/pmo-skills", "https://github.com/jsconu/ondatrace-delivery-agents", "https://github.com/jsconu/ondatrace-work-agents"],
   "url": "https://ondatrace.com/",
   "founder": {
     "@type": "Person",
@@ -50,173 +46,6 @@
   }
 }
   </script>
-  <style>
-    #top [id] { scroll-margin-top: 7rem; }
-    @media (max-width: 520px) { #top [id] { scroll-margin-top: 10rem; } }
-    .skill-intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr);
-      align-items: center;
-      gap: clamp(1.75rem, 5vw, 5rem);
-    }
-    .skill-total {
-      margin: 0;
-      padding: .35rem 0 .35rem clamp(1.4rem, 3vw, 3rem);
-      border-inline-start: 3px solid var(--accent-ink);
-      display: grid;
-      gap: .4rem;
-    }
-    .skill-total strong, .skill-count strong {
-      font-family: var(--font-display);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -.055em;
-      line-height: 1;
-    }
-    .skill-total strong {
-      font-size: clamp(3.75rem, 7vw, 6.25rem);
-      color: var(--accent-ink);
-      overflow-wrap: anywhere;
-    }
-    .skill-total small, .skill-count small {
-      font-size: .9rem;
-      font-weight: 600;
-      color: var(--ink-soft);
-    }
-    .skill-count, .skill-status {
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-    .skill-count {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: .4rem .65rem;
-    }
-    .skill-count--with-badge {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, min(44%, 11rem));
-      align-items: center;
-    }
-    .skill-count-label {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: .4rem .65rem;
-    }
-    .skill-count-value { white-space: nowrap; }
-    .skill-status { font-size: .95rem; font-weight: 600; }
-    .skill-count strong { font-size: clamp(2rem, 3.5vw, 2.75rem); color: var(--ink); }
-    .skill-count small.count-since { font-size: .75rem; font-weight: 500; opacity: .75; }
-    @media (max-width: 760px) {
-      .skill-intro { grid-template-columns: 1fr; }
-    }
-    .skill-cards { row-gap: 16px; }
-    #ondatrace { position: relative; }
-    #ondatrace-lite, #delivery-agents { position: absolute; inset-block-start: 0; }
-    .skill-title { display: flex; align-items: center; gap: 14px; }
-    .skill-icon {
-      flex: none;
-      display: inline-grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-    }
-    .skill-icon svg {
-      width: 28px;
-      height: 28px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .skill-icon-pmo { color: var(--accent-ink); background: var(--accent-ink-bg); }
-    .skill-icon-agent { color: var(--accent-ink); background: var(--accent-ink-bg); }
-    .audience { margin: 0 0 10px; color: var(--accent-ink) !important; display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
-    .audience svg { height: 30px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .skill-cards .btn-logo { width: 18px; height: 18px; flex: none; }
-    .skill-cards .btn-logo-agensi { width: 26px; height: 14px; color: #5b5ff0; }
-    .skill-cards .hub-product h2 { margin: 0; }
-    .skill-cards .hero-ctas {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 0;
-      align-content: start;
-    }
-    .skill-cards .hero-ctas .btn {
-      min-width: 0;
-      min-height: 44px;
-      gap: 8px;
-      padding: 10px 12px;
-      line-height: 1.3;
-    }
-    .skill-cards .hero-ctas :is(.btn-primary, .btn-wide) { grid-column: 1 / -1; }
-    .skill-cards #pmo-skills .hero-ctas { grid-template-columns: minmax(0, 1fr); }
-    .skill-cards #pmo-skills .hero-ctas .btn { grid-column: 1 / -1; }
-    .skill-cards { align-items: start; }
-    @media (min-width: 761px) {
-      .skill-cards #pmo-skills { grid-column: 1; }
-      .skill-cards #ondatrace { grid-column: 2; }
-    }
-    @media (max-width: 420px) {
-      .skill-cards .hero-ctas { grid-template-columns: 1fr; }
-    }
-    .skill-cards .hub-product > .skill-title { align-self: start; }
-    /* Old link anchors at the top of a card: keep them, but out of the layout. */
-    .skill-cards .hub-product { position: relative; }
-    .skill-cards .hub-product > span[aria-hidden="true"]:empty { position: absolute; top: 0; left: 0; }
-    /* Side by side, both cards share one row grid so label, title, text, "After you download", count and buttons line up. */
-    @media (min-width: 761px) {
-      .skill-cards { align-items: stretch; }
-      /* A size container can't share its parent's rows, so the diagram's container moves to the fold-out body. */
-      .skill-cards .hub-product { container-type: normal; display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
-      .skill-cards .card-more-body { container-type: inline-size; }
-      .skill-cards .hub-product > .skill-title { align-self: center; }
-      .skill-cards #ondatrace .hero-ctas { grid-row: 6; }
-      .skill-cards #awesome-pm-skills { grid-column: 1 / -1; grid-row: auto; grid-template-rows: auto; }
-      .skill-cards #awesome-pm-skills .hero-ctas { justify-self: start; }
-    }
-    .skill-cards .hub-product .hero-ctas { margin-top: 4px; }
-    .card-more { border-top: 1px solid var(--border); padding-top: .9rem; }
-    .card-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent-ink); }
-    .card-more summary::-webkit-details-marker { display: none; }
-    .card-more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
-    .card-more[open] summary::before { transform: rotate(45deg); }
-    .card-more summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
-    .card-more-body { display: grid; gap: 12px; margin-top: 12px; }
-    .ways .card { display: flex; flex-direction: column; gap: 10px; }
-    .ways .card .btn { margin-top: auto; align-self: flex-start; }
-    .ways h3 { margin: 0; }
-    .way-tag { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
-    .ways dl { margin: 0 0 8px; display: grid; gap: 2px; }
-    .ways dt { font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
-    .ways dd { margin: 0; color: var(--ink); line-height: 1.45; }
-    .ways .way-featured { border-color: var(--accent-ink); }
-    .card-more-links { font-size: .9rem; }
-    .card-steps { font-size: .95rem; gap: 8px; }
-    #ai-skills { padding-bottom: 48px; }
-    #contact { padding: 40px 0 48px; }
-    #contact h2 { margin: 4px 0 16px; }
-    #contact .hero-ctas { margin: 0; }
-    #contact .subhead { margin: 32px 0 14px; }
-    .setup-time { margin-left: 6px; display: inline-flex; text-transform: none; letter-spacing: 0; line-height: 1.2; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; align-self: center; }
-    .skill-cards .audience { flex-wrap: wrap; row-gap: 8px; }
-    .skill-cards .audience > span:not(.setup-time) { white-space: nowrap; }
-    .skill-cards #ondatrace .audience { padding-right: 64px; }
-    .skill-cards .audience .aud-break { display: none; }
-    @media (max-width: 1100px) { .skill-cards .audience .aud-break { display: block; flex-basis: 100%; height: 0; } .skill-cards .audience .setup-time { margin-left: 0; } }
-    .hub-product .audience .setup-time svg, .setup-time svg { width: 15px; height: 15px; fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linecap: round; }
-    .skill-cards .card-note { margin: 0; font-size: .85rem; line-height: 1.45; color: var(--ink-soft); }
-    .skill-cards .hero-ctas .btn-half { flex-direction: column; gap: 6px; text-align: center; }
-    .skill-cards .hero-ctas .btn-half .btn-kind { margin-right: 0; }
-    .btn-half-label { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .skill-cards .hub-product > .card-new { position: absolute; top: 18px; right: 18px; padding: 4px 12px; border-radius: 999px; background: var(--accent-ink); color: var(--bg, #0d1117); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.4; }
-    .card-steps p, .card-steps ol { margin: 0; }
-    .card-steps ol { padding-left: 1.25rem; display: grid; gap: 6px; }
-    .btn-kind { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); border: 1px solid currentColor; border-radius: 999px; padding: 2px 7px; margin-right: 2px; }
-  </style>
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to main content</a>
@@ -224,28 +53,43 @@
   {% include topbar.html home="true" %}
 
   <main id="top" tabindex="-1">
-    <section class="hero celestial-home">
-      <div class="wrap hero-inner">
-        <h1>Turbocharge your PMO or Operations team with AI-powered insights</h1>
-        <p class="hero-sub">
-          Connect the dots across your organization. Ondatrace builds AI agents and skills for project managers, product operations, and anyone working toward a deadline. Give your team a shared brain that finds the hidden risks across your tools.
-        </p>
-        <h2 class="hero-events-heading">Upcoming events</h2>
-        <div class="hero-ctas">
-          <a class="btn btn-primary btn-large" href="https://buy.stripe.com/28E3cx5Nu27Xfsg5zRgw00k" rel="noopener" target="_blank">Sign up for the Jan 9 workshop</a>
-          <span class="btn btn-ghost btn-large btn-closed" aria-disabled="true">Dec 12 workshop: registration closed</span>
-        </div>
-        <p class="hero-workshop-note">Live, hands-on setup of Ondatrace Delivery Agents · Sat, Jan 9, 12:00 pm MT · 15 seats</p>
+    <section class="intro" aria-labelledby="intro-title">
+      <canvas id="traces" aria-hidden="true"></canvas>
+      <div class="intro-text">
+        <h1 id="intro-title">AI for enterprise <em>and PMOs.</em></h1>
+        <p>Connect the dots across your organization.</p>
+        <a href="#org-agents" class="btn btn-primary">Explore Org Agents <span aria-hidden="true">↓</span></a>
+      </div>
+      <nav class="jump" aria-label="Explore Ondatrace">
+        <a href="#org-agents">Org Agents</a>
+        <a href="#ondatrace">Delivery Agents</a>
+        <a href="#pmo-skills">PMO Skills</a>
+        <a href="#events">Workshops</a>
+      </nav>
+    </section>
+
+    <section id="org-agents" class="feature">
+      <div class="wrap">
+        <p class="eyebrow">Across the enterprise · Early access</p>
+        <h2>Ondatrace Org Agents</h2>
+        <p>Build a work hub around each person’s responsibilities. Share approved updates so teams can see how a change in one department affects another.</p>
+        <p>When a release slips, an engineer sees the dependency, a project manager sees the customer commitment at risk, and a sponsor sees the decision that needs their attention.</p>
+        <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents" target="_blank" rel="noopener">Explore Work Agents on GitHub <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <section class="section" id="ai-skills" aria-label="AI Skills and Agents">
       <div class="wrap">
+        <div class="preamble">
+          <p class="eyebrow">AI skills and agents</p>
+          <h2>For project managers and the teams they lead.</h2>
+          <p>Ondatrace builds AI agents and skills for project managers, product operations, and anyone working toward a deadline. Give your team a shared brain that finds the hidden risks across your tools.</p>
+        </div>
         <div class="hub-products skill-cards">
           <article class="hub-product" id="pmo-skills">
             <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span>For you</span><span class="aud-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5–10 min setup</span></p>
             <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h6"/><path d="M8 8h6M8 11.5h3.5"/><circle cx="16" cy="15" r="3.6"/><path d="m18.6 17.6 2.4 2.4"/></svg></span>PMO Skills</h2>
-            <p>Free, open-source skills that turns your AI assistant (Claude, ChatGPT, etc.) into an experienced project manager.</p>
+            <p>Free, open-source skills that turn your AI assistant (Claude, ChatGPT, etc.) into an experienced project manager.</p>
             <details class="card-more">
               <summary>After you download</summary>
               <div class="card-more-body card-steps">
@@ -324,6 +168,16 @@
     </section>
 
 
+    <section id="events"><div class="wrap">
+        <h2 class="hero-events-heading">Upcoming events</h2>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-large" href="https://buy.stripe.com/28E3cx5Nu27Xfsg5zRgw00k" rel="noopener" target="_blank">Sign up for the Jan 9 workshop</a>
+          <span class="btn btn-ghost btn-large btn-closed" aria-disabled="true">Dec 12 workshop: registration closed</span>
+        </div>
+        <p class="hero-workshop-note">Live, hands-on setup of Ondatrace Delivery Agents · Sat, Jan 9, 12:00 pm MT · 15 seats</p>
+      </div>
+    </section>
+
     <section class="doc-hero" id="contact">
       <div class="wrap">
         <span id="about" aria-hidden="true"></span>
@@ -397,6 +251,7 @@
       document.addEventListener("visibilitychange", refresh);
     })();
   </script>
+  <script src="traces.js?v=1" defer></script>
   <script src="/visits.js?v=sample-week-1" defer></script>
 </body>
 </html>
