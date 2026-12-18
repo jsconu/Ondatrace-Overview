@@ -63,6 +63,7 @@ h1 em{display:block;color:var(--sea)}
 .card-new{position:absolute;top:54px;right:54%;color:var(--sea);font-size:14px}
 .skill-count strong{font:36px var(--serif);color:var(--sea)}
 .card-more summary{cursor:pointer;color:var(--sea);font-weight:bold;font-size:15px}
+.feature .card-more summary,.feature .skill-count strong{color:#97f1dd}
 .card-steps{display:grid;gap:14px;font-size:16px;margin-top:16px;overflow-wrap:anywhere}
 .card-steps ol{padding-left:24px}
 #events{background:#e2efea;padding:58px 0}
