@@ -5,44 +5,33 @@
   if (!ctx) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let w, h, frame, visible = true, last = 0, elapsed = 0;
-  const paths = [
-    [.52,.47,-.16],[.59,.30,.34],[.55,.34,-.46],[.46,.40,.88],
-    [.56,w<760?.275:.23,.11],[.59,.26,-.29],[.43,.56,-1.11],[.47,.30,.55]
-  ];
   function draw() {
     ctx.clearRect(0,0,w,h);
-    const scale = Math.max(w, h * 1.28);
-    const arcs = paths.map(([a,b,angle]) => [scale*a,h*b,angle]);
-    ctx.save();
-    ctx.translate(w/2,h*.46);
-    ctx.setLineDash([2,4]);
-    ctx.strokeStyle = 'rgba(28,78,79,.29)';
-    for (const [a,b,angle] of arcs) {
+    const phase = elapsed / 4000;
+    // Vary the phase across strands to form a flowing wave.
+    for (let i=0;i<46;i++) {
+      const k=i/45;
+      const y = x => h*(.50 + .19*Math.sin(6*x+phase*.5) +
+        (.35*k-.175)*Math.cos(8*x+phase) + .11*Math.sin(10*x+3*k+phase));
       ctx.beginPath();
-      ctx.ellipse(0,0,a,b,angle,0,Math.PI*2);
-      ctx.stroke();
-    }
-    // Short paths keep the moving points outside the headline.
-    function current(i, pos, speed, color, size) {
-      const [a,b,angle] = arcs[i];
-      const phase = pos + Math.sin(elapsed / 6800)*.095;
-      ctx.save();
-      ctx.rotate(angle);
-      for(let j=28;j>=0;j--) {
-        const t = phase - speed*j;
-        const k = 1-j/29;
-        ctx.fillStyle = 'rgba('+color+','+(k*k*.48)+')';
-        ctx.beginPath();
-        ctx.arc(a*Math.cos(t),b*Math.sin(t),size*(.5+.5*k),0,Math.PI*2);
-        ctx.fill();
+      for(let step=0;step<=240;step++) {
+        const x=step/240;
+        ctx.lineTo(x*w,y(x));
       }
-      ctx.restore();
+      ctx.lineWidth=i%11===0 ? 1.6 : 1;
+      ctx.strokeStyle=i%11===0 ? '#006963' : 'rgba(8,139,132,.46)';
+      ctx.stroke();
+      if(i%11===0) {
+        const x=.29 + .15*(i/11) + .045*Math.sin(phase+i);
+        ctx.beginPath();
+        ctx.arc(x*w,y(x),Math.min(w/65,8),0,Math.PI*2);
+        ctx.fillStyle='#005853';
+        ctx.fill();
+        ctx.strokeStyle='#fafaf7';
+        ctx.lineWidth=2;
+        ctx.stroke();
+      }
     }
-    const small = w < 760;
-    const r = Math.min(30,w*.033);
-    current(4,small?4.62:4.27,small?.008:.012,'255,177,12',r);
-    current(4,small?1.46:1.03,small?-.008:-.012,'0,185,174',r*1.12);
-    ctx.restore();
   }
   function animate(now) {
     if(now-last>=33) {
