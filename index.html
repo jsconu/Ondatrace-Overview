@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="enterprise.css?v=2">
+  <link rel="stylesheet" href="enterprise.css?v=3">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,7 +74,23 @@
         <h2>Ondatrace Org Agents</h2>
         <p>Build a work hub around each person’s responsibilities. Share approved updates so teams can see how a change in one department affects another.</p>
         <p>When a release slips, an engineer sees the dependency, a project manager sees the customer commitment at risk, and a sponsor sees the decision that needs their attention.</p>
-        <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents" target="_blank" rel="noopener">Explore Work Agents on GitHub <span aria-hidden="true">→</span></a>
+        <details class="card-more">
+          <summary>After you download</summary>
+          <div class="card-more-body card-steps">
+            <ol>
+              <li>In Claude, open Plugins, choose <strong>Add &gt; Upload plugin</strong> and upload the ZIP as it is. If your sidebar shows <strong>Customize</strong>, use <strong>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill</strong>. Your organization must allow custom skills.</li>
+              <li>Give your hub somewhere to live. On claude.ai, connect Microsoft 365 or Google Drive so it’s remembered between chats. In Claude Code or the desktop app, a connected folder works.</li>
+              <li>Start a chat and say “Set up my work hub.” Paste a description of your week. Ask for “my morning brief” any time after.</li>
+              <li>For a team, the publisher says “Set up a team folder for my work hubs” and Claude walks through a private SharePoint site, one step at a time.</li>
+            </ol>
+          </div>
+        </details>
+        <p class="skill-count" title="GitHub file downloads with likely full-release tests excluded" hidden><strong><span id="work-downloads">…</span></strong> <small>downloads</small></p>
+        <p>
+          <a class="btn btn-primary" href="https://github.com/jsconu/ondatrace-work-agents/releases/latest/download/ondatrace-work-hub.zip" aria-label="Download the Ondatrace Work Agents Claude skill ZIP from GitHub">Download the Claude skill</a>
+          <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents" target="_blank" rel="noopener">Explore Work Agents on GitHub <span aria-hidden="true">→</span></a>
+        </p>
+        <p class="card-note">Free and open source. Runs on your own Claude, so you pay for your own AI usage. Your storage’s permissions are the only lock, and the skill sends nothing to Ondatrace.</p>
       </div>
     </section>
 
@@ -227,11 +243,13 @@
           const response = await fetch("/ai-skills/counts.json", { cache: "no-cache" });
           if (!response.ok) return;
           const counts = await response.json();
-          const keys = ["pmo", "agents"];
-          if (!keys.every(key => Number.isSafeInteger(counts[key]?.count) &&
-              counts[key].count >= 0 && typeof counts[key].label === "string")) return;
+          const keys = ["pmo", "agents", "work"].filter(key => Number.isSafeInteger(counts[key]?.count) &&
+              counts[key].count >= 0 && typeof counts[key].label === "string");
           for (const key of keys) {
             const number = document.getElementById(key + "-downloads");
+            if (!number) continue;
+            // The newest product shows its count once someone has downloaded it.
+            if (key === "work") number.closest("p").hidden = counts[key].count === 0;
             number.textContent = format.format(counts[key].count);
             const uses = counts[key].agensiUses;
             number.closest("p").querySelector("small").textContent =

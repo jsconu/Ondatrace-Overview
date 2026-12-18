@@ -130,10 +130,31 @@ def log_pmo_ranking(files, listing_uses):
     print(f"Full PMO bundle: {bundles:,} downloads")
 
 
+BADGES = {
+    "pmo": ("PMO Skills", "#59e3cd"),
+    "agents": ("Delivery Agents", "#ffc875"),
+    "work": ("Work Agents", "#9fb8ff"),
+}
+
+# Repositories that may not have a published release yet. They count as zero
+# until they do, instead of failing the whole refresh.
+NEW_REPOSITORIES = {"ondatrace-work-agents"}
+
+
+def downloads_or_zero(repo, previous, current):
+    """Count a repository's release downloads. A new repository with no release yet counts zero."""
+    try:
+        return downloads_by_file(repo, previous, current)
+    except ValueError as error:
+        if repo not in NEW_REPOSITORIES or "No published download assets" not in str(error):
+            raise
+        print(f"{repo}: no published release yet, counting zero")
+        return Counter()
+
+
 def badge(key, downloads):
     """Self-contained SVG for GitHub's image proxy. No web fonts or scripts."""
-    title, accent = (("PMO Skills", "#59e3cd") if key == "pmo"
-                     else ("Delivery Agents", "#ffc875"))
+    title, accent = BADGES[key]
     number = f"{downloads:,}"
     label = f"{title} · {number} filtered downloads"
     split = 176
@@ -162,8 +183,9 @@ def main():
     current = {}
     path = root / "ai-skills/counts.json"
     snapshot = {}
-    for element, repo in (("pmo", "pmo-skills"), ("agents", "ondatrace-delivery-agents")):
-        files = downloads_by_file(repo, previous, current)
+    for element, repo in (("pmo", "pmo-skills"), ("agents", "ondatrace-delivery-agents"),
+                          ("work", "ondatrace-work-agents")):
+        files = downloads_or_zero(repo, previous, current)
         downloads = sum(files.values())
         uses = None
         try:
