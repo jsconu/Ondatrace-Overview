@@ -49,7 +49,19 @@ class DownloadTests(unittest.TestCase):
         totals, _ = stats.filter_release(assets, {})
         self.assertEqual(sum(totals.values()), 4)
 
+    def test_a_new_repository_without_a_release_counts_zero(self):
+        original = stats.downloads_by_file
+        def no_assets(repo, previous, current):
+            raise ValueError(f"No published download assets found in {repo}")
+        stats.downloads_by_file = no_assets
+        try:
+            self.assertEqual(sum(stats.downloads_or_zero("ondatrace-work-agents", {}, {}).values()), 0)
+            with self.assertRaises(ValueError):
+                stats.downloads_or_zero("pmo-skills", {}, {})
+        finally:
+            stats.downloads_by_file = original
+
     def test_badge_is_accessible_svg(self):
-        for key in ("agents", "pmo"):
+        for key in ("agents", "pmo", "work"):
             svg = ElementTree.fromstring(stats.badge(key, 1234))
             self.assertIn("1,234 filtered downloads", svg.attrib["aria-label"])
