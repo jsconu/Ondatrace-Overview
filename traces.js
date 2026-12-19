@@ -67,20 +67,102 @@
   reduce.addEventListener('change',update);
   update();
 })();
+// Project the star field from a point ahead of the bow. A star's apparent
+// speed and exposure length increase as its distance from the camera falls.
+(() => {
+  const sky = document.querySelector('.stars');
+  const fleet = document.querySelector('.fleet');
+  if (!sky || !fleet) return;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  sky.append(canvas);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let w, h, area, stars, visible = false, frame = 0, last = 0;
+
+  function resize() {
+    w = sky.clientWidth;
+    h = sky.clientHeight;
+    const pixel = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * pixel);
+    canvas.height = Math.round(h * pixel);
+    canvas.style.cssText = 'display:block;width:100%;height:100%';
+    ctx.setTransform(pixel, 0, 0, pixel, 0, 0);
+    ctx.lineCap = 'round';
+    area = new Path2D();
+    area.rect(0, 0, w, h);
+    const count = Math.min(420, Math.max(115, Math.round(w*h/3200)));
+    stars = Array.from({length:count}, (_, i) => ({
+      u:Math.random(), v:Math.random(), z:Math.random(),
+      speed:[.025,.03,.04,.05,.08,.1,.12,.18,.25,.36][i%10],
+      color:['#c6faff','#87e8e5','#fff1cc','#d8eeff'][i%4]
+    }));
+  }
+
+  // Keep moving light behind the hulls and sails in the fleet artwork.
+  const ships = new Path2D(
+    'M185 214 L203 171 247 147 262 108 276 85 288 67 312 68 335 80 358 39 391 23 438 56 448 83 485 81 523 118 531 157 558 163 529 201 506 213 460 263 229 298 Z '+
+    'M80 280 L94 247 116 213 142 214 176 248 166 271 148 291 86 295 Z '+
+    'M561 221 L574 192 590 184 613 208 598 225 564 227 Z');
+  function draw(now) {
+    const dt = last ? Math.min(.05, (now-last)/1000) : 0;
+    last = now;
+    const box = fleet.getBoundingClientRect();
+    const bounds = sky.getBoundingClientRect();
+    const scale = box.width * (innerWidth<=760 ? 1.06 : 1) / 640;
+    const left = box.left-bounds.left + (box.width-640*scale)/2;
+    const top = box.top-bounds.top + (box.height-360*scale)/2;
+    const x0 = w*.935, y0 = fleet.offsetTop + fleet.offsetHeight*.33;
+    ctx.clearRect(0,0,w,h);
+    const space = new Path2D(area);
+    space.addPath(ships, new DOMMatrix([scale,0,0,scale,left,top]));
+    ctx.save();
+    ctx.clip(space, 'evenodd');
+    for (const star of stars) {
+      const {speed, color} = star;
+      // Sample the exit point on the frame boundary, then project along its ray.
+      const dx = star.u*w-x0, dy = star.v*h-y0;
+      const edge = Math.max(1e-6, dx/(dx>0?w-x0:-x0), dy/(dy>0?h-y0:-y0));
+      const z = star.z;
+      const t = .09 + 1.03*(1-z)*.43/(.43+z);
+      const x = x0 + dx*t/edge, y = y0 + dy*t/edge;
+      const exposure = Math.min(.12, speed*.058*.633/(t*(.43+z)**2));
+      ctx.globalAlpha = Math.min(.94,(1-z)**2*1.9)*(.48+speed);
+      const tailX = x-(x-x0)*exposure, tailY = y-(y-y0)*exposure;
+      if (Math.abs(tailX-x)+Math.abs(tailY-y)>4) {
+        const streak = ctx.createLinearGradient(tailX,tailY,x,y);
+        streak.addColorStop(0,color+'00');
+        streak.addColorStop(1,color);
+        ctx.strokeStyle=streak;
+      } else ctx.strokeStyle=color;
+      ctx.lineWidth = .55 + .85*(1-z) + speed*.65;
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(tailX,tailY);
+      ctx.stroke();
+      star.z -= speed*dt;
+      if (star.z<=0) {
+        star.z=1;
+        star.u=Math.random();
+        star.v=Math.random();
+      }
+    }
+    ctx.restore();
+    frame=requestAnimationFrame(draw);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    last=0;
+    canvas.style.display=reduced.matches?'none':'block';
+    if (visible && !document.hidden && !reduced.matches) frame=requestAnimationFrame(draw);
+  }
+  resize();
+  new ResizeObserver(()=>{ resize(); update(); }).observe(sky);
+  new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; update(); }).observe(sky);
+  document.addEventListener('visibilitychange',update);
+  reduced.addEventListener('change',update);
+})();
 (()=>{
- const stars=document.querySelector('.stars');
- // Offset each star along its path so the sky starts full and never resets as a group.
- for(let i=1;i<=165;i++){
-   const star=document.createElement('i');
-   const depth=(i%7)/6, period=42-31*depth;
-   const progress=(i*.618034)%1;
-   star.style.cssText=`--x:${100*(1-progress)}%;--y:${i*37.719%100}%;--size:${.9+1.6*depth}px;--light:${.38+.52*depth};--period:${period}s;--delay:${-period*progress}s`;
-   stars.append(star);
- }
- const skyObserver=new IntersectionObserver(([entry])=>{
-   for(const star of stars.children) star.style.animationPlayState=entry.isIntersecting?'running':'paused';
- });
- skyObserver.observe(stars);
  const ship=document.querySelector('#voyager'),trail=document.querySelector('#course'),path=trail.firstElementChild,hero=document.querySelector('.intro');
  const stops=[...document.querySelectorAll('main>section,.hub-product')];
  const motion=matchMedia('(prefers-reduced-motion:reduce)');
