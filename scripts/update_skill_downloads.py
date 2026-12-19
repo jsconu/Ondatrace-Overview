@@ -137,7 +137,7 @@ def log_pmo_ranking(files, listing_uses):
 BADGES = {
     "pmo": ("PMO Skills", "#59e3cd"),
     "agents": ("Delivery Agents", "#ffc875"),
-    "work": ("Work Agents", "#9fb8ff"),
+    "work": ("Org Agents", "#9fb8ff"),
 }
 
 # Repositories that may not have a published release yet. They count as zero
