@@ -67,100 +67,164 @@
   reduce.addEventListener('change',update);
   update();
 })();
-// Project the star field from a point ahead of the bow. A star's apparent
-// speed and exposure length increase as its distance from the camera falls.
+// Track the fleet in the artwork's 640 x 360 coordinate system. The
+// bow points right and up. Every scenery layer slides aft on that axis.
 (() => {
-  const sky = document.querySelector('.stars');
   const fleet = document.querySelector('.fleet');
-  if (!sky || !fleet) return;
+  if (!fleet) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const image = new Image();
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  sky.append(canvas);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let w, h, area, stars, visible = false, frame = 0, last = 0;
-
-  function resize() {
-    w = sky.clientWidth;
-    h = sky.clientHeight;
-    const pixel = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(w * pixel);
-    canvas.height = Math.round(h * pixel);
-    canvas.style.cssText = 'display:block;width:100%;height:100%';
-    ctx.setTransform(pixel, 0, 0, pixel, 0, 0);
-    ctx.lineCap = 'round';
-    area = new Path2D();
-    area.rect(0, 0, w, h);
-    const count = Math.min(420, Math.max(115, Math.round(w*h/3200)));
-    stars = Array.from({length:count}, (_, i) => ({
-      u:Math.random(), v:Math.random(), z:Math.random(),
-      speed:[.025,.03,.04,.05,.08,.1,.12,.18,.25,.36][i%10],
-      color:['#c6faff','#87e8e5','#fff1cc','#d8eeff'][i%4]
-    }));
-  }
-
-  // Keep moving light behind the hulls and sails in the fleet artwork.
-  const ships = new Path2D(
-    'M185 214 L203 171 247 147 262 108 276 85 288 67 312 68 335 80 358 39 391 23 438 56 448 83 485 81 523 118 531 157 558 163 529 201 506 213 460 263 229 298 Z '+
-    'M80 280 L94 247 116 213 142 214 176 248 166 271 148 291 86 295 Z '+
-    'M561 221 L574 192 590 184 613 208 598 225 564 227 Z');
-  function draw(now) {
-    const dt = last ? Math.min(.05, (now-last)/1000) : 0;
-    last = now;
-    const box = fleet.getBoundingClientRect();
-    const bounds = sky.getBoundingClientRect();
-    const scale = box.width * (innerWidth<=760 ? 1.06 : 1) / 640;
-    const left = box.left-bounds.left + (box.width-640*scale)/2;
-    const top = box.top-bounds.top + (box.height-360*scale)/2;
-    const x0 = w*.935, y0 = fleet.offsetTop + fleet.offsetHeight*.33;
-    ctx.clearRect(0,0,w,h);
-    const space = new Path2D(area);
-    space.addPath(ships, new DOMMatrix([scale,0,0,scale,left,top]));
-    ctx.save();
-    ctx.clip(space, 'evenodd');
-    for (const star of stars) {
-      const {speed, color} = star;
-      // Sample the exit point on the frame boundary, then project along its ray.
-      const dx = star.u*w-x0, dy = star.v*h-y0;
-      const edge = Math.max(1e-6, dx/(dx>0?w-x0:-x0), dy/(dy>0?h-y0:-y0));
-      const z = star.z;
-      const t = .09 + 1.03*(1-z)*.43/(.43+z);
-      const x = x0 + dx*t/edge, y = y0 + dy*t/edge;
-      const exposure = Math.min(.12, speed*.058*.633/(t*(.43+z)**2));
-      ctx.globalAlpha = Math.min(.94,(1-z)**2*1.9)*(.48+speed);
-      const tailX = x-(x-x0)*exposure, tailY = y-(y-y0)*exposure;
-      if (Math.abs(tailX-x)+Math.abs(tailY-y)>4) {
-        const streak = ctx.createLinearGradient(tailX,tailY,x,y);
-        streak.addColorStop(0,color+'00');
-        streak.addColorStop(1,color);
-        ctx.strokeStyle=streak;
-      } else ctx.strokeStyle=color;
-      ctx.lineWidth = .55 + .85*(1-z) + speed*.65;
-      ctx.beginPath();
-      ctx.moveTo(x,y);
-      ctx.lineTo(tailX,tailY);
-      ctx.stroke();
-      star.z -= speed*dt;
-      if (star.z<=0) {
-        star.z=1;
-        star.u=Math.random();
-        star.v=Math.random();
-      }
+  canvas.style.cssText='display:block;width:100%;height:100%';
+  const hull = new Path2D(
+    'M199 177L203 169L208 174L206 190L200 190Z M211 169L218 160L223 169L221 183L212 185Z M228 160L235 148L243 162L241 179L229 180Z M188 226L192 199 219 181 240 174 270 185 291 200 287 221 317 215 344 224 390 207 410 210 459 193 481 186 513 175 548 160 539 176 520 201 494 220 464 255 Q456 264 435 269 L234 298 232 281 221 282 208 262 196 253Z '+
+    'M249 178 Q263 165 257 148 L331 164 Q325 174 331 197 Q299 180 249 178Z '+
+    'M261 150 Q287 132 274 103 Q317 111 336 127 Q347 150 340 166 Q297 147 261 150Z '+
+    'M275 101 Q296 93 283 81 Q330 87 335 116 Q307 100 275 101Z '+
+    'M336 202 Q365 171 337 130 L453 146 Q469 168 470 192 Q415 168 336 202Z '+
+    'M339 129 Q377 97 353 60 Q412 70 435 90 Q461 109 457 151 Q402 111 339 129Z '+
+    'M354 59 Q376 49 364 39 Q423 49 427 81Z '+
+    'M461 151 Q484 138 469 106 Q533 116 527 163 Q492 143 461 151Z '+
+    'M469 106 Q484 101 475 88 Q509 91 512 116Z');
+  const escorts = [
+    new Path2D('M81 280L85 248 98 243 95 231 113 234 122 222 116 216 141 223 146 235 157 235 165 256 153 251 147 266 186 255 166 270 149 291 85 295Z'),
+    new Path2D('M558 219L563 208 576 202 573 194 584 197 582 189 595 191 604 199 608 208 619 203 598 225 565 228Z')
+  ];
+  const rig = new Path2D('M252 132L254 181 M309 53L310 220 M392 9L396 211 M487 65L494 184 M509 174L586 133L548 162 M252 134L249 177');
+  const flags = new Path2D('M276 45C315 14 316 54 358 26L391 15 M237 80Q279 58 308 63 M440 78Q468 68 487 71 M94 217L132 211 M560 190L592 185');
+  const lines = new Path2D('M132 208L132 226 M591 183L590 199 M252 134L306 61L341 221 M310 71L391 17L484 76L584 134 M310 80L270 210 M391 30L330 219 M399 45L464 195 M487 73L455 195 M494 82L544 163 M345 217L380 135 M355 218L384 136 M365 216L389 137 M376 214L392 136 M281 218L306 153 M292 217L309 154');
+  const wake = new Path2D('M48 318 Q136 322 234 282 M13 304L88 281 M503 244L565 225');
+  // Build a periodic, domain-warped gas cloud once. The matching edges
+  // let the camera travel continuously without reversing or crossfading.
+  async function nebula() {
+    const tex=document.createElement('canvas');
+    const W=tex.width=1152,H=tex.height=576;
+    const c=tex.getContext('2d'), pixels=c.createImageData(W,H);
+    let seed=6943;
+    const grid=Float32Array.from({length:65536},()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296));
+    function noise(x,y,n) {
+      x*=n; y*=n/2;
+      const a=Math.floor(x), b=Math.floor(y);
+      let u=x-a, v=y-b;
+      u*=u*(3-2*u); v*=v*(3-2*v);
+      const x1=a&(n-1),x2=(a+1)&(n-1),y1=(b&(n/2-1))*256,y2=((b+1)&(n/2-1))*256;
+      return (grid[y1+x1]*(1-u)+grid[y1+x2]*u)*(1-v)+(grid[y2+x1]*(1-u)+grid[y2+x2]*u)*v;
     }
+    for(let j=0,i=0;j<H;j++) {
+      if(j%16===0) await new Promise(requestAnimationFrame);
+      for(let k=0;k<W;k++,i+=4) {
+      const x=k/W,y=j/H;
+      const a=x+.056*noise(x,y,8)+.017*noise(x,y,32);
+      const b=y+.14*noise(x+.4,y,8)+.044*noise(x,y,32)+.014*noise(x,y,128);
+      const ridge=Math.sin(Math.PI*(b+a-.79));
+      const gas=noise(a,b,8)*.38+noise(a,b,16)*.25+noise(a,b,32)*.17+
+        noise(a,b,64)*.10+noise(a,b,128)*.06+noise(a,b,256)*.04;
+      const filament=1/(1+2600*(ridge+.22*(noise(a,b,32)-.5))**2);
+      const light=Math.max(0,gas-.29)**2*(1+10/(1+ridge*ridge*75)+7*filament);
+      pixels.data[i]=1+30*light**2;
+      pixels.data[i+1]=11+139*light;
+      pixels.data[i+2]=15+135*light;
+      pixels.data[i+3]=255;
+    }
+    }
+    c.putImageData(pixels,0,0);
+    return tex;
+  }
+  const stars=Array.from({length:490},(_,i)=>({
+    x:Math.random()*660,y:Math.random()*380,
+    speed:[2,4,7,10,16,28,58,115][i%8], alpha:.18+Math.random()*.6
+  }));
+  let layer,building=false,gas,frame,visible=false,last=0,time=0;
+  function draw(now) {
+    if(last) time+=Math.min(.06,(now-last)/1000);
+    last=now;
+    const w=canvas.width,h=canvas.height;
+    ctx.setTransform(w/640,0,0,h/360,0,0);
+    const x=-(time*7%920),y=time*1.54%460-460;
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++)ctx.drawImage(gas,x+i*920,y+j*460,920.5,460.5);
+    ctx.lineCap='round';
+    for(const s of stars){
+      const d=s.speed*time;
+      const px=(s.x-d%660+660)%660-10,py=(s.y+d*.22)%380-10;
+      const len=.1+s.speed*.035;
+      ctx.globalAlpha=s.alpha;
+      ctx.lineWidth=.37+s.speed*.003;
+      ctx.strokeStyle='#caf9ff';
+      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+len,py-len*.22);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    function paint(path,width=0,ctx=canvas.getContext("2d")) {
+      ctx.save();
+      if(width){
+        ctx.globalCompositeOperation='source-over';
+        ctx.lineWidth=width;ctx.strokeStyle=texture;ctx.stroke(path);
+      } else {ctx.clip(path);ctx.drawImage(image,0,0,640,360);}
+      ctx.restore();
+    }
+    const moon=new Path2D();
+    const shift=(time*2+600)%720-600;
+    ctx.save();ctx.translate(-shift,shift*.22);moon.arc(77,48,16,0,Math.PI*2);paint(moon);ctx.restore();
+    ctx.save();
+    ctx.translate(0,1.25*Math.sin(time*.35));
+    if (!layer) {
+      layer=document.createElement('canvas');
+      layer.width=image.width; layer.height=image.height;
+      const brush=layer.getContext('2d');
+      brush.scale(image.width/640,image.height/360);
+      brush.lineCap='round';
+      paint(escorts[0],0,brush);paint(escorts[1],0,brush);
+      brush.strokeStyle='rgba(30,23,11,.75)';
+      brush.lineWidth=.62;
+      brush.stroke(lines);
+      paint(rig,2.4,brush);paint(flags,5,brush);
+      paint(hull,0,brush);
+
+    }
+    ctx.save();
+    ctx.globalCompositeOperation="screen";
+    ctx.lineWidth=2.1;
+    ctx.strokeStyle=texture;
+    ctx.stroke(wake);
+    ctx.restore();
+    ctx.drawImage(layer,0,0,640,360);
     ctx.restore();
     frame=requestAnimationFrame(draw);
   }
-  function update() {
+  let texture;
+  function update(){
     cancelAnimationFrame(frame);
     last=0;
-    canvas.style.display=reduced.matches?'none':'block';
-    if (visible && !document.hidden && !reduced.matches) frame=requestAnimationFrame(draw);
+    if(!visible||reduce.matches||document.hidden||!texture){
+      canvas.style.display='none';return;
+    }
+    if(!gas) {
+      if(!building) {
+        building=true;
+        nebula().then(result=>{gas=result;update()});
+      }
+      return;
+    }
+    canvas.style.display='block';
+    const ratio=Math.min(2,devicePixelRatio||1);
+    canvas.width=Math.min(1920,Math.round(fleet.clientWidth*ratio));
+    canvas.height=Math.round(canvas.width*9/16);
+    draw(0);
   }
-  resize();
-  new ResizeObserver(()=>{ resize(); update(); }).observe(sky);
-  new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; update(); }).observe(sky);
+  image.onload=()=>{
+    texture=ctx.createPattern(image,'no-repeat');
+    texture.setTransform(new DOMMatrix().scale(640/image.width,360/image.height));
+    canvas.style.display='none';
+    fleet.append(canvas);
+    fleet.style.animation='none';
+    update();
+  };
+  image.src='img/space-fleet.webp';
+  new ResizeObserver(update).observe(fleet);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(fleet);
   document.addEventListener('visibilitychange',update);
-  reduced.addEventListener('change',update);
+  reduce.addEventListener('change',update);
 })();
 (()=>{
  const ship=document.querySelector('#voyager'),trail=document.querySelector('#course'),path=trail.firstElementChild,hero=document.querySelector('.intro');
