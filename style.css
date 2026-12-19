@@ -1192,8 +1192,8 @@ main a:not(.btn):not(.card-link):not(.tpl-preview) { color: var(--accent-ink); t
 #compare details summary { cursor: pointer; }
 
 /* ---------- product cards: who it's for, icons, and the solo vs. team visuals ---------- */
-.hub-product .audience { margin: 0; color: var(--accent-ink); display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
-.hub-product .audience svg { height: 26px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hub-product .audience, #org-agents .audience { margin: 0; color: var(--accent-ink); display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+.hub-product .audience svg, #org-agents .audience svg { height: 26px; width: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hub-product :is(h2, h3).skill-title { display: flex; align-items: center; gap: 12px; line-height: 1.15; }
 .hub-product .skill-icon { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--accent-ink); background: var(--accent-ink-bg); }
 .hub-product .skill-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -1237,3 +1237,5 @@ main a:not(.btn):not(.card-link):not(.tpl-preview) { color: var(--accent-ink); t
   .viz-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .viz-sources li::after { display: none; }
 }
+
+#org-agents .audience { margin: 0 0 10px; }
