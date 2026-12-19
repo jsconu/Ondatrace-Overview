@@ -69,11 +69,18 @@
 })();
 (()=>{
  const stars=document.querySelector('.stars');
- for(let i=1;i<=115;i++){
-   const x=document.createElement('i');
-   x.style.cssText='left:'+i*61.803%100+'%;top:'+i*i*3.757%100+'%;width:'+(i%3+1)*.78+'px;aspect-ratio:1;animation-delay:-'+i*.79+'s';
-   stars.append(x);
+ // Offset each star along its path so the sky starts full and never resets as a group.
+ for(let i=1;i<=165;i++){
+   const star=document.createElement('i');
+   const depth=(i%7)/6, period=42-31*depth;
+   const progress=(i*.618034)%1;
+   star.style.cssText=`--x:${100*(1-progress)}%;--y:${i*37.719%100}%;--size:${.9+1.6*depth}px;--light:${.38+.52*depth};--period:${period}s;--delay:${-period*progress}s`;
+   stars.append(star);
  }
+ const skyObserver=new IntersectionObserver(([entry])=>{
+   for(const star of stars.children) star.style.animationPlayState=entry.isIntersecting?'running':'paused';
+ });
+ skyObserver.observe(stars);
  const ship=document.querySelector('#voyager'),trail=document.querySelector('#course'),path=trail.firstElementChild,hero=document.querySelector('.intro');
  const stops=[...document.querySelectorAll('main>section,.hub-product')];
  const motion=matchMedia('(prefers-reduced-motion:reduce)');
