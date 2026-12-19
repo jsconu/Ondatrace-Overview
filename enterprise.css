@@ -119,13 +119,6 @@ h1 em{display:block;color:var(--sea)}
 .fleet{left:29%;background:url(img/space-fleet.webp) center/100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 31%);animation:flight 19s ease-in-out infinite alternate}
 .fleet:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#020e11 0%,transparent 25% 76%,#020e11 99%),linear-gradient(90deg,#020e11cc,transparent 38%)}
 .stars{mask-image:linear-gradient(90deg,#0002,black 63%)}
-.stars i{position:absolute;left:0;top:var(--y);width:var(--size);aspect-ratio:1;background:#fff5d2;border-radius:100%;box-shadow:0 0 5px #6bffea;animation:star-pass var(--period) linear var(--delay) infinite}
-@keyframes star-pass{
-  from{transform:translate3d(101vw,-6vw,0);opacity:0}
-  4%,96%{opacity:var(--light)}
-  to{transform:translate3d(-1vw,6vw,0);opacity:0}
-}
-
 @keyframes flight{from{transform:translate(-1%,1%) scale(1.015)}to{transform:translate(1%,-1.5%) scale(1.07)}}
 h1{font-size:clamp(49px,5.85vw,96px)}
 .intro .btn{background:#a2f3de;color:#031e22;gap:20px}
@@ -158,7 +151,7 @@ h1{font-size:min(11.9vw,68px)}
 .feature .wrap{padding-right:9%}
 .topbar-inner{margin:auto;width:94%}
 }
-@media(prefers-reduced-motion:reduce){.fleet,.stars i{animation:none}.stars i{left:var(--x);opacity:.5}#course,#voyager{display:none}}
+@media(prefers-reduced-motion:reduce){.fleet{animation:none}.stars{display:none}#course,#voyager{display:none}}
 @media(min-width:761px){
 .fleet{inset:0 0 0 auto;width:71%;height:auto;aspect-ratio:16/9;margin-block:auto;background-size:100% 100%}
 .fleet:after{background:linear-gradient(#020e11,transparent 13% 80%,#020e11),linear-gradient(90deg,#020e1180,transparent 38%)}
