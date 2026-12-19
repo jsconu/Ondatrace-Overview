@@ -68,7 +68,11 @@ def pages(url):
 
 # These are counts per asset ID, never visitor or account identifiers.
 # Add only confirmed single-file tests *outside* an already excluded full sweep.
-EXTRA_TESTS = {}
+EXTRA_TESTS = {
+    792451376: 1,  # pmo-skills v0.6.0, pmo-skills-all.zip: our check on 2026-12-04
+    792451313: 1,  # pmo-skills v0.6.0, debrief-the-meeting.zip: our check on 2026-12-04
+    903605789: 1,  # ondatrace-work-agents v0.1.1, ondatrace-work-hub.zip: our release check on 2026-12-18
+}
 MIN_SWEEP_SIZE = 10
 
 
