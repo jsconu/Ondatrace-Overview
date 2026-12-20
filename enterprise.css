@@ -143,8 +143,6 @@ h1{font-size:min(11.9vw,68px)}
 .fleet{inset:auto 0 94px;height:59vw;mask-image:none;background-size:106% auto}
 .fleet:after{background:linear-gradient(#020e11,transparent 21% 80%,#020e11)}
 .jump{bottom:16px;padding-top:10px;gap:3px}
-#voyager{width:5.8vw}
-#course{width:8vw}
 .wrap{width:86%;margin-left:5%}
 .feature .wrap{padding-right:9%}
 .topbar-inner{margin:auto;width:94%}
@@ -170,3 +168,16 @@ h1{font-size:min(11.9vw,68px)}
 @media(hover:hover){#voyager:hover:after{display:block}}
 @media(max-width:560px){.wave{height:180px}.team:first-of-type span{left:38px}.team:last-of-type span{left:6px}}
 @media(prefers-reduced-motion:reduce){#voyager{display:block}}
+
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+  #course{display:none}
+  #voyager{
+    visibility:hidden;top:auto;right:calc(20px + env(safe-area-inset-right,0px));
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    width:44px;height:44px;padding:7px;border-radius:50%;
+    background:#092d30;color:#88e5ce;border:1px solid #88e5ce;
+    box-shadow:0 2px 8px #00181933;touch-action:manipulation
+  }
+  #voyager:before{content:none}
+  #voyager:after{top:50%;transform:translateY(-50%)}
+}

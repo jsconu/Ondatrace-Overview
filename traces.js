@@ -350,10 +350,31 @@
    while(previous>0&&positions[previous]>=scrollY-2)previous--;
    scrollTo({top:positions[previous],behavior:motion.matches?'instant':'smooth'});
  };
+ const compact=matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)');
+ let anchor=0,show=false;
+ function resetVoyager(){
+   anchor=Math.max(0,scrollY);
+   show=false;
+   ship.style.removeProperty('transform');
+   ship.style.removeProperty('color');
+   schedule();
+ }
+ compact.addEventListener('change',resetVoyager);
  let queued=false;
  function sail(){
    queued=false;
-   const w=motion.matches?innerWidth*(innerWidth<=760 ? .08 : .06):trail.clientWidth,h=innerHeight,b=ship.clientWidth;
+   if(compact.matches){
+     // Ignore overscroll bounce and small direction changes during a swipe.
+     const limit=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+     const top=Math.max(0,Math.min(limit,scrollY));
+     anchor=Math.min(anchor,limit);
+     if(top<80){show=false;anchor=top}
+     else if(top>anchor+16){show=false;anchor=top}
+     else if(top<anchor-16){show=true;anchor=top}
+     ship.style.visibility=show?'visible':'hidden';
+     return;
+   }
+   const w=motion.matches?innerWidth*.06:trail.clientWidth,h=innerHeight,b=ship.clientWidth;
    ship.style.visibility=scrollY<8?'hidden':'visible';
    trail.style.visibility=ship.style.visibility;
    if(!b)return;
