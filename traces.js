@@ -93,7 +93,115 @@
     new Path2D('M558 219L563 208 576 202 573 194 584 197 582 189 595 191 604 199 608 208 619 203 598 225 565 228Z')
   ];
   const rig = new Path2D('M252 132L254 181 M309 53L310 220 M392 9L396 211 M487 65L494 184 M509 174L586 133L548 162 M252 134L249 177');
-  const flags = new Path2D('M276 45C315 14 316 54 358 26L391 15 M237 80Q279 58 308 63 M440 78Q468 68 487 71 M94 217L132 211 M560 190L592 185');
+  // Fabric is cut from the same artwork as the hull. A yard is the line
+  // from (left, top) to (right, end); only the cloth below it can stretch.
+  const sails = [
+    [340,61,457,90,151,'M340 130Q375 99 354 61Q447 78 454 126L457 151Q407 108 340 130Z'],
+    [338,131,469,159,201,'M338 131L456 155Q469 172 469 192Q416 171 338 201Q365 171 338 131Z'],
+    [265,104,341,130,166,'M275 104Q319 111 334 126Q345 146 341 166Q304 147 265 151Q286 133 275 104Z'],
+    [252,151,332,168,197,'M258 151L330 167Q325 178 330 196Q294 180 252 178Q263 168 258 151Z'],
+    [464,108,528,125,162,'M470 108Q528 117 526 161Q501 143 464 150Q479 133 470 108Z'],
+    [117,225,147,234,253,'M120 225L144 233L146 252Q130 241 117 244Q124 234 120 225Z'],
+    [114,245,145,252,267,'M115 245L143 252L145 266Q132 259 114 266Q120 256 115 245Z'],
+    [146,237,165,244,260,'M147 237L160 241L165 259L146 254Q150 247 147 237Z'],
+    [581,192,598,197,208,'M582 192L596 196L598 207L581 203Z'],
+    [579,203,598,209,215,'M580 204L597 209L597 214L579 213Z']
+  ];
+  // Pennants are pinned at the right edge. Extra space above and below
+  // each silhouette leaves room for the tip to rise and fall.
+  const pennants = [
+    [272,392,13,50,'M272 49L296 41Q308 24 330 30Q344 34 354 23Q360 16 371 18L390 13L392 28Q384 25 378 30Q364 25 355 36Q344 46 326 38Q305 29 297 47Z'],
+    [235,308,55,81,'M235 80L249 71L266 69L278 60L295 59L307 55L308 66L282 68L267 76L250 75Z'],
+    [440,487,66,80,'M440 77Q449 69 457 71L465 68L486 65L487 75L468 78L451 80Z'],
+    [93,132,206,219,'M93 219L113 209L132 206L132 212L115 214Z'],
+    [563,589,182,191,'M563 191L576 184L589 182L589 186Z']
+  ];
+  const cloth=[];
+  const wind=Math.random()*100;
+  function cutFabric(brush) {
+    function cut(left,right,top,bottom,path,flag,end=top) {
+      const shape=new Path2D(path);
+      const piece=document.createElement('canvas');
+      piece.width=(right-left)*3;
+      piece.height=(bottom-top)*3;
+      const c=piece.getContext('2d');
+      c.scale(3,3);c.translate(-left,-top);
+      c.clip(shape);c.drawImage(image,0,0,640,360);
+      if(!flag){
+        brush.save();
+        brush.globalCompositeOperation='destination-out';
+        brush.fill(shape);
+        brush.restore();
+      }
+      cloth.push({piece,left,right,top,bottom,flag,end,phase:Math.random()*6.28});
+    }
+    for(const [l,t,r,e,b,p] of sails) cut(l,r,t,b,p,false,e);
+    for(const args of pennants) cut(...args,true);
+  }
+  function billow(t,w) {
+    // Incommensurate gusts give the fleet a shared breeze without a short loop.
+    const gust=.82+.18*Math.sin(.83*t+wind)+.13*Math.sin(1.91*t+wind*.3);
+    const scale=w/640;
+    for(const {piece,left,right,top,bottom,flag,end,phase} of cloth){
+      const span=right-left, height=bottom-top;
+      const speed=flag?4.3:2.1;
+      const beat=t*speed+phase+.46*Math.sin(1.3*t+phase);
+      const amp=gust*(flag?Math.min(4.5,span*.046):Math.min(2.65,span*.026));
+      // Align strip edges to physical pixels to avoid seams at fractional DPR.
+      const start=Math.round(left*scale),stop=Math.round(right*scale);
+      const step=Math.max(1,Math.round(scale*(flag ? .75 : 1.25)));
+      for(let x=start;x<stop;x+=step){
+        const dx=Math.min(step,stop-x),u=(x+dx*.5-start)/(stop-start);
+        const wave=beat+u*(flag?10:4);
+        const lift=amp*(Math.sin(wave)+.28*Math.sin(1.74*wave+phase));
+        const offset=flag?lift*(1-u):0;
+        const anchor=(end-top)*u;
+        const stretch=flag?0:lift*Math.sin(Math.PI*u)/(height-anchor);
+        ctx.drawImage(piece,(x-start)*piece.width/(stop-start),0,dx*piece.width/(stop-start),piece.height,
+          x/scale,top+offset-anchor*stretch,dx/scale,height*(1+stretch));
+      }
+    }
+  }
+  // A luminous core, drifting vapor and embers emerge from each stern.
+  // A particle's random trajectory stays fixed for its whole lifetime.
+  const engines=[[224,285,1],[88,285,.52],[564,225,.34]].map(([x,y,size])=>({
+    x,y,size,phase:Math.random()*20,
+    particles:Array.from({length:42},(_,i)=>({
+      smoke:i<15,age:Math.random(),speed:.48+Math.random()*.42,
+      spread:Math.random()*2-1,seed:Math.random()*6.28
+    }))
+  }));
+  const glow=document.createElement('canvas');
+  glow.width=glow.height=64;
+  const light=glow.getContext('2d'),halo=light.createRadialGradient(32,32,0,32,32,32);
+  halo.addColorStop(0,'#fff6cb');halo.addColorStop(.23,'#ffbd59ad');
+  halo.addColorStop(.58,'#e88d443d');halo.addColorStop(1,'#cf763000');
+  light.fillStyle=halo;light.fillRect(0,0,64,64);
+  function exhaust(t){
+    ctx.save();ctx.globalCompositeOperation='screen';
+    for(const {x,y,size,phase,particles} of engines){
+      ctx.save();ctx.translate(x,y);ctx.rotate(-.24);ctx.scale(size,size);
+      const flicker=1+.13*Math.sin(12*t+phase)+.08*Math.sin(24.7*t-phase)+.1*Math.sin(5.1*t+phase);
+      for(const p of particles){
+        const a=(p.age+t*p.speed)%1;
+        const trail=-a*(96+14*Math.cos(p.seed));
+        const curl=a*(p.spread*10+3*Math.sin(5*a-2*t+p.seed));
+        const r=p.smoke?4+13*a:.65+1.3*(1-a);
+        ctx.globalAlpha=(p.smoke ? .155 : .93)*Math.sin(Math.PI*a)**.7*(1-a);
+        ctx.drawImage(glow,trail-r*1.6,curl-r,r*3.2,r*2);
+      }
+      ctx.globalAlpha=.72;ctx.drawImage(glow,-35*flicker,-7,44*flicker,14);
+      // Let the hot tip curl independently of the slowly expanding plume.
+      const tip=2*Math.sin(9*t+phase)+Math.sin(16*t-phase);
+      ctx.fillStyle='#ffaf4c';
+      ctx.beginPath();ctx.moveTo(1,-1.2);
+      ctx.quadraticCurveTo(-9,-2,-23*flicker,tip);
+      ctx.quadraticCurveTo(-7,1.8,1,1.2);ctx.fill();
+      ctx.globalAlpha=.99;ctx.drawImage(glow,-21*flicker,-2.6,26*flicker,5.2);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
   const lines = new Path2D('M132 208L132 226 M591 183L590 199 M252 134L306 61L341 221 M310 71L391 17L484 76L584 134 M310 80L270 210 M391 30L330 219 M399 45L464 195 M487 73L455 195 M494 82L544 163 M345 217L380 135 M355 218L384 136 M365 216L389 137 M376 214L392 136 M281 218L306 153 M292 217L309 154');
   const wake = new Path2D('M48 318 Q136 322 234 282 M13 304L88 281 M503 244L565 225');
   // Build a periodic, domain-warped gas cloud once. The matching edges
@@ -178,17 +286,21 @@
       brush.strokeStyle='rgba(30,23,11,.75)';
       brush.lineWidth=.62;
       brush.stroke(lines);
-      paint(rig,2.4,brush);paint(flags,5,brush);
+      paint(rig,2.4,brush);
       paint(hull,0,brush);
+      cutFabric(brush);
 
     }
     ctx.save();
     ctx.globalCompositeOperation="screen";
+    ctx.globalAlpha=.46+.12*Math.sin(4.7*time+wind);
     ctx.lineWidth=2.1;
     ctx.strokeStyle=texture;
     ctx.stroke(wake);
     ctx.restore();
+    exhaust(time);
     ctx.drawImage(layer,0,0,640,360);
+    billow(time,w);
     ctx.restore();
     frame=requestAnimationFrame(draw);
   }
