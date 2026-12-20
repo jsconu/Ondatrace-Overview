@@ -229,12 +229,12 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--ink); margin: 0; }
   line-height: 1;
 }
 
-/* Compass O replaces the first letter. Outlined DejaVu Sans Bold matches the LinkedIn cover. */
-.brand-wordmark { display: block; width: 168px; height: auto; }
+/* Compass O replaces the first letter. The letters are outlined Livvic Bold (SIL Open Font License), so no font file loads. */
+.brand-wordmark { display: block; width: 150px; height: auto; }
 @media (max-width: 520px) {
   .topbar-inner { flex-wrap: wrap; row-gap: 10px; }
   .brand { flex-basis: 100%; }
-  .brand-wordmark { width: 150px; }
+  .brand-wordmark { width: 134px; }
   .topnav { width: 100%; justify-content: space-between; }
 }
 
