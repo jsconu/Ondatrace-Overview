@@ -172,3 +172,5 @@ h1{font-size:min(11.9vw,68px)}
 @media(max-width:760px),(hover:none) and (pointer:coarse){
   #course,#voyager{display:none}
 }
+.new-badge{display:inline-block;vertical-align:middle;margin-left:.5em;padding:.3em .7em;border-radius:999px;background:var(--sea);color:#fff;font:700 13px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;position:relative;top:-.15em}
+.jump .new-badge{font-size:9px;padding:.35em .6em;margin-left:.45em;top:-.1em;background:#89e4d6;color:#0b2329}
