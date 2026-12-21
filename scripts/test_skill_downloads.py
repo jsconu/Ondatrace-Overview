@@ -64,4 +64,18 @@ class DownloadTests(unittest.TestCase):
     def test_badge_is_accessible_svg(self):
         for key in ("agents", "pmo", "work"):
             svg = ElementTree.fromstring(stats.badge(key, 1234))
-            self.assertIn("1,234 filtered downloads", svg.attrib["aria-label"])
+            self.assertIn("1,234 downloads and Claude Marketplace installs", svg.attrib["aria-label"])
+
+
+class MarketplaceTests(unittest.TestCase):
+    def test_reads_counts_and_treats_missing_file_as_zero(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "installs.json"
+            self.assertEqual(stats.marketplace_installs(path), {})
+            path.write_text(json.dumps({"pmo": {"installs": 7, "through": "2026-12-19"}}))
+            self.assertEqual(stats.marketplace_installs(path), {"pmo": 7})
+            path.write_text(json.dumps({"pmo": {"installs": -1}}))
+            with self.assertRaises(ValueError):
+                stats.marketplace_installs(path)

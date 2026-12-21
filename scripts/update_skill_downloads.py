@@ -156,11 +156,26 @@ def downloads_or_zero(repo, previous, current):
         return Counter()
 
 
+def marketplace_installs(path):
+    """All-time Claude Marketplace installs per card, copied by hand or by a local task
+    from each listing's Usage tab (the directory has no public API). Missing means zero."""
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    installs = {}
+    for key, entry in data.items():
+        count = entry.get("installs")
+        if type(count) is not int or count < 0:
+            raise ValueError(f"Invalid Marketplace install count for {key}")
+        installs[key] = count
+    return installs
+
+
 def badge(key, downloads):
     """Self-contained SVG for GitHub's image proxy. No web fonts or scripts."""
     title, accent = BADGES[key]
     number = f"{downloads:,}"
-    label = f"{title} · {number} filtered downloads"
+    label = f"{title} · {number} downloads and Claude Marketplace installs"
     split = 176
     width = split + 129 + max(0, len(number) - 3) * 11
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="44" viewBox="0 0 {width} 44" role="img" aria-label="{label}">
@@ -187,6 +202,7 @@ def main():
     current = {}
     path = root / "ai-skills/counts.json"
     snapshot = {}
+    installs = marketplace_installs(root / "scripts/marketplace_installs.json")
     for element, repo in (("pmo", "pmo-skills"), ("agents", "ondatrace-delivery-agents"),
                           ("work", "ondatrace-work-agents")):
         files = downloads_or_zero(repo, previous, current)
@@ -201,8 +217,10 @@ def main():
         except (URLError, TimeoutError, ValueError) as error:
             print(f"Agensi unavailable for {repo}: {error}")
             uses = json.loads(path.read_text())[element].get("agensiUses")
-        snapshot[element] = {"count": downloads, "label": "downloads", "agensiUses": uses}
-        print(f"{repo}: {downloads:,} filtered downloads")
+        marketplace = installs.get(element, 0)
+        snapshot[element] = {"count": downloads + marketplace, "label": "downloads", "agensiUses": uses,
+                             "githubDownloads": downloads, "marketplaceInstalls": marketplace}
+        print(f"{repo}: {downloads:,} filtered downloads, {marketplace:,} Marketplace installs")
 
     for key, stats in snapshot.items():
         (path.parent / f"{key}-downloads.svg").write_text(badge(key, stats["count"]))

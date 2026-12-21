@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/skill-downloads.yml'
       - 'scripts/update_skill_downloads.py'
+      - 'scripts/marketplace_installs.json'
 permissions:
   contents: write
   pages: write
