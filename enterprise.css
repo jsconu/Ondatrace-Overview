@@ -129,8 +129,7 @@ h1{font-size:clamp(49px,5.85vw,96px)}
 .feature .btn-primary:hover{background:var(--sea)}
 .wave{position:sticky;top:18vh;align-self:start;grid-column:2;grid-row:1;height:60vh;margin-right:6vw}
 #traces{width:100%;height:100%;inset:0;mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent);z-index:auto}
-#course,#voyager{position:fixed;pointer-events:none;z-index:5;top:0;right:0;color:#006e68}
-#course{height:100%;width:6vw;opacity:.46}
+#voyager{position:fixed;pointer-events:none;z-index:5;top:0;right:0;color:#006e68}
 #voyager{width:min(3.5vw,51px);filter:drop-shadow(0 2px 3px #002c301f)}
 @media(max-width:980px){
 .wave{position:relative;top:0;grid-column:1;height:min(34vw,270px);margin:20px 6vw -26px}
@@ -147,7 +146,7 @@ h1{font-size:min(11.9vw,68px)}
 .feature .wrap{padding-right:9%}
 .topbar-inner{margin:auto;width:94%}
 }
-@media(prefers-reduced-motion:reduce){#course,#voyager{display:none}}
+@media(prefers-reduced-motion:reduce){#voyager{display:none}}
 @media(min-width:761px){
 .fleet{inset:0 0 0 auto;width:71%;height:auto;aspect-ratio:16/9;margin-block:auto;background-size:100% 100%}
 .fleet:after{background:linear-gradient(#020e11,transparent 13% 80%,#020e11),linear-gradient(90deg,#020e1180,transparent 38%)}
@@ -170,7 +169,7 @@ h1{font-size:min(11.9vw,68px)}
 @media(prefers-reduced-motion:reduce){#voyager{display:block}}
 
 @media(max-width:760px),(hover:none) and (pointer:coarse){
-  #course,#voyager{display:none}
+  #voyager{display:none}
 }
 .new-badge{display:inline-block;vertical-align:middle;margin-left:.5em;padding:.3em .7em;border-radius:999px;background:var(--sea);color:#fff;font:700 13px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;position:relative;top:-.15em}
 .jump .new-badge{font-size:9px;padding:.35em .6em;margin-left:.45em;top:-.1em;background:#89e4d6;color:#0b2329}
