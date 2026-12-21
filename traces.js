@@ -282,6 +282,10 @@
   }));
   let layers,building=false,gas,frame,visible=false,last=0,time=0;
   function draw(now) {
+    if(now&&last&&now-last<30&&(flight.progress===0||flight.progress===1)&&visible){
+      frame=requestAnimationFrame(draw);
+      return;
+    }
     if(last) time+=Math.min(.06,(now-last)/1000);
     last=now;
     const w=canvas.width,h=canvas.height;
@@ -339,7 +343,7 @@
       billow(c,time,w,id);
     }
     const [main,left,right]=courses.map(course=>course(time));
-    function escort(id,pose,cx,cy){
+    function drawShip(id,pose,cx,cy){
       ctx.save();
       ctx.translate(pose.x,pose.y);
       ctx.scale(pose.z,pose.z);
@@ -347,29 +351,24 @@
       render(ctx,id);
       ctx.restore();
     }
-    escort(2,right,590,205);
-    escort(1,left,132,255);
+    drawShip(2,right,590,205);
+    drawShip(1,left,132,255);
     const f=flight.progress;
     flagship.style.display=f>0&&f<1?'block':'none';
-    if(f<1){
+    if(f===0){
+      drawShip(0,main,380,155);
+    }else if(f<1){
+      // Only allocate a separate drawing pass while flying outside the hero.
       lead.setTransform(w/640,0,0,h/360,0,0);
       lead.clearRect(0,0,640,360);
       render(lead,0);
-      if(f===0){
-        ctx.save();
-        ctx.translate(main.x,main.y);
-        ctx.scale(main.z,main.z);
-        ctx.drawImage(flagship,-380,-155,640,360);
-        ctx.restore();
-      }else{
-        // Keep the launch point in viewport coordinates even on a fast scroll.
-        const rect=fleet.getBoundingClientRect(),unit=rect.width/640;
-        const sx=rect.left+main.x*unit, sy=rect.top+scrollY+main.y*unit;
-        const size=main.z*unit*(1-f)+flight.size/400*f;
-        const x=sx+(flight.x-sx)*f, y=sy+(flight.y-sy)*f-40*Math.sin(Math.PI*f);
-        flagship.style.transform='translate('+(x-380*size)+'px,'+(y-155*size)+'px) scale('+size*640/w+')';
-        flagship.style.opacity=Math.min(1,(1-f)*9);
-      }
+      // Keep the launch point in viewport coordinates even on a fast scroll.
+      const rect=fleet.getBoundingClientRect(),unit=rect.width/640;
+      const sx=rect.left+main.x*unit, sy=rect.top+scrollY+main.y*unit;
+      const size=main.z*unit*(1-f)+flight.size/400*f;
+      const x=sx+(flight.x-sx)*f, y=sy+(flight.y-sy)*f-40*Math.sin(Math.PI*f);
+      flagship.style.transform='translate('+(x-380*size)+'px,'+(y-155*size)+'px) scale('+size*640/w+')';
+      flagship.style.opacity=Math.min(1,(1-f)*9);
     }
     if(visible||(f>0&&f<1))frame=requestAnimationFrame(draw);
   }
@@ -453,7 +452,7 @@
    const p=motion.matches ? .94 : Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-h)));
    const x=w/2+(w-b)*.35*Math.sin(4*Math.PI*p);
    const y=h*(.16+.76*p);
-   flight.x=innerWidth-w+x;
+   flight.x=document.documentElement.clientWidth-w+x;
    flight.y=y;
    flight.size=b;
    ship.style.color=hero.getBoundingClientRect().bottom>y?'#ffdb8c':'#006e68';
