@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="enterprise.css?v=16">
+  <link rel="stylesheet" href="enterprise.css?v=17">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,10 +69,19 @@
     </section>
 
     <section id="org-agents" class="feature">
+      <div class="org-visuals">
       <div class="wave">
         <canvas id="traces" role="img" aria-label="An approved update travels from one team through Ondatrace to another. For example, Engineering shares a release date change with Sales."></canvas>
         <div class="flow-example" aria-hidden="true"><small></small><strong></strong></div>
         <button type="button" class="team" aria-label="Marketing" aria-expanded="false"><span>Marketing</span></button><button type="button" class="team" aria-label="Engineering" aria-expanded="false"><span>Engineering</span></button><button type="button" class="team" aria-label="Product" aria-expanded="false"><span>Product</span></button><button type="button" class="team" aria-label="Sales" aria-expanded="false"><span>Sales</span></button><button type="button" class="team" aria-label="Operations" aria-expanded="false"><span>Operations</span></button></div>
+      <figure class="hub-tour">
+        <figcaption>Inside a work hub <span>24 sec · Sample project</span></figcaption>
+        <video controls muted playsinline preload="none" width="960" height="540" poster="/img/org-hub.webp" aria-label="Four work hubs after setup, silent demo" aria-describedby="tour-summary" src="/img/org-hub.mp4">
+          <a href="/img/org-hub.mp4">Watch the work hub demo</a>
+        </video>
+        <span class="tour-summary" id="tour-summary">Riley sees a sprint ending after a promised sign-in deadline. Morgan considers a smaller pilot. Dana tracks customer approval. Sam plans a pilot on day 14 and full delivery on day 18.</span>
+      </figure>
+      </div>
       <div class="wrap">
         <p class="eyebrow">Across the enterprise · Early access</p>
         <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg><span>For orgs of 10+</span><span class="aud-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30–60 min setup</span></p>
@@ -289,7 +298,7 @@
       document.addEventListener("visibilitychange", refresh);
     })();
   </script>
-  <script src="traces.js?v=12" defer></script>
+  <script src="traces.js?v=13" defer></script>
   <script src="/visits.js?v=sample-week-1" defer></script>
 </body>
 </html>

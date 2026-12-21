@@ -25,6 +25,7 @@
   });
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.team'))show(null)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});
+  const tour=document.querySelector('.hub-tour video');
   const example=canvas.parentElement.querySelector('.flow-example');
   const names=nodes.map(node=>node.getAttribute('aria-label'));
   // Source, affected team, and an illustrative approved update.
@@ -81,10 +82,10 @@
       example.querySelector('strong').textContent=update;
     }
     // Keep the nodes in the same left-to-right order as the wave.
-    const center=[w*.5,h*.565];
-    const points=[[.245,.742],[.17,.475],[.5,.358],[.83,.475],[.755,.742]]
+    const center=[w*.5,h*.552];
+    const points=[[.245,.724],[.17,.475],[.5,.358],[.83,.475],[.755,.724]]
       .map(([x,y])=>[x*w,y*h]);
-    const radius=Math.min(w*.107,h*.073,52);
+    const radius=Math.min(w*.107,h*.068,52);
     const ink='#005853',sea='#008c80',paper='#fafaf7';
     const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
     function curve(a,b,u){
@@ -129,8 +130,8 @@
       ctx.textAlign='center';ctx.textBaseline='middle';
       ctx.font=(lit?'600 ':'400 ')+Math.max(12,Math.min(16,w*.031))+'px Arial';
       ctx.fillStyle=lit?ink:'#476a66';
-      ctx.lineWidth=5;ctx.strokeStyle=paper;ctx.strokeText(names[i],x,y+24);
-      ctx.fillText(names[i],x,y+24);
+      ctx.lineWidth=5;ctx.strokeStyle=paper;ctx.strokeText(names[i],x,y+21);
+      ctx.fillText(names[i],x,y+21);
     });
     const [cx,cy]=center;
     dot(cx,cy,radius+8,paper);
@@ -162,8 +163,10 @@
     canvas.width=w*dpr; canvas.height=h*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     draw();
-    if(!reduce.matches) frame=requestAnimationFrame(animate);
+    if(!reduce.matches && (!tour || tour.paused)) frame=requestAnimationFrame(animate);
   }
+  tour?.addEventListener('play',update);
+  tour?.addEventListener('pause',update);
   new ResizeObserver(update).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();}).observe(canvas);
   document.addEventListener('visibilitychange',update);
