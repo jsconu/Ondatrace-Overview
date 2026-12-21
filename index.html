@@ -301,22 +301,33 @@
       const targets = new Map();
       const seen = key => { try { return localStorage.getItem("count-seen-" + key) === "1"; } catch { return false; } };
       const markSeen = key => { try { localStorage.setItem("count-seen-" + key, "1"); } catch {} };
+      // Start only once the number has settled in the upper two-thirds of the
+      // screen for a moment, not as soon as it peeks in at the bottom edge.
+      const timers = new Map();
       const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const number = entry.target;
-          observer.unobserve(number);
-          countUp(number.id.replace("-downloads", ""), number);
+          if (!entry.isIntersecting) {
+            clearTimeout(timers.get(number));
+            timers.delete(number);
+            continue;
+          }
+          if (timers.has(number)) continue;
+          timers.set(number, setTimeout(() => {
+            timers.delete(number);
+            observer.unobserve(number);
+            countUp(number.id.replace("-downloads", ""), number);
+          }, 300));
         }
-      }, { threshold: 1 }) : null;
+      }, { threshold: 1, rootMargin: "0px 0px -33% 0px" }) : null;
 
       function countUp(key, number) {
         const start = performance.now();
-        const duration = 1400;
+        const duration = 1800;
         markSeen(key);
         function step(now) {
           const done = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - done, 3);
+          const eased = 1 - Math.pow(1 - done, 2);
           const target = targets.get(key);
           number.textContent = format.format(Math.round(target * eased));
           if (done < 1) requestAnimationFrame(step);
