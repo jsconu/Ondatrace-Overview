@@ -1,178 +1,32 @@
-// Decorative routes. Render a still frame for reduced motion and pause off screen.
+// Start the silent tour when it comes into view. Respect manual pauses.
 (() => {
-  const canvas = document.getElementById('traces');
-  const ctx = canvas?.getContext('2d');
-  if (!ctx) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let w, h, frame, visible = true, last = 0, elapsed = 0;
-  const nodes=Array.from(document.querySelectorAll('.team'));
-  let active=null;
-  function show(node){
-    if(active)active.setAttribute('aria-expanded','false');
-    active=node;
-    if(active){
-      active.setAttribute('aria-expanded','true');
-      elapsed=examples.findIndex(([source])=>source===nodes.indexOf(active))*7000;
-    }
-    draw();
-  }
-  nodes.forEach(node=>{
-    node.onpointerenter=e=>{if(e.pointerType==='mouse')show(node)};
-    node.onpointerleave=e=>{if(e.pointerType==='mouse'&&active===node)show(null)};
-    node.onfocus=()=>{if(node.matches(':focus-visible'))show(node)};
-    node.onblur=()=>{if(active===node)show(null)};
-    node.onclick=e=>show(e.pointerType==='touch'&&active===node?null:node);
-  });
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.team'))show(null)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')show(null)});
-  const tour=document.querySelector('.hub-tour video');
-  const example=canvas.parentElement.querySelector('.flow-example');
-  const names=nodes.map(node=>node.getAttribute('aria-label'));
-  // Source, affected team, and an illustrative approved update.
-  const examples=[
-    [1,3,'Release date changed'],
-    [3,4,'New customer signed'],
-    [4,2,'Rollout complete'],
-    [2,0,'Launch approved'],
-    [0,1,'Beta feedback ready']
-  ];
-  let current=-1,waveTime=0;
-  function dot(x,y,r,fill){
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.fillStyle=fill;ctx.fill();
-  }
-  function ring(x,y,r,color,width=1){
-    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
-  }
-  function draw() {
-    ctx.clearRect(0,0,w,h);
-    const phase=waveTime/4000;
-    const origins=[];
-    const fade=ctx.createLinearGradient(0,0,w,0);
-    fade.addColorStop(0,'#00857e00');fade.addColorStop(.15,'#00857e');
-    fade.addColorStop(.85,'#00857e');fade.addColorStop(1,'#00857e00');
-    ctx.save();
-    ctx.strokeStyle=fade;
-    for(let i=0;i<46;i++){
-      const k=i/45;
-      const y=x=>h*(.16+.235*(.19*Math.sin(6*x+phase*.5)+
-        (.35*k-.175)*Math.cos(8*x+phase)+.11*Math.sin(10*x+3*k+phase)));
-      ctx.beginPath();
-      for(let step=0;step<=150;step++)ctx.lineTo(step*w/150,y(step/150));
-      ctx.lineWidth=i%11===0?1.4:.8;
-      ctx.globalAlpha=i%11===0 ? .95 : .36;
-      ctx.stroke();
-      if(i%11===0){
-        const n=i/11,x=.12+.19*n;
-        origins.push([x*w,y(x)]);
-        nodes[n].style.transform='translate('+(x*w-22)+'px,'+(y(x)-22)+'px)';
+  const video=document.querySelector('.hub-tour video');
+  if(!video || !('IntersectionObserver' in window))return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false, resume=true;
+  function update(){
+    if(document.hidden || !visible){
+      if(!video.paused){
+        resume=true;
+        video.pause();
       }
+    }else if(resume && !reduced.matches){
+      resume=false;
+      video.muted=true;
+      video.play().catch(()=>{}); // Native controls remain available.
     }
-    ctx.restore();
-
-    const selected=nodes.indexOf(active);
-    const index=selected<0?Math.floor(elapsed/7000)%examples.length:
-      examples.findIndex(([source])=>source===selected);
-    const [from,to,update]=examples[index];
-    const t=reduce.matches ? .62 : elapsed%7000/7000;
-    if(current!==index){
-      current=index;
-      example.querySelector('small').textContent=names[from]+'  →  '+names[to];
-      example.querySelector('strong').textContent=update;
-    }
-    // Keep the nodes in the same left-to-right order as the wave.
-    const center=[w*.5,h*.552];
-    const points=[[.245,.724],[.17,.475],[.5,.358],[.83,.475],[.755,.724]]
-      .map(([x,y])=>[x*w,y*h]);
-    const radius=Math.min(w*.107,h*.068,52);
-    const ink='#005853',sea='#008c80',paper='#fafaf7';
-    const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
-    function curve(a,b,u){
-      const mid=(a[1]+b[1])/2;
-      return [a[0]*(1-u)**3+3*u*(1-u)*((1-u)*bendA+u*bendB)+b[0]*u**3,
-        a[1]*(1-u)**3+3*mid*u*(1-u)+b[1]*u**3];
-    }
-    // A single light drops out of the wave, crosses the hub and arrives.
-    const start=origins[from],end=points[from],mid=(start[1]+end[1])/2;
-    const bendA=from===0?w*.015:from===4?w*.985:start[0];
-    const bendB=from===0?w*.015:from===4?w*.985:end[0];
-    ctx.beginPath();ctx.moveTo(...start);
-    ctx.bezierCurveTo(bendA,mid,bendB,mid,...end);
-    ctx.lineWidth=1.3;ctx.strokeStyle='#8bc9be';ctx.stroke();
-    points.forEach((point,i)=>{
-      const lit=i===from||i===to;
-      ctx.beginPath();ctx.moveTo(...center);ctx.lineTo(...point);
-      ctx.strokeStyle=lit?'#4baea1':'#bfd8d3';ctx.lineWidth=lit?1.8:1;ctx.stroke();
-    });
-    const pulse=u=>Math.max(0,1-Math.abs(t-u)*7);
-    function signal(u){
-      if(u<.32)return curve(start,end,u/.32);
-      if(u<.57)return mix(end,center,(u-.32)/.25);
-      return mix(center,points[to],Math.min(1,(u-.57)/.26));
-    }
-    if(t<=.84){
-      for(let i=9;i>=0;i--){
-        const pos=signal(Math.max(0,t-i*.004));
-        ctx.globalAlpha=1-i/10;
-        dot(...pos,4-i*.28,sea);
-      }
-      ctx.globalAlpha=1;
-      dot(...signal(t),2,'#abffdc');
-    }
-    points.forEach(([x,y],i)=>{
-      const lit=i===from||i===to;
-      const power=i===to?pulse(.83):i===from?pulse(.32):0;
-      if(power)dot(x,y,11+power*9,'#a6e8d962');
-      dot(x,y,10,paper);
-      ring(x,y,9,lit?sea:'#93b8b1',1.4);
-      dot(x,y,lit?5.5:3.5,lit?ink:'#81a9a3');
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font=(lit?'600 ':'400 ')+Math.max(12,Math.min(16,w*.031))+'px Arial';
-      ctx.fillStyle=lit?ink:'#476a66';
-      ctx.lineWidth=5;ctx.strokeStyle=paper;ctx.strokeText(names[i],x,y+21);
-      ctx.fillText(names[i],x,y+21);
-    });
-    const [cx,cy]=center;
-    dot(cx,cy,radius+8,paper);
-    ring(cx,cy,radius+6+8*pulse(.57),'#8dd9c9',1.3);
-    dot(cx,cy,radius,ink);
-    // The four-point star echoes the mark in the Ondatrace wordmark.
-    ctx.beginPath();
-    for(let i=0;i<8;i++){
-      const angle=i*Math.PI/4,r=radius*(i%2 ? .16 : .55);
-      ctx.lineTo(cx+r*Math.cos(angle),cy+r*Math.sin(angle));
-    }
-    ctx.closePath();ctx.fillStyle='#adf7de';ctx.fill();
   }
-  function animate(now) {
-    if(now-last>=33){
-      const dt=Math.min(80,now-last);
-      elapsed+=dt;
-      if(!active)waveTime+=dt;
-      last=now;
-      draw();
-    }
-    frame=requestAnimationFrame(animate);
-  }
-  function update() {
-    cancelAnimationFrame(frame);
-    if(!visible || document.hidden) return;
-    const dpr=Math.min(devicePixelRatio || 1,2);
-    w=canvas.clientWidth; h=canvas.clientHeight;
-    canvas.width=w*dpr; canvas.height=h*dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    draw();
-    if(!reduce.matches && (!tour || tour.paused)) frame=requestAnimationFrame(animate);
-  }
-  tour?.addEventListener('play',update);
-  tour?.addEventListener('pause',update);
-  new ResizeObserver(update).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();}).observe(canvas);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.intersectionRatio>=.5;
+    update();
+  },{threshold:[0,.5]}).observe(video);
   document.addEventListener('visibilitychange',update);
-  reduce.addEventListener('change',update);
-  update();
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches)video.pause();
+    else update();
+  });
 })();
+
 (() => {
   const compact=matchMedia('(max-width:760px),(hover:none) and (pointer:coarse)');
   const flight={ready:false, progress:0, x:0, y:0, size:0};
