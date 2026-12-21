@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="enterprise.css?v=20">
+  <link rel="stylesheet" href="enterprise.css?v=21">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -295,6 +295,52 @@
       let lastCheck = 0;
       let pending = false;
 
+      // Count up from zero the first time a visitor scrolls a count into view.
+      // Later refreshes, and later visits, show the number straight away.
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const targets = new Map();
+      const seen = key => { try { return localStorage.getItem("count-seen-" + key) === "1"; } catch { return false; } };
+      const markSeen = key => { try { localStorage.setItem("count-seen-" + key, "1"); } catch {} };
+      const observer = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const number = entry.target;
+          observer.unobserve(number);
+          countUp(number.id.replace("-downloads", ""), number);
+        }
+      }, { threshold: 1 }) : null;
+
+      function countUp(key, number) {
+        const start = performance.now();
+        const duration = 1400;
+        markSeen(key);
+        function step(now) {
+          const done = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - done, 3);
+          const target = targets.get(key);
+          number.textContent = format.format(Math.round(target * eased));
+          if (done < 1) requestAnimationFrame(step);
+          else targets.delete(key);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function show(key, number, count) {
+        const waiting = targets.has(key);
+        if (waiting) { targets.set(key, count); return; }
+        if (number.dataset.shown || reduceMotion || !observer || count === 0 || seen(key)) {
+          number.textContent = format.format(count);
+          number.dataset.shown = "1";
+          return;
+        }
+        // Keep the final width so the label beside it doesn't shift while counting.
+        number.style.minWidth = format.format(count).length + "ch";
+        number.textContent = "0";
+        number.dataset.shown = "1";
+        targets.set(key, count);
+        observer.observe(number);
+      }
+
       async function refresh() {
         if (document.hidden || pending || Date.now() - lastCheck < interval) return;
         pending = true;
@@ -309,7 +355,7 @@
             const number = document.getElementById(key + "-downloads");
             if (!number) continue;
             const holder = number.closest(".title-count");
-            number.textContent = format.format(counts[key].count);
+            show(key, number, counts[key].count);
             // A product shows its count once someone has downloaded it.
             holder.hidden = counts[key].count === 0;
             const uses = counts[key].agensiUses;
