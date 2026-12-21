@@ -188,7 +188,7 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
     <div class="persona"><b id="persona-name"></b><span id="persona-role"></span></div>
     <nav class="nav" aria-label="Demo sections">
       <button type="button" data-go="start">Start</button>
-      <button type="button" data-go="hubs">The five hubs</button>
+      <button type="button" data-go="workspaces">Workspaces</button>
       <button type="button" data-go="get">Set up your own</button>
     </nav>
     <div class="guide">
@@ -205,7 +205,7 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
     </div>
     <div class="m-nav" aria-label="Demo sections">
       <button type="button" data-go="start">Start</button>
-      <button type="button" data-go="hubs">The five hubs</button>
+      <button type="button" data-go="workspaces">Workspaces</button>
       <button type="button" data-go="get">Set up your own</button>
     </div>
 
@@ -226,17 +226,17 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
               <span class="muted">About 3 minutes</span>
             </div>
           </div>
-          <div class="cards" id="cards" aria-label="Open a person’s hub"></div>
+          <div class="cards" id="cards" aria-label="Open a person’s workspace"></div>
         </div>
       </section>
 
-      <section class="view" id="v-hubs" aria-labelledby="h-hubs" hidden>
+      <section class="view" id="v-workspaces" aria-labelledby="h-workspaces" hidden>
         <span class="demo-flag">Interactive demo · fictional data</span>
-        <h1 id="h-hubs" tabindex="-1" style="margin-top:14px">One late release in five hubs</h1>
-        <p class="summary">Everyone on the project works from the same approved records. Each hub shows the part that matters to that person’s job.</p>
+        <h1 id="h-workspaces" tabindex="-1" style="margin-top:14px">One late release, five workspaces</h1>
+        <p class="summary">Everyone on the project works from the same approved records. Each workspace shows the part that matters to that person’s job.</p>
         <div class="pick">
           <div><span class="eyebrow">Day in the story</span><div class="days" id="days" role="group" aria-label="Day in the story"></div><p class="story" id="story"></p></div>
-          <div><span class="eyebrow">Whose hub</span><div class="people" id="people" role="group" aria-label="Whose hub"></div></div>
+          <div><span class="eyebrow">Whose workspace</span><div class="people" id="people" role="group" aria-label="Whose workspace"></div></div>
         </div>
         <p class="note" id="note"></p>
         <div class="hubbox">
@@ -255,13 +255,13 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
 
       <section class="view" id="v-get" aria-labelledby="h-get" hidden>
         <span class="eyebrow">Set up your own</span>
-        <h1 id="h-get" tabindex="-1" style="margin-top:6px">Build a hub for your own job</h1>
+        <h1 id="h-get" tabindex="-1" style="margin-top:6px">Set up your own workspace</h1>
         <p class="summary">Org Agents is a free Claude skill. You can use it alone first and bring in your team later.</p>
         <div class="section panel">
           <ol class="steps" style="margin-top:0">
             <li>Download the ZIP. In Claude, open Plugins, choose <b>Add &gt; Upload plugin</b> and upload it as it is. If your sidebar shows <b>Customize</b>, use <b>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill</b>. Your organization must allow custom skills.</li>
-            <li>Connect Microsoft 365 or Google Drive so Claude can save your hub between chats. In Claude Code or the desktop app, you can use a folder on your computer.</li>
-            <li>Say “Set up my work hub” and paste a description of your week. Claude asks about anything that’s missing and shows you a preview you can change.</li>
+            <li>Connect Microsoft 365 or Google Drive so Claude can save your workspace between chats. In Claude Code or the desktop app, you can use a folder on your computer.</li>
+            <li>Say “Set up my Ondatrace workspace” and paste a description of your week. Claude asks about anything that’s missing and shows you a preview you can change.</li>
           </ol>
           <div class="row" style="margin-top:16px">
             <a class="btn primary" href="https://github.com/jsconu/ondatrace-work-agents/releases/latest/download/ondatrace-work-hub.zip" data-cta="zip">Download the Claude skill</a>
@@ -274,7 +274,7 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
           <div class="compare3">
             <div class="panel"><h3>PMO Skills</h3><p class="muted">For one project manager who wants help with meetings, risks and status reports.</p><a class="btn small" href="/try-skills/">Try PMO Skills</a></div>
             <div class="panel"><h3>Delivery Agents</h3><p class="muted">For a project team that wants its plans, tickets and messages checked against each other.</p><a class="btn small" href="/try/">Try Delivery Agents</a></div>
-            <div class="panel"><h3>Org Agents</h3><p class="muted">For people in any role who need to know when someone else’s change affects their work.</p><button type="button" class="btn small" data-go="hubs">Back to the five hubs</button></div>
+            <div class="panel"><h3>Org Agents</h3><p class="muted">For people in any role who need to know when someone else’s change affects their work.</p><button type="button" class="btn small" data-go="workspaces">Back to the workspaces</button></div>
           </div>
         </div>
       </section>
@@ -282,7 +282,7 @@ mark{background:var(--mark);color:var(--mark-ink);padding:0 2px;border-radius:2p
   </div>
 </div>
 
-<!-- The hub contents below are output from the Org Agents code: renderers.demo.build_data() in jsconu/ondatrace-work-agents. -->
+<!-- The workspace contents below are output from the Org Agents code: renderers.demo.build_data() in jsconu/ondatrace-work-agents. -->
 <script id="data" type="application/json">{"people":[{"id":"eng-1","name":"Riley","role":"software engineer"},{"id":"prod-1","name":"Sam","role":"product manager"},{"id":"proj-1","name":"Dana","role":"project manager"},{"id":"sponsor-1","name":"Morgan","role":"executive sponsor"},{"id":"outsider-1","name":"Casey","role":"finance analyst"}],"days":[{"day":9,"story":"Riley’s ticket PLAT-412 moves to a sprint that ends on day 22. The customer expects single sign-on by day 14, and the plan still shows green.","views":{"eng-1":{"action":"Confirm the earliest feasible date or request help","count":9,"mods":[{"t":"Agile board","items":[{"f":true,"r":"Sprint ends day 22. A commitment due day 14 depends on it.","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Enable SSO for the portal customer by day 14","Deliver the customer portal to Acme with single sign-on"]}]}],"empty":["Review inbox","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"prod-1":{"action":"Compare a smaller first release with delaying the feature","count":8,"mods":[{"t":"Roadmap","items":[{"f":true,"r":"Launch feature is at risk.","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Enable SSO for the portal customer by day 14","Deliver the customer portal to Acme with single sign-on"]},{"f":true,"r":"Linked customer need, due day 14.","s":"Enable SSO for the portal customer by day 14","b":"promise","e":["Approved customer brief: single sign-on expected by day 14","Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]}],"empty":["Idea intake","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"proj-1":{"action":"Verify the forecast, find the commitment owner and draft a decision request","count":8,"mods":[{"t":"Today","items":[{"f":true,"r":"Plan is green while the evidence conflicts.","s":"Portal plan status: green","b":"observed","e":["Deliver the customer portal to Acme with single sign-on"]}]},{"t":"Dependency map","items":[{"f":true,"r":"Open conflict with an owner and a question.","s":"Commitment due day 14 may not hold. Its dependency sits in a sprint ending day 22 with no confirmed date","b":"inference","e":["Enable SSO for the portal customer by day 14","No confirmed delivery date. A sprint boundary alone cannot establish one"]},{"f":false,"r":"","s":"Enable SSO for the portal customer by day 14","b":"promise","e":["Approved customer brief: single sign-on expected by day 14","Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]}],"empty":["Decision log","Status draft","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"sponsor-1":{"action":"","count":8,"mods":[],"empty":["KPI exceptions","Decisions due","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"outsider-1":{"action":"","count":0,"mods":[],"empty":["Intake queue","What changed","My next actions","Waiting on others"],"promise":""}}},{"day":10,"story":"Engineering confirms day 18. Product suggests a smaller pilot by day 14. Dana escalates the decision to Morgan.","views":{"eng-1":{"action":"Check whether the proposed plan works for your part","count":11,"mods":[{"t":"Agile board","items":[{"f":true,"r":"Confirmed for day 18. A commitment due day 14 depends on it.","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Enable SSO for the portal customer by day 14","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["Review inbox","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"prod-1":{"action":"Follow your proposal through to a decision","count":10,"mods":[{"t":"Roadmap","items":[{"f":true,"r":"Launch feature is at risk.","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Enable SSO for the portal customer by day 14","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]},{"f":true,"r":"Linked customer need, due day 14.","s":"Enable SSO for the portal customer by day 14","b":"promise","e":["Approved customer brief: single sign-on expected by day 14","Approve a day 14 pilot with full delivery on day 18, or hold the whole feature to day 18","Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]},{"f":false,"r":"","s":"Pilot the core sign-in flow by day 14 and deliver the full feature by day 18","b":"proposal","e":["Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]}],"empty":["Idea intake","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"proj-1":{"action":"Follow up on the decision request","count":10,"mods":[{"t":"Today","items":[{"f":true,"r":"Plan is green while the evidence conflicts.","s":"Portal plan status: green","b":"observed","e":["Deliver the customer portal to Acme with single sign-on"]}]},{"t":"Dependency map","items":[{"f":true,"r":"Open conflict with an owner and a question.","s":"Commitment due day 14 will not hold as promised. Engineering confirms day 18","b":"inference","e":["Enable SSO for the portal customer by day 14","Engineering confirms full delivery on day 18"]},{"f":false,"r":"","s":"Enable SSO for the portal customer by day 14","b":"promise","e":["Approved customer brief: single sign-on expected by day 14","Approve a day 14 pilot with full delivery on day 18, or hold the whole feature to day 18","Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]},{"t":"Decision log","items":[{"f":false,"r":"","s":"Approve a day 14 pilot with full delivery on day 18, or hold the whole feature to day 18","b":"proposal","e":["Enable SSO for the portal customer by day 14","Engineering confirms full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["Status draft","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"sponsor-1":{"action":"Approve the scope tradeoff within delegated authority or request another option","count":10,"mods":[{"t":"Decisions due","items":[{"f":true,"r":"Escalated. Decision needed by day 11.","s":"Approve a day 14 pilot with full delivery on day 18, or hold the whole feature to day 18","b":"proposal","e":["Enable SSO for the portal customer by day 14","Engineering confirms full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["KPI exceptions","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"outsider-1":{"action":"","count":0,"mods":[],"empty":["Intake queue","What changed","My next actions","Waiting on others"],"promise":""}}},{"day":11,"story":"Morgan approves the pilot. The customer hasn’t answered yet, so the original promise stays in place.","views":{"eng-1":{"action":"Update your plan for the approved scope change","count":12,"mods":[{"t":"Agile board","items":[{"f":false,"r":"","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Enable SSO for the portal customer by day 14","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]},{"t":"What changed?","items":[{"f":true,"r":"Approved scope change.","s":"Pilot the core sign-in flow by day 14 and deliver the full feature by day 18","b":"proposal","e":["Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]}],"empty":["Review inbox","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"prod-1":{"action":"Plan the split release","count":11,"mods":[{"t":"Roadmap","items":[{"f":true,"r":"Split release.","s":"Pilot the core sign-in flow by day 14 and deliver the full feature by day 18","b":"proposal","e":["Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]},{"f":false,"r":"","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Enable SSO for the portal customer by day 14","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["Idea intake","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"proj-1":{"action":"Track the customer follow-up","count":11,"mods":[{"t":"Dependency map","items":[{"f":false,"r":"","s":"Enable SSO for the portal customer by day 14","b":"promise","e":["Approved customer brief: single sign-on expected by day 14","Approved: day 14 pilot with full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]},{"t":"Decision log","items":[{"f":false,"r":"","s":"Approved: day 14 pilot with full delivery on day 18","b":"decision","e":["Enable SSO for the portal customer by day 14","Confirm with the customer before the promise changes","Engineering confirms full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]},{"t":"Waiting on others","items":[{"f":true,"r":"Customer follow-up.","s":"Confirm with the customer before the promise changes","b":"decision","e":["Approved: day 14 pilot with full delivery on day 18"]}]}],"empty":["Today","Status draft","What changed","My next actions"],"promise":"Enable SSO for the portal customer by day 14"},"sponsor-1":{"action":"","count":11,"mods":[{"t":"Decisions due","items":[{"f":true,"r":"Awaiting customer confirmation.","s":"Approved: day 14 pilot with full delivery on day 18","b":"decision","e":["Enable SSO for the portal customer by day 14","Confirm with the customer before the promise changes","Engineering confirms full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["KPI exceptions","What changed","My next actions","Waiting on others"],"promise":"Enable SSO for the portal customer by day 14"},"outsider-1":{"action":"","count":0,"mods":[],"empty":["Intake queue","What changed","My next actions","Waiting on others"],"promise":""}}},{"day":12,"story":"The customer accepts the pilot, and the account owner records the answer.","views":{"eng-1":{"action":"Update your plan for the approved scope change","count":12,"mods":[{"t":"Agile board","items":[{"f":false,"r":"","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Pilot SSO for the portal customer by day 14, with full SSO by day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]},{"t":"What changed?","items":[{"f":true,"r":"Approved scope change.","s":"Pilot the core sign-in flow by day 14 and deliver the full feature by day 18","b":"proposal","e":["Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]}],"empty":["Review inbox","My next actions","Waiting on others"],"promise":"Pilot SSO for the portal customer by day 14, with full SSO by day 18"},"prod-1":{"action":"Plan the split release","count":11,"mods":[{"t":"Roadmap","items":[{"f":true,"r":"Split release.","s":"Pilot the core sign-in flow by day 14 and deliver the full feature by day 18","b":"proposal","e":["Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]},{"f":false,"r":"","s":"Portal single sign-on authentication change (PLAT-412)","b":"observed","e":["Pilot SSO for the portal customer by day 14, with full SSO by day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["Idea intake","What changed","My next actions","Waiting on others"],"promise":"Pilot SSO for the portal customer by day 14, with full SSO by day 18"},"proj-1":{"action":"","count":11,"mods":[{"t":"Dependency map","items":[{"f":false,"r":"","s":"Pilot SSO for the portal customer by day 14, with full SSO by day 18","b":"promise","e":["Approved customer brief: single sign-on expected by day 14","Approved: day 14 pilot with full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Portal single sign-on authentication change (PLAT-412)"]}]},{"t":"Decision log","items":[{"f":false,"r":"","s":"Approved: day 14 pilot with full delivery on day 18","b":"decision","e":["Pilot SSO for the portal customer by day 14, with full SSO by day 18","Confirm with the customer before the promise changes","Engineering confirms full delivery on day 18","Deliver the customer portal to Acme with single sign-on","Pilot the core sign-in flow by day 14 and deliver the full feature by day 18"]}]}],"empty":["Today","Status draft","What changed","My next actions","Waiting on others"],"promise":"Pilot SSO for the portal customer by day 14, with full SSO by day 18"},"sponsor-1":{"action":"","count":11,"mods":[],"empty":["KPI exceptions","Decisions due","What changed","My next actions","Waiting on others"],"promise":"Pilot SSO for the portal customer by day 14, with full SSO by day 18"},"outsider-1":{"action":"","count":0,"mods":[],"empty":["Intake queue","What changed","My next actions","Waiting on others"],"promise":""}}}]}</script>
 <script>
 (function(){
@@ -292,14 +292,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const BASIS={observed:'Observed',inference:'Worked out from the records',promise:'Promise',proposal:'Proposal',decision:'Decision'};
 const GUIDE=[
-  {p:'eng-1',d:0,t:'See what Riley’s change affects',n:'Riley moved one ticket to a later sprint. Riley’s hub shows the customer promise that depends on it.'},
-  {p:'proj-1',d:0,t:'Open Dana’s hub on the same day',n:'Dana’s plan still says green. The hub shows the evidence against it, so Dana knows to check the forecast.'},
+  {p:'eng-1',d:0,t:'See what Riley’s change affects',n:'Riley moved one ticket to a later sprint. Riley’s workspace shows the customer promise that depends on it.'},
+  {p:'proj-1',d:0,t:'Open Dana’s workspace on the same day',n:'Dana’s plan still says green. The workspace shows the evidence against it, so Dana knows to check the forecast.'},
   {p:'sponsor-1',d:1,t:'See the decision reach Morgan',n:'Morgan had nothing to act on yesterday. Dana escalated the decision today, and Morgan can see that it’s needed by day 11.'},
-  {p:'proj-1',d:2,t:'Find out what Dana is waiting on',n:'Morgan approved a smaller first release. The customer hasn’t agreed yet, so the promise stays at day 14 and Dana’s hub tracks the follow-up.'},
+  {p:'proj-1',d:2,t:'Find out what Dana is waiting on',n:'Morgan approved a smaller first release. The customer hasn’t agreed yet, so the promise stays at day 14 and Dana’s workspace tracks the follow-up.'},
   {p:'prod-1',d:3,t:'Check when the promise changes',n:'The customer accepted, so the promise now has the new dates. Sam can plan the split release.'},
-  {p:'outsider-1',d:3,t:'Look at it as someone outside the project',n:'Casey isn’t on this project. Casey’s hub doesn’t mention it.'}
+  {p:'outsider-1',d:3,t:'Look at it as someone outside the project',n:'Casey isn’t on this project. Casey’s workspace doesn’t mention it.'}
 ];
-const VIEWS=['start','hubs','get'];
+const VIEWS=['start','workspaces','get'];
 let person='eng-1',day=0,view='start';const done=new Set();
 const who=id=>D.people.find(p=>p.id===id);
 const step=()=>GUIDE.findIndex(g=>g.p===person&&g.d===day);
@@ -311,11 +311,11 @@ $('guide').innerHTML=GUIDE.map((g,i)=>`<li><button type="button" data-step="${i}
 
 function hub(){
   const v=D.days[day].views[person],w=who(person),i=step();
-  if(view==='hubs'&&i>=0)done.add(i);
+  if(view==='workspaces'&&i>=0)done.add(i);
   document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===person));
   document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
   document.querySelectorAll('#guide li').forEach((li,n)=>li.classList.toggle('done',done.has(n)));
-  $('persona-name').textContent=`You’re viewing ${w.name}’s hub`;
+  $('persona-name').textContent=`You’re viewing ${w.name}’s workspace`;
   $('persona-role').textContent=`${cap(w.role)}${person==='outsider-1'?', not on this project':' on the customer portal project'} (fictional)`;
   $('story').textContent=D.days[day].story;
   $('note').hidden=i<0;$('note').textContent=i<0?'':GUIDE[i].n;
@@ -323,8 +323,8 @@ function hub(){
   $('nextwho').textContent=`${w.name}’s next step`;
   $('nexttext').textContent=v.action||`Nothing needs ${w.name} right now`;
   let h=v.mods.map(m=>`<div class="mod"><h3>${esc(m.t)}</h3>${m.items.map(it=>`<div class="item${it.f?' flag':''}">${it.r?`<div class="reason">${esc(it.r)}</div>`:''}<div>${esc(it.s)} <span class="pill neutral">${esc(BASIS[it.b]||it.b)}</span></div>${it.e.length?`<details><summary>Show related records (${it.e.length})</summary><ul>${it.e.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>`:''}</div>`).join('')}</div>`).join('');
-  if(!v.count)h='<div class="mod"><h3>No project records</h3><p>This hub has no project name, counts or search results from the customer portal work.</p></div>';
-  if(v.empty.length)h+=`<p class="quietmods">Also in this hub, with nothing new: ${esc(v.empty.join(', '))}.</p>`;
+  if(!v.count)h='<div class="mod"><h3>No project records</h3><p>This workspace has no project name, counts or search results from the customer portal work.</p></div>';
+  if(v.empty.length)h+=`<p class="quietmods">Also in this workspace, with nothing new: ${esc(v.empty.join(', '))}.</p>`;
   $('mods').innerHTML=h;
   $('promisefact').hidden=!v.promise;$('promise').textContent=v.promise;
   $('promisefact').classList.toggle('changed',day===D.days.length-1);
@@ -334,6 +334,7 @@ function hub(){
   $('forward').textContent=more?`Next: ${GUIDE[n].t}`:'Set up your own';$('forward').dataset.n=more?n:'';
 }
 function go(v,focus){
+  if(v==='hubs')v='workspaces';
   if(!VIEWS.includes(v))v='start';
   view=v;
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
@@ -342,7 +343,7 @@ function go(v,focus){
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);
   if(focus){window.scrollTo(0,0);$('h-'+v).focus({preventScroll:true});}
 }
-function open(p,d){person=p;day=d;go('hubs',true);}
+function open(p,d){person=p;day=d;go('workspaces',true);}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
   if(s.go)go(s.go,true);
