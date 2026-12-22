@@ -137,11 +137,15 @@ h1{font-size:clamp(49px,5.85vw,96px)}
 .intro{min-height:560px}
 }
 @media(max-width:760px){
-.intro{padding:140px 6% calc(57vw + 120px);min-height:0}
+.intro{padding:140px 6% calc(57vw + 172px);min-height:0}
 h1{font-size:min(11.9vw,68px)}
-.fleet{inset:auto 0 94px;height:59vw;mask-image:none;background-size:106% auto}
+.fleet{inset:auto 0 146px;height:59vw;mask-image:none;background-size:106% auto}
 .fleet:after{background:linear-gradient(#020e11,transparent 21% 80%,#020e11)}
-.jump{bottom:16px;padding-top:10px;gap:3px}
+.jump{bottom:16px;padding-top:10px;gap:6px 12px}
+.jump a{letter-spacing:.04em;align-self:start}
+.jump-name{white-space:nowrap}
+.jump .new-badge{letter-spacing:.04em}
+.jump-for{margin-top:3px;font-size:13px}
 .wrap{width:86%;margin-left:5%}
 .feature .wrap{padding-right:9%}
 .topbar-inner{margin:auto;width:94%}
@@ -168,6 +172,10 @@ h1{font-size:min(11.9vw,68px)}
 .jump .new-badge{font-size:9px;padding:.35em .6em;margin-left:.45em;top:-.1em;background:#89e4d6;color:#0b2329}
 .popular-badge{background:#ffe3c2;color:#7a3208;white-space:nowrap}
 .jump .popular-badge{background:#ffd9ad;color:#5c2606}
+.jump-name,.jump-for{display:block}
+.jump-for{margin-top:6px;color:#c3d6d2;font:400 14px/1.35 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+@media(min-width:761px) and (max-width:1000px){.jump{flex-wrap:nowrap;align-items:flex-start;justify-content:space-between;gap:14px}.jump a{letter-spacing:.03em}.jump-name{white-space:nowrap}.jump .new-badge{letter-spacing:.03em}.jump-for{font-size:13px}}
+@media(max-width:350px){.jump-name{white-space:normal}}
 
 @media(min-width:981px) and (max-height:490px){.org-visuals{position:relative;top:0}}
 .hub-products .hub-product .skill-title{display:block}
