@@ -20,15 +20,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <title>Ondatrace | AI for Enterprise and PMOs</title>
-  <meta name="description" content="AI for enterprise and PMOs. Connect work across teams with Ondatrace Org Agents, track project risks with Delivery Agents and plan individual work with PMO Skills.">
+  <meta name="description" content="Free AI skills for project managers and PMOs. Check a status report against approved dates and see the evidence before you send it.">
   <meta property="og:title" content="Ondatrace | AI for Enterprise and PMOs">
-  <meta property="og:description" content="AI for enterprise and PMOs. Connect work across teams with Ondatrace Org Agents, track project risks with Delivery Agents and plan individual work with PMO Skills.">
+  <meta property="og:description" content="Free AI skills for project managers and PMOs. Check a status report against approved dates and see the evidence before you send it.">
   <meta property="og:url" content="https://ondatrace.com/">
   <link rel="canonical" href="https://ondatrace.com/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="enterprise.css?v=24">
+  <link rel="stylesheet" href="enterprise.css?v=25">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@
   "@id": "https://ondatrace.com/#organization",
   "name": "Ondatrace",
   "legalName": "Ondatrace LLC",
-  "description": "AI for enterprise and PMOs. Connect work across teams with Ondatrace Org Agents, track project risks with Delivery Agents and plan individual work with PMO Skills.",
+  "description": "Free AI skills for project managers and PMOs. Check a status report against approved dates and see the evidence before you send it.",
   "sameAs": ["https://github.com/jsconu/pmo-skills", "https://github.com/jsconu/ondatrace-delivery-agents", "https://github.com/jsconu/ondatrace-work-agents"],
   "url": "https://ondatrace.com/",
   "founder": {
@@ -58,105 +58,79 @@
       <div class="intro-text">
         <h1 id="intro-title">AI for enterprise <em>and PMOs.</em></h1>
         <p>Let’s go places.</p>
-        <a href="#org-agents" class="btn btn-primary">Explore Org Agents <span aria-hidden="true">↓</span></a>
+        <a href="/try-skills/#status" class="btn btn-primary" rel="noopener" target="_blank">Try PMO Skills <span aria-hidden="true">→</span></a>
+        <p class="hero-note">One five-minute exercise. Nothing to install.</p>
       </div>
       <nav class="jump" aria-label="Explore Ondatrace">
-        <a href="#org-agents"><span class="jump-name">Org Agents <span class="new-badge">New</span></span> <span class="jump-for">For cross-functional teams of 10+</span></a>
-        <a href="#ondatrace"><span class="jump-name">Delivery Agents <span class="new-badge">New</span></span> <span class="jump-for">For PMOs of 2+</span></a>
-        <a href="#pmo-skills"><span class="jump-name">PMO Skills <span class="new-badge popular-badge"><span aria-hidden="true">🔥</span> Popular</span></span> <span class="jump-for">For individuals</span></a>
-        <a href="#events"><span class="jump-name">Workshops</span> <span class="jump-for">For the PM community</span></a>
+        <a href="#pmo-skills"><span class="jump-name">PMO Skills</span> <span class="jump-for">For project managers and PMOs</span></a>
+        <a href="#ai-enablement"><span class="jump-name">AI Enablement Skills</span> <span class="jump-for">In development</span></a>
+        <a href="#evaluation"><span class="jump-name">Evaluation</span> <span class="jump-for">How the work gets tested</span></a>
+        <a href="#events"><span class="jump-name">Workshops</span> <span class="jump-for">Live and hands-on</span></a>
       </nav>
     </section>
 
-    <section id="org-agents" class="feature">
-      <div class="org-visuals">
-      <figure class="hub-tour">
-        <figcaption>Inside a workspace <span>24 sec · Sample project</span></figcaption>
-        <video controls muted playsinline preload="none" width="960" height="540" poster="/img/org-workspace.webp" aria-label="How four people use their workspaces, silent demo" aria-describedby="tour-summary" src="/img/org-workspace.mp4">
-          <a href="/img/org-workspace.mp4">Watch the workspace demo</a>
-        </video>
-        <span class="tour-summary" id="tour-summary">Riley sees a sprint ending after a promised sign-in deadline. Morgan considers a smaller pilot. Dana tracks customer approval. Sam plans a pilot on day 14 and full delivery on day 18.</span>
-      </figure>
-      </div>
-      <div class="wrap">
-        <p class="eyebrow">Designed for Claude · Early access</p>
-        <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg><span>For cross-functional teams of 10+</span><span class="aud-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30–60 min setup</span></p>
-        <h2>Ondatrace <span class="title-keep">Org Agents</span> <span class="new-badge">New</span> <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="work-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 12/2026</small></span></h2>
-        <p class="feature-hook">Connect the dots across your organization.</p>
-        <p>Information friction can kill an organization. An engineer learns on Tuesday that a release will slip. On Thursday, sales promises a customer the old date. The sponsor finds out when the customer calls.</p>
-        <p>Org Agents get that news moving. Each person gets a workspace built around their responsibilities. When someone approves an update, the people it affects can see what changed and what they need to do next.</p>
-        <p>They work for any role. An engineer’s workspace might open with blocked work and the reviews people are waiting on. An operations coordinator’s might open with new requests and the checklist they run every week. You tell Claude what you’re responsible for, and you can rearrange what you see. A project manager can track schedules and risks in the same place. If you’d rather start with just the project team, <a href="#ondatrace">Delivery Agents</a> check its plans, tickets and messages against each other.</p>
-        <details class="card-more">
-          <summary>Set up in Claude</summary>
-          <div class="card-more-body card-steps">
-            <ol>
-              <li>In Claude, open Plugins, choose <strong>Add &gt; Upload plugin</strong> and upload the ZIP as it is. If your sidebar shows <strong>Customize</strong>, use <strong>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill</strong>. Your organization must allow custom skills.</li>
-              <li>Choose where to save your workspace. On claude.ai, connect Microsoft 365 or Google Drive so it’s remembered between chats. In Claude Code or the desktop app, a connected folder works.</li>
-              <li>Start a chat and say “Set up my Ondatrace workspace.” Paste a description of your week. Ask for “my morning brief” any time after.</li>
-              <li>For a team, the publisher says “Set up a team folder for our Ondatrace workspaces” and Claude walks through a private SharePoint site, one step at a time.</li>
-            </ol>
-          </div>
-        </details>
-        <p>
-          <a class="btn btn-primary" href="/try-org/" rel="noopener" target="_blank" aria-label="Try the Org Agents demo">Try the demo</a>
-          <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents/releases/latest/download/ondatrace-work-hub.zip" aria-label="Download the Ondatrace Org Agents Claude skill ZIP from GitHub">Download the Claude skill</a>
-          <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents" target="_blank" rel="noopener">Explore Org Agents on GitHub <span aria-hidden="true">→</span></a>
-        </p>
-        <p class="card-note"><a href="https://github.com/jsconu/ondatrace-work-agents/blob/main/docs/OTHER_ASSISTANTS.md" target="_blank" rel="noopener">Try a personal workspace in ChatGPT, Gemini or Grok</a> with a copy-and-paste prompt. You save your own notes. Team sharing is part of the Claude pilot.</p>
-        <p class="card-note">The Claude skill is free and open source. You pay for your own AI usage. Your storage’s permissions are the only lock, and the skill sends nothing to Ondatrace. <a href="#hosted">Hosting by Ondatrace</a> is available for a fee.</p>
-      </div>
-    </section>
-
-    <section class="section" id="ai-skills" aria-label="AI Skills and Agents">
-      <div class="wrap">
-        <div class="preamble">
-          <h2>For project managers, PMO leaders, and anyone who works as a project manager without the title.</h2>
-          <p>Ondatrace builds AI agents and skills for project managers, product operations, and anyone working toward a deadline. Give your team a shared brain that finds the hidden risks across your tools. If nothing here quite fits, we can build something custom for you.</p>
+    <section id="pmo-skills" aria-labelledby="pmo-title">
+      <span id="ai-skills" aria-hidden="true"></span>
+      <div class="feature">
+        <div class="org-visuals">
+          <figure class="packet">
+            <figcaption>What’s in front of you <span>Fictional project</span></figcaption>
+            <dl>
+              <div><dt>Approved report, 1 February</dt><dd>Data migration complete: <strong>Friday 26 February</strong></dd></div>
+              <div><dt>Vendor email, 5 February</dt><dd>“We now forecast the final migration load completing on <strong>Friday 12 March</strong>.”</dd></div>
+              <div><dt>Change log</dt><dd>No change requests raised.</dd></div>
+              <div class="packet-draft"><dt>Your draft, not sent yet</dt><dd>Data migration complete: <strong>Friday 12 March (on track)</strong><br>Overall status: <strong>Green</strong></dd></div>
+            </dl>
+            <p>Would you send it?</p>
+          </figure>
         </div>
-        <div class="hub-products skill-cards">
-          <article class="hub-product" id="pmo-skills">
-            <p class="audience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span>For individuals</span><span class="aud-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5–10 min setup</span></p>
-            <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 3H7a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 7 21h6"/><path d="M8 8h6M8 11.5h3.5"/><circle cx="16" cy="15" r="3.6"/><path d="m18.6 17.6 2.4 2.4"/></svg></span>PMO Skills <span class="new-badge popular-badge"><span aria-hidden="true">🔥</span> Popular</span> <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="pmo-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 11/2026</small></span></h2>
-            <p><strong>#1 AI PMO Skills GitHub Repo</strong> by release downloads.</p>
-            <p>The Claude plugin includes <strong>26 skills</strong>. You get 25 free, open-source project management skills plus Ask Justin, a guide that helps you choose one.</p>
-            <p>Find the approved plugin in the <a href="https://claude.ai/customize/plugins/id/9704a3e2-8378-4e2d-bd80-1cc4493dd013%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:0.18em">Claude Marketplace</a> or download the 25 project management skills separately.</p>
-            <details class="card-more">
-              <summary>After you download</summary>
-              <div class="card-more-body card-steps">
-                <p><strong>Claude (web, desktop or mobile)</strong></p>
-                <ol>
-                  <li>Unzip the download. Inside is one ZIP per skill.</li>
-                  <li>In Claude’s settings, turn on code execution and file creation, then upload each skill ZIP you want under Skills (see <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" rel="noopener" target="_blank">Claude’s help page</a>).</li>
-                  <li>Start a chat and ask in your own words, for example “Check the Harbor status draft before I send it.”</li>
-                </ol>
-                <p><strong>ChatGPT, Gemini, Copilot and others:</strong> use <em>Download one file</em> below to get <em>pmo-skills-all.md</em>, attach it to a Project, GPT or Gem, and tell it to follow the matching skill when your request fits.</p>
-                <p><strong>Claude Code:</strong> install straight from GitHub with the <a href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" rel="noopener" target="_blank">two commands in the README</a>.</p>
-              </div>
-            </details>
-            <div class="hero-ctas">
-              <a class="btn btn-primary" href="/try-skills/" rel="noopener" target="_blank">Try the demo</a>
-              <a class="btn btn-ghost btn-wide" href="https://claude.ai/customize/plugins/id/9704a3e2-8378-4e2d-bd80-1cc4493dd013%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener" aria-label="Get the PMO Skills plugin on Claude Marketplace"><span class="btn-kind">Claude · 26-skill plugin</span>Get on Claude Marketplace</a>
-              <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.zip" aria-label="Download PMO Skills ZIP from GitHub"><span class="btn-kind">Claude · 25 skill ZIPs</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
-              <a class="btn btn-ghost btn-half" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.md" aria-label="Download PMO Skills as one file for ChatGPT, Gemini, Copilot and other assistants"><span class="btn-kind">ChatGPT · Gemini · Copilot</span><span class="btn-half-label">Download one file</span></a>
-              <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills" target="_blank" rel="noopener" aria-label="Star PMO Skills on GitHub"><span aria-hidden="true">☆</span> Star on GitHub</a>
-              <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" target="_blank" rel="noopener" aria-label="Install PMO Skills with the Skills.sh CLI"><span class="btn-kind">Claude Code · Codex · Cursor</span>Install with Skills.sh</a>
-              <a class="btn btn-ghost" href="https://www.agensi.io/r/JUSTIN?to=/creators/justin&amp;utm_source=ondatrace-home-pmo-skills" rel="sponsored noopener" aria-label="Get PMO Skills on Agensi" target="_blank"><svg class="btn-logo btn-logo-agensi" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 6 5.3 1.5h4.9L13 6l-2.8 4.5H5.3z"/><path d="M11 6l2.8-4.5h4.9L21.5 6l-2.8 4.5h-4.9z"/><path d="M0.5 6h2.4M21.1 6h2.4M9.6 6h4.8" stroke-linecap="round"/></g></svg>Get on Agensi</a>
+        <div class="wrap">
+          <p class="eyebrow">Free and open source · Nothing to install for the exercise</p>
+          <h2 id="pmo-title">PMO Skills <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="pmo-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 11/2026</small></span></h2>
+          <p class="feature-hook">“Can I still report green?”</p>
+          <p>Check a status report against approved dates, spot a change that needs a decision, and see the evidence before you send it.</p>
+          <p>
+            <a class="btn btn-primary" href="/try-skills/#status" rel="noopener" target="_blank">Try this exercise</a>
+            <a class="btn" href="https://github.com/jsconu/pmo-skills/blob/main/examples/challenge-my-status.md" rel="noopener" target="_blank">Read the worked example</a>
+          </p>
+          <p class="card-note">About five minutes, with a made-up project. There are <a href="/try-skills/" rel="noopener" target="_blank">two more exercises</a> if you want them.</p>
+        </div>
+      </div>
+      <div class="wrap hub-products">
+        <article class="hub-product" id="get-pmo-skills">
+          <h3 class="skill-title">Use them on your own projects</h3>
+          <p>There are 25 skills for planning, weekly status, risks, portfolio reviews and follow-up. Paste in your notes and ask in your own words. You don’t need an Ondatrace account.</p>
+          <p>The Claude plugin also includes Ask Justin, a guide that helps you pick one.</p>
+          <details class="card-more">
+            <summary>After you download</summary>
+            <div class="card-more-body card-steps">
+              <p><strong>Claude:</strong> open Plugins, choose <strong>Add &gt; Upload plugin</strong> and upload <em>pmo-skills.zip</em> as it is. If your sidebar shows <strong>Customize</strong>, use <strong>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill</strong>. Then ask something like “Check the Harbor status draft before I send it.”</p>
+              <p><strong>ChatGPT, Gemini, Copilot and others:</strong> attach <em>pmo-skills-all.md</em> to a Project, GPT or Gem and tell it to follow the matching skill when your request fits.</p>
+              <p><strong>Claude Code and other coding agents:</strong> follow the <a href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" rel="noopener" target="_blank">setup steps in the README</a>.</p>
             </div>
-            <p class="card-note">Free. Runs on your own AI assistant, so you pay for your own AI model usage. A paid plan works best for big projects.</p>
-          </article>
-          <article class="hub-product" id="ondatrace">
-            <span id="ondatrace-lite" aria-hidden="true"></span>
-            <span id="delivery-agents" aria-hidden="true"></span>
-            <span id="demo" aria-hidden="true"></span>
-            <span id="ways-to-get-it" aria-hidden="true"></span>
-            <span id="ways-heading" aria-hidden="true"></span>
-            <p class="audience"><svg viewBox="0 0 56 24" aria-hidden="true" focusable="false"><circle cx="28" cy="7" r="3.2"/><path d="M21.5 21v-1.2a6.5 6.5 0 0 1 13 0V21"/><circle cx="15" cy="9.5" r="2.6"/><path d="M9.6 21v-.9a5.4 5.4 0 0 1 9-4"/><circle cx="41" cy="9.5" r="2.6"/><path d="M46.4 21v-.9a5.4 5.4 0 0 0-9-4"/></svg><span>For PMOs of 2+</span><span class="aud-break"></span><span class="setup-time"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>15–30 min setup</span></p>
-            <h2 class="skill-title"><span class="skill-icon skill-icon-agent"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke-dasharray="2.2 2.4"/><rect x="9" y="9" width="6" height="6" rx="1.6"/><circle cx="12" cy="3" r="1.7"/><circle cx="19.8" cy="16.5" r="1.7"/><circle cx="4.2" cy="16.5" r="1.7"/><path d="M12 4.7V9M18.3 15.6 15 13.7M5.7 15.6 9 13.7"/></svg></span>Ondatrace <span class="title-keep">Delivery Agents</span> <span class="new-badge">New</span> <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="agents-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 12/2026</small></span></h2>
-            <p>A shared brain and operating system for your team that surfaces hidden risks, discrepancies, and timeline threats proactively across tools you connect to Claude. Delivery Agents also support on-demand delivery coaching and industry research.</p>
-            <p>They’re made for project managers and the leaders they report to. Delivery Agents compare your plans, tickets, messages and meeting notes and point out where they disagree. If the plan says a feature ships on the 14th but its ticket moved to a sprint that ends on the 22nd, the project manager sees both dates and where each one came from. If people outside the project team need their own view of the work, look at <a href="#org-agents">Org Agents</a>.</p>
-            <p>Get the approved plugin in the <a href="https://claude.ai/customize/plugins/id/286d5d48-b972-42e7-8cf4-014a18193a81%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:0.18em">Claude Marketplace</a> or download the skill below.</p>
-            <details class="card-more">
-              <summary>After you download</summary>
+          </details>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://claude.ai/customize/plugins/id/9704a3e2-8378-4e2d-bd80-1cc4493dd013%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener" aria-label="Get the PMO Skills plugin on Claude Marketplace">Get it in Claude</a>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills.zip" aria-label="Download PMO Skills as one ZIP for Claude"><span class="btn-kind">Claude · One upload</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills/releases/latest/download/pmo-skills-all.md" aria-label="Download PMO Skills as one file for ChatGPT, Gemini, Copilot and other assistants"><span class="btn-kind">ChatGPT · Gemini · Copilot</span>Download one file</a>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" target="_blank" rel="noopener"><span class="btn-kind">Claude Code · Codex · Cursor</span>All setup options</a>
+            <a class="btn btn-ghost" href="https://www.agensi.io/r/JUSTIN?to=/creators/justin&amp;utm_source=ondatrace-home-pmo-skills" rel="sponsored noopener" aria-label="Get PMO Skills on Agensi" target="_blank"><span class="btn-kind">Marketplace</span><svg class="btn-logo btn-logo-agensi" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 6 5.3 1.5h4.9L13 6l-2.8 4.5H5.3z"/><path d="M11 6l2.8-4.5h4.9L21.5 6l-2.8 4.5h-4.9z"/><path d="M0.5 6h2.4M21.1 6h2.4M9.6 6h4.8" stroke-linecap="round"/></g></svg>Get on Agensi</a>
+            <a class="btn btn-ghost" href="https://github.com/jsconu/pmo-skills" target="_blank" rel="noopener"><span class="btn-kind">Source</span>View on GitHub</a>
+          </div>
+          <p class="card-note">Free. You pay for your own AI usage.</p>
+        </article>
+        <article class="hub-product" id="ondatrace">
+          <span id="ondatrace-lite" aria-hidden="true"></span>
+          <span id="delivery-agents" aria-hidden="true"></span>
+          <span id="demo" aria-hidden="true"></span>
+          <span id="ways-to-get-it" aria-hidden="true"></span>
+          <span id="ways-heading" aria-hidden="true"></span>
+          <p class="audience">Optional, for teams</p>
+          <h3 class="skill-title">Shared project memory <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="agents-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 12/2026</small></span></h3>
+          <p>When a team wants to keep its approved project summaries from one review to the next, <strong>Ondatrace Delivery Agents</strong> gives it a shared place to do that.</p>
+          <p>The shared-folder setup uses SharePoint. Each project manager keeps a private folder and approves every item before a leader can see it. Your SharePoint permissions control who can open what, so plan to set it up with your team.</p>
+          <details class="card-more">
+              <summary>Set up the shared folder</summary>
               <div class="card-more-body card-steps">
                 <p><strong>Claude skill (shared folder)</strong></p>
                 <ol>
@@ -169,8 +143,8 @@
                 <p><strong>Source code (self-hosted):</strong> unzip it and follow <a href="https://github.com/jsconu/ondatrace-delivery-agents#self-hosting" rel="noopener" target="_blank">Self-hosting in the README</a>. You need Python, PostgreSQL and someone to run the server.</p>
               </div>
             </details>
-            <div class="hero-ctas">
-               <a class="btn btn-primary" href="/try/" rel="noopener" target="_blank">Try the demo</a>
+          <div class="hero-ctas">
+               <a class="btn btn-primary" href="/try/" aria-label="Try the Delivery Agents team demo" rel="noopener" target="_blank">Try the team demo</a>
                <a class="btn btn-ghost btn-wide" href="https://claude.ai/customize/plugins/id/286d5d48-b972-42e7-8cf4-014a18193a81%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener" aria-label="Get the Delivery Agents plugin on Claude Marketplace"><span class="btn-kind">Claude · Plugin</span>Get on Claude Marketplace</a>
                <a class="btn btn-ghost btn-wide" href="/ai-skills/shared-memory/ondatrace-shared-memory.zip" aria-label="Download the Ondatrace Delivery Agents Claude skill ZIP"><span class="btn-kind">Claude · Requires shared folder</span><svg class="btn-logo" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Download ZIP</a>
                <a class="btn btn-ghost btn-half" href="#hosted"><span class="btn-kind">MCP · Hosted</span><span class="btn-half-label">Ask about hosting</span></a>
@@ -179,17 +153,77 @@
                <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/ondatrace-delivery-agents#shared-folder-delivery-agents-skill" target="_blank" rel="noopener" aria-label="Install shared-folder Delivery Agents with the Skills.sh CLI"><span class="btn-kind">Compatible agents · Shared folder</span>Install with Skills.sh</a>
                <a class="btn btn-ghost btn-wide" href="https://www.agensi.io/r/JUSTIN?to=/creators/justin&amp;utm_source=ondatrace-home-delivery-agents" rel="sponsored noopener" aria-label="Get Ondatrace Delivery Agents on Agensi" target="_blank"><svg class="btn-logo btn-logo-agensi" viewBox="0 0 24 12" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2.5 6 5.3 1.5h4.9L13 6l-2.8 4.5H5.3z"/><path d="M11 6l2.8-4.5h4.9L21.5 6l-2.8 4.5h-4.9z"/><path d="M0.5 6h2.4M21.1 6h2.4M9.6 6h4.8" stroke-linecap="round"/></g></svg>Get on Agensi</a>
              </div>
-            <p class="card-note">Free and open source. Runs on each person’s own Claude, so each person pays for their own AI model usage. A paid Claude plan is recommended. Hosting by Ondatrace requires a fee.</p>
-          </article>
-          <article class="hub-product" id="awesome-pm-skills">
-            <p class="audience"><span>For the PM community</span></p>
-            <h2 class="skill-title"><span class="skill-icon skill-icon-pmo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg></span>Awesome PM Skills</h2>
-            <p>Explore a curated directory of AI skills for project planning, Agile and Scrum, and working in your issue tracker. Found a skill other PMs could use? Suggest it for the collection.</p>
-            <div class="hero-ctas">
-              <a class="btn btn-ghost btn-wide" href="https://github.com/jsconu/awesome-project-management-skills" target="_blank" rel="noopener"><span aria-hidden="true">☆</span> Explore and star on GitHub</a>
-            </div>
-          </article>
+        </article>
+        <article class="hub-product" id="awesome-pm-skills">
+          <p class="audience">From the community</p>
+          <h3 class="skill-title">Awesome project management skills</h3>
+          <p>A directory of AI skills from other people, covering planning, Agile and Scrum, and issue trackers. If you know a good one, suggest it.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-ghost" href="https://github.com/jsconu/awesome-project-management-skills" target="_blank" rel="noopener">Browse the directory</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ai-enablement" aria-labelledby="enable-title">
+      <div class="wrap enable-intro">
+        <p class="status-label">In development</p>
+        <h2 id="enable-title">AI Enablement Skills</h2>
+        <p class="enable-lede">Interview a team about its work, choose one task to test, and decide how to measure the result.</p>
+        <p>This is the second collection, for people helping a team decide where AI is worth using. It isn’t available to download yet.</p>
+      </div>
+      <div class="feature org-example" id="org-agents">
+        <div class="org-visuals">
+          <figure class="hub-tour">
+        <figcaption>Inside a workspace <span>24 sec · Sample project</span></figcaption>
+        <video controls muted playsinline preload="none" width="960" height="540" poster="/img/org-workspace.webp" aria-label="How four people use their workspaces, silent demo" aria-describedby="tour-summary" src="/img/org-workspace.mp4">
+          <a href="/img/org-workspace.mp4">Watch the workspace demo</a>
+        </video>
+        <span class="tour-summary" id="tour-summary">Riley sees a sprint ending after a promised sign-in deadline. Morgan considers a smaller pilot. Dana tracks customer approval. Sam plans a pilot on day 14 and full delivery on day 18.</span>
+      </figure>
         </div>
+        <div class="wrap">
+          <p class="eyebrow">Separate and optional · Early access</p>
+          <h3 class="org-title">Org Agents <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="work-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 12/2026</small></span></h3>
+          <p>Org Agents is an earlier project you can try today. You tell Claude what you’re responsible for, and it builds a workspace around that job.</p>
+          <p>It starts with one person. Sharing with a team is a separate pilot. It needs folder permissions, and each shared update needs approval.</p>
+          <details class="card-more">
+          <summary>Set up in Claude</summary>
+          <div class="card-more-body card-steps">
+            <ol>
+              <li>In Claude, open Plugins, choose <strong>Add &gt; Upload plugin</strong> and upload the ZIP as it is. If your sidebar shows <strong>Customize</strong>, use <strong>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill</strong>. Your organization must allow custom skills.</li>
+              <li>Choose where to save your workspace. On claude.ai, connect Microsoft 365 or Google Drive so it’s remembered between chats. In Claude Code or the desktop app, a connected folder works.</li>
+              <li>Start a chat and say “Set up my Ondatrace workspace.” Paste a description of your week. Ask for “my morning brief” any time after.</li>
+              <li>For a team, the publisher says “Set up a team folder for our Ondatrace workspaces” and Claude walks through a private SharePoint site, one step at a time.</li>
+            </ol>
+          </div>
+        </details>
+          <p>
+            <a class="btn btn-primary" href="/try-org/" rel="noopener" target="_blank" aria-label="Try the Org Agents workspace demo">Try the workspace demo</a>
+            <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents/releases/latest/download/ondatrace-work-hub.zip" aria-label="Download the Ondatrace Org Agents Claude skill ZIP from GitHub">Download the Claude skill</a>
+            <a class="btn" href="https://github.com/jsconu/ondatrace-work-agents" target="_blank" rel="noopener" aria-label="View Org Agents on GitHub">View on GitHub</a>
+          </p>
+          <p class="card-note">Free and open source. You pay for your own AI usage. Your storage’s permissions are the only lock, and the skill sends nothing to Ondatrace. You can also <a href="https://github.com/jsconu/ondatrace-work-agents/blob/main/docs/OTHER_ASSISTANTS.md" target="_blank" rel="noopener">try a personal workspace in ChatGPT, Gemini or Grok</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation" aria-labelledby="eval-title">
+      <div class="wrap eval">
+        <div>
+          <h2 id="eval-title">How Justin evaluates the work</h2>
+          <p>A skill should beat asking the same assistant the same question without it. This is how that gets tested.</p>
+          <p class="eval-status">The method and test cases are public. Comparison results haven’t been published yet.</p>
+          <div class="eval-links">
+            <a class="btn btn-primary" href="https://github.com/jsconu/pmo-skills/tree/main/evals" target="_blank" rel="noopener">See the evaluation method</a>
+            <a class="btn" href="https://github.com/jsconu/enterprise-ai-delivery-portfolio" target="_blank" rel="noopener">See Justin’s portfolio</a>
+          </div>
+        </div>
+        <ul class="eval-list">
+          <li><strong>Cases with different right answers.</strong> Some hide a real problem. In others nothing is wrong, and the right answer is to stay quiet.</li>
+          <li><strong>A blind comparison.</strong> The same model answers with and without the skill, and the reviewer isn’t told which is which.</li>
+          <li><strong>The mistakes that matter.</strong> The reviewer records missed problems, false alarms, invented approvals, wrong arithmetic and how much editing each answer needs.</li>
+        </ul>
       </div>
     </section>
 
