@@ -1,17 +1,17 @@
 {
   "pmo": {
-    "count": 567,
+    "count": 577,
     "label": "downloads",
     "agensiUses": null,
     "githubDownloads": 439,
-    "marketplaceInstalls": 128
+    "marketplaceInstalls": 138
   },
   "agents": {
-    "count": 33,
+    "count": 34,
     "label": "downloads",
     "agensiUses": null,
     "githubDownloads": 18,
-    "marketplaceInstalls": 15
+    "marketplaceInstalls": 16
   },
   "work": {
     "count": 8,
