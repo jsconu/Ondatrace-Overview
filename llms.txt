@@ -12,6 +12,13 @@
 - [Org Agents source](https://github.com/jsconu/ondatrace-work-agents): personal workspaces built from each person's responsibilities, connected through approved team summaries. AGPL-3.0; free Claude skill.
 - [Consulting and assisted setup](https://ondatrace.com/#consulting)
 
+## Community directories
+- [Awesome Project Management Skills](https://github.com/jsconu/awesome-project-management-skills): curated AI skills for projects, programs and portfolios, mostly from independent creators.
+- [Awesome AI Enablement Skills](https://github.com/jsconu/awesome-ai-enablement-skills): curated AI skills for putting AI to work across an organization, mostly from independent creators.
+- [Awesome Process Improvement Skills](https://github.com/jsconu/awesome-process-improvement-skills): curated AI skills for better workflows and fewer repeat problems, mostly from independent creators.
+- [Awesome Workplace Skills](https://github.com/jsconu/awesome-workplace-skills): curated AI skills for writing, meetings, decisions and hard conversations, mostly from independent creators.
+- [Awesome Customer Experience Skills](https://github.com/jsconu/awesome-customer-experience-skills): curated AI skills for support, onboarding and renewals, mostly from independent creators.
+
 ## Demos and documentation
 - [Delivery Agents demo](https://ondatrace.com/try/): fictional data.
 - [PMO Skills demo](https://ondatrace.com/try-skills/): fictional scenarios.
