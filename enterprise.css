@@ -185,18 +185,8 @@ h1{font-size:min(11.9vw,68px)}
 .title-since{font-size:13px;margin-left:.2em}
 
 /* Skills-first homepage */
-.intro-text .hero-note{font-size:15px;letter-spacing:normal;margin:14px 0 0;color:#c3d6d2}
 #pmo-skills,#ai-enablement{position:relative}
 #pmo-skills>span[aria-hidden]{position:absolute;top:0}
-.packet{margin:0 auto;width:min(100%,600px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:0 18px 40px -28px rgba(4,35,40,.45)}
-.packet figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;font:normal clamp(21px,1.7vw,26px)/1.2 var(--serif)}
-.packet figcaption span{font:14px/1.3 Arial,sans-serif;color:var(--muted)}
-.packet dl{margin:16px 0 0}
-.packet dl>div{padding:14px 0;border-top:1px solid var(--line)}
-.packet dt{font-size:14px;color:var(--muted);margin-bottom:3px}
-.packet dd{margin:0;font-size:17px;line-height:1.5}
-.packet .packet-draft{background:#e9f4f0;border:0;border-radius:10px;padding:14px 16px;margin:4px -16px 0}
-.feature .packet p,.packet>p{margin:18px 0 0;font:normal 24px/1.2 var(--serif);color:var(--sea)}
 .feature p a.btn{margin-right:8px}
 .feature .card-note{font-size:14px;color:var(--muted)}
 .hub-product .skill-title{font-size:clamp(30px,2.9vw,46px);line-height:1.08}
@@ -211,31 +201,15 @@ h1{font-size:min(11.9vw,68px)}
 .org-example .wrap{padding:clamp(36px,4vw,64px) 6% clamp(52px,5vw,90px) 0}
 .org-example .org-visuals{margin:clamp(40px,4.4vw,70px) 0 40px}
 .org-example .org-title{font-size:clamp(30px,2.9vw,46px);line-height:1.08}
-#evaluation{background:#042328;color:#f3faf8;padding:clamp(56px,6vw,100px) 0}
-.eval{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 8%;align-items:start}
-.eval h2{font-size:clamp(36px,3.8vw,62px)}
-.eval p{margin-top:22px;max-width:540px;font-size:18px}
-.eval .eval-status{color:#97f1dd}
-.eval-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.eval .btn{background:none;color:#f3faf8;border-color:#5b8580}
-.eval .btn-primary{background:#a2f3de;color:#031e22;border-color:transparent}
-.eval .btn:hover{background:#fff;color:#031e22}
-.eval-list{list-style:none;margin:0;padding:0}
-.eval-list li{padding:20px 0;border-top:1px solid #2c5552;color:#d3e4e0}
-.eval-list strong{display:block;font:normal 25px/1.25 var(--serif);color:#fff;margin-bottom:6px}
 @media(max-width:980px){
 .org-example .wrap{padding:28px 0 52px;margin:0;width:auto}
 .org-example .org-visuals{width:100%;max-width:620px}
-.eval{grid-template-columns:100%}
 }
 @media(max-width:760px){
-.packet{padding:22px 20px}
-.packet .packet-draft{margin-inline:-10px;padding-inline:10px}
 .org-example{width:86%;margin-left:5%}
 .feature .btn{width:100%;margin-right:0}
 }
 .hub-product .btn-kind{text-align:left}
-@media(max-width:980px){
-#pmo-skills .org-visuals{grid-row:2;margin:0 auto 56px}
-#pmo-skills .feature .wrap{grid-row:1;padding-bottom:36px}
-}
+#pmo-skills>.hub-products{padding-top:clamp(24px,3vw,52px)}
+#pmo-skills .hub-product:first-child{border-top:0}
+#pmo-title{font-size:clamp(40px,4.6vw,76px)}
