@@ -18,7 +18,7 @@
 - [Awesome Customer Experience Skills](https://github.com/jsconu/awesome-customer-experience-skills): curated AI skills for support, onboarding and renewals, mostly from independent creators.
 
 ## Demos and documentation
-- [PMO Skills demo](https://ondatrace.com/try-skills/): fictional scenarios.
+- [Skills demo](https://ondatrace.com/skills-demo/): fictional cases for all five areas, plus one that combines them.
 - [Trust and data flow](https://ondatrace.com/trust/)
 - [Privacy](https://ondatrace.com/privacy/)
 - [Open-source licenses](https://ondatrace.com/license/)
