@@ -271,3 +271,4 @@ h1{font-size:min(11.9vw,68px)}
 @media(max-width:760px){
  .jump-name .category-icon{width:1.2em;height:1.2em}
 }
+@media(min-width:981px){.cards-3{grid-template-columns:repeat(3,1fr);gap:24px 5%}}
