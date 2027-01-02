@@ -9,7 +9,6 @@
 - [Delivery Agents](https://ondatrace.com/#ondatrace): team shared memory, evidence-backed risk and timeline review, decisions, coaching and industry research. AGPL-3.0; shared-folder Claude skill, self-hosted MCP, or optional paid managed MCP hosting.
 - [PMO Skills source](https://github.com/jsconu/pmo-skills)
 - [Delivery Agents source](https://github.com/jsconu/ondatrace-delivery-agents)
-- [Org Agents source](https://github.com/jsconu/ondatrace-work-agents): personal workspaces built from each person's responsibilities, connected through approved team summaries. AGPL-3.0; free Claude skill.
 - [Consulting and assisted setup](https://ondatrace.com/#consulting)
 
 ## Community directories
@@ -22,7 +21,6 @@
 ## Demos and documentation
 - [Delivery Agents demo](https://ondatrace.com/try/): fictional data.
 - [PMO Skills demo](https://ondatrace.com/try-skills/): fictional scenarios.
-- [Org Agents demo](https://ondatrace.com/try-org/): fictional data.
 - [Trust and data flow](https://ondatrace.com/trust/)
 - [Privacy](https://ondatrace.com/privacy/)
 - [Open-source licenses](https://ondatrace.com/license/)
