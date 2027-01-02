@@ -1,4 +1,4 @@
-"""Refresh the homepage and both README badges from one filtered release snapshot."""
+"""Refresh the homepage and README badges from one filtered release snapshot."""
 
 import json
 import os
@@ -142,7 +142,8 @@ BADGES = {
 
 # Repositories that may not have a published release yet. They count as zero
 # until they do, instead of failing the whole refresh.
-NEW_REPOSITORIES = {"ondatrace-work-agents"}
+NEW_REPOSITORIES = {"ondatrace-work-agents", "process-improvement-skills", "customer-experience-skills",
+                    "corporate-skills", "ai-enablement-skills", "ondatrace_skills"}
 
 
 def downloads_or_zero(repo, previous, current):
@@ -204,7 +205,9 @@ def main():
     snapshot = {}
     installs = marketplace_installs(root / "scripts/marketplace_installs.json")
     for element, repo in (("pmo", "pmo-skills"), ("agents", "ondatrace-delivery-agents"),
-                          ("work", "ondatrace-work-agents")):
+                          ("work", "ondatrace-work-agents"), ("process", "process-improvement-skills"),
+                          ("cx", "customer-experience-skills"), ("corporate", "corporate-skills"),
+                          ("ai", "ai-enablement-skills"), ("all", "ondatrace_skills")):
         files = downloads_or_zero(repo, previous, current)
         downloads = sum(files.values())
         uses = None
@@ -223,6 +226,8 @@ def main():
         print(f"{repo}: {downloads:,} filtered downloads, {marketplace:,} Marketplace installs")
 
     for key, stats in snapshot.items():
+        if key not in BADGES:
+            continue
         (path.parent / f"{key}-downloads.svg").write_text(badge(key, stats["count"]))
     path.write_text(json.dumps(snapshot, indent=2) + "\n")
     # One line per release keeps changes easy to review.

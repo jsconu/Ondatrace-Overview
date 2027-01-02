@@ -226,8 +226,8 @@ h1{font-size:min(11.9vw,68px)}
 .sk-col h3{font-size:27px;line-height:1.1;letter-spacing:-.025em}
 .sk-tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:10px;font-size:14px;color:var(--muted)}
 .sk-tag .new-badge{margin:0;top:0;font-size:11px;letter-spacing:.06em}
-.sk-tag .title-count{display:inline;margin:0;padding:0;border:0;font-size:14px;vertical-align:baseline;white-space:normal}
-.sk-tag .title-count[hidden]{display:none}
+.sk-tag .title-count,.all-skills .title-count{display:inline;margin:0;padding:0;border:0;font-size:14px;vertical-align:baseline;white-space:normal}
+.sk-tag .title-count[hidden],.all-skills .title-count[hidden]{display:none}
 .sk-desc{font-size:15px;line-height:1.45;margin:12px 0 16px}
 .sk-row{display:grid;grid-template-columns:38% 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
 .sk-label,.sk-rail span{color:var(--muted);font-size:14px}

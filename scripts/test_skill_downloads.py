@@ -56,6 +56,7 @@ class DownloadTests(unittest.TestCase):
         stats.downloads_by_file = no_assets
         try:
             self.assertEqual(sum(stats.downloads_or_zero("ondatrace-work-agents", {}, {}).values()), 0)
+            self.assertEqual(sum(stats.downloads_or_zero("corporate-skills", {}, {}).values()), 0)
             with self.assertRaises(ValueError):
                 stats.downloads_or_zero("pmo-skills", {}, {})
         finally:

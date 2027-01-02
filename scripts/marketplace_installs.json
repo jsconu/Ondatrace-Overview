@@ -1,5 +1,10 @@
 {
   "pmo": {"installs": 138, "through": "2026-12-30"},
   "agents": {"installs": 16, "through": "2026-12-30"},
-  "work": {"installs": 0, "through": "2026-12-19"}
+  "work": {"installs": 0, "through": "2026-12-19"},
+  "process": {"installs": 0, "through": "2027-01-01"},
+  "cx": {"installs": 0, "through": "2027-01-01"},
+  "corporate": {"installs": 0, "through": "2027-01-01"},
+  "ai": {"installs": 0, "through": "2027-01-01"},
+  "all": {"installs": 0, "through": "2027-01-01"}
 }
