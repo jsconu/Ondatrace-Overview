@@ -35,6 +35,9 @@
 (() => {
   const fleet = document.querySelector('.fleet');
   if (!fleet) return;
+  const shipLinks = [...document.querySelectorAll('.fleet-link')];
+  const fleetNav = document.querySelector('.fleet-links');
+  const insignias = shipLinks.map(link => new Path2D(document.querySelector('#icon-'+link.dataset.area+' path').getAttribute('d')));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const image = new Image();
   const canvas = document.createElement('canvas');
@@ -174,8 +177,8 @@
   const between=(a,b)=>a+Math.random()*(b-a);
   // Each ship moves between alternating near and far waypoints.
   // Limit the routes to keep the headline clear and the masts in frame.
-  function route(x,y,near,far) {
-    let from={x,y,z:1},to=from,start=0,duration=0,approach=false;
+  function route(x,y,near,far,z=1) {
+    let from={x,y,z},to=from,start=0,duration=0,approach=false;
     return t=>{
       if(t>=start+duration){
         from=to;
@@ -190,11 +193,33 @@
       return {x:mix('x'),y:mix('y'),z:mix('z')};
     };
   }
-  const courses=[
-    route(380,155,[365,403,161,182,.96,1.04],[340,416,137,195,.67,.81]),
-    route(132,255,[138,195,191,256,1.18,1.52],[158,263,88,162,.69,.94]),
-    route(590,205,[524,574,239,277,1.55,1.96],[509,599,63,148,.82,1.14])
+  // A five-ship formation. Each has its own insignia and a small independent
+  // flight envelope so interactive targets never cross.
+  const formation = [
+    [365,164,.66], // PMO, flagship
+    [215,78,.40],
+    [515,82,.42],
+    [225,260,.43],
+    [510,258,.46]
   ];
+  const courses=formation.map(([x,y,z])=>
+    route(x,y,[x-7,x+7,y-5,y+5,z*.98,z*1.03],[x-10,x+10,y-7,y+7,z*.93,z*.97],z));
+  function insignia(c,index){
+    // The same line-art symbol used in the hero links and skills table,
+    // painted on the ivory cloth of the main sail.
+    c.save();c.translate(386,91);c.scale(1.7,1.7);
+    c.lineWidth=2; c.strokeStyle=['#68400d','#064d4a','#763c3e','#4e426e','#174766'][index];
+    c.lineCap='round';c.lineJoin='round';c.stroke(insignias[index]);c.restore();
+  }
+  function positionLink(index,pose,hide=false){
+    const link=shipLinks[index]; if(!link)return;
+    const {x,y,z}=pose;
+    link.style.left=(x+(365-380)*z)/640*100+'%';
+    link.style.top=(y+(166-155)*z)/360*100+'%';
+    link.style.width=370*z/640*100+'%';
+    link.style.height=260*z/360*100+'%';
+    link.hidden=hide;
+  }
   const flagship=document.createElement('canvas');
   flagship.setAttribute('aria-hidden','true');
   flagship.style.cssText='display:none;position:fixed;left:0;top:0;pointer-events:none;z-index:5;transform-origin:0 0';
@@ -302,27 +327,29 @@
       c.drawImage(layers[id],0,0,640,360);
       billow(c,time,w,id);
     }
-    const [main,left,right]=courses.map(course=>course(time));
-    function drawShip(id,pose,cx,cy){
+    const poses=reduce.matches ? formation.map(([x,y,z])=>({x,y,z})) : courses.map(course=>course(time));
+    function drawShip(index,pose){
       ctx.save();
       ctx.translate(pose.x,pose.y);
       ctx.scale(pose.z,pose.z);
-      ctx.translate(-cx,-cy);
-      render(ctx,id);
+      ctx.translate(-380,-155);
+      render(ctx,0);
+      insignia(ctx,index);
       ctx.restore();
     }
-    drawShip(2,right,590,205);
-    drawShip(1,left,132,255);
     const f=flight.progress;
+    for(const index of [1,2,3,4,0]){
+      positionLink(index,poses[index],index===0&&f>0);
+      if(index!==0||f===0)drawShip(index,poses[index]);
+    }
+    fleetNav.hidden=false;
+    const main=poses[0];
     flagship.style.display=f>0&&f<1?'block':'none';
-    if(f===0){
-      drawShip(0,main,380,155);
-    }else if(f<1){
-      // Only allocate a separate drawing pass while flying outside the hero.
+    if(f>0&&f<1){
       lead.setTransform(w/640,0,0,h/360,0,0);
       lead.clearRect(0,0,640,360);
       render(lead,0);
-      // Keep the launch point in viewport coordinates even on a fast scroll.
+      insignia(lead,0);
       const rect=fleet.getBoundingClientRect(),unit=rect.width/640;
       const sx=rect.left+main.x*unit, sy=rect.top+scrollY+main.y*unit;
       const size=main.z*unit*(1-f)+flight.size/400*f;
@@ -330,13 +357,13 @@
       flagship.style.transform='translate('+(x-380*size)+'px,'+(y-155*size)+'px) scale('+size*640/w+')';
       flagship.style.opacity=Math.min(1,(1-f)*9);
     }
-    if(visible||(f>0&&f<1))frame=requestAnimationFrame(draw);
+    if(!reduce.matches&&(visible||(f>0&&f<1)))frame=requestAnimationFrame(draw);
   }
   let texture;
   function update(){
     cancelAnimationFrame(frame);
     last=0;
-    if((!visible&&!(flight.progress>0&&flight.progress<1))||reduce.matches||document.hidden||!texture){
+    if((!visible&&!(flight.progress>0&&flight.progress<1))||document.hidden||!texture){
       flagship.style.display=canvas.style.display='none';return;
     }
     if(!gas) {
@@ -347,6 +374,7 @@
       return;
     }
     canvas.style.display='block';
+    fleet.style.backgroundImage='none';
     const ratio=Math.min(2,devicePixelRatio||1);
     canvas.width=Math.min(1920,Math.round(fleet.clientWidth*ratio));
     canvas.height=Math.round(canvas.width*9/16);
@@ -429,4 +457,35 @@
  motion.addEventListener('change',schedule);
  schedule();
 })();
+})();
+
+
+// Hero category names and ships both navigate to the exact skills column.
+(() => {
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let timer, active;
+  function highlight(target){
+    clearTimeout(timer);
+    active?.classList.remove('sk-highlight');
+    active=target;
+    target.classList.add('sk-highlight');
+    timer=setTimeout(()=>{target.classList.remove('sk-highlight');active=null},4200);
+  }
+  for(const link of document.querySelectorAll('.fleet-link,.jump a[data-area]')){
+    link.addEventListener('click',event=>{
+      if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      const target=document.getElementById(link.hash.slice(1));
+      if(!target)return;
+      event.preventDefault();
+      history.pushState(null,'',link.hash);
+      target.focus({preventScroll:true});
+      target.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start',inline:'nearest'});
+      highlight(target);
+    });
+  }
+  function fromHash(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(target?.classList.contains('sk-col'))highlight(target);
+  }
+  addEventListener('hashchange',fromHash);fromHash();
 })();

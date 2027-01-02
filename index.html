@@ -28,7 +28,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="enterprise.css?v=33">
+  <link rel="stylesheet" href="enterprise.css?v=34">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,17 +55,33 @@
   <main id="top" tabindex="-1">
     <section class="intro" aria-labelledby="intro-title">
       <div class="sky" aria-hidden="true"><div class="fleet"></div></div>
+      <svg class="category-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+        <symbol id="icon-pmo" viewBox="0 0 24 24"><path d="M4 4h16v16H4z M8 15l3-3 2 2 4-5 M8 8h3 M8 18h8"/></symbol>
+        <symbol id="icon-process" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 3 M20 4v5h-5 M20 15A8 8 0 0 1 6 18l-2-3 M4 20v-5h5"/></symbol>
+        <symbol id="icon-cx" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z M8 10l4 4 4-4"/></symbol>
+        <symbol id="icon-corporate" viewBox="0 0 24 24"><path d="M3 8h18v12H3Z M8 8V4h8v4 M3 12l9 3 9-3 M10 14h4"/></symbol>
+        <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M7 7h10v10H7Z M10 2v5 M14 2v5 M10 17v5 M14 17v5 M2 10h5 M2 14h5 M17 10h5 M17 14h5 M10 12h4 M12 10v4"/></symbol>
+        </defs>
+      </svg>
+      <nav class="fleet-links" aria-label="Explore skills by ship" hidden>
+        <a class="fleet-link" data-area="pmo" href="#get-pmo-skills" aria-label="Explore PMO Skills"><span class="fleet-tooltip">PMO Skills</span></a>
+        <a class="fleet-link" data-area="process" href="#process-improvement" aria-label="Explore Process Improvement"><span class="fleet-tooltip">Process Improvement</span></a>
+        <a class="fleet-link" data-area="cx" href="#cx-skills" aria-label="Explore Customer Experience"><span class="fleet-tooltip">Customer Experience</span></a>
+        <a class="fleet-link" data-area="corporate" href="#corporate-skills" aria-label="Explore Corporate Skills"><span class="fleet-tooltip">Corporate Skills</span></a>
+        <a class="fleet-link" data-area="ai" href="#ai-enablement" aria-label="Explore AI Enablement"><span class="fleet-tooltip">AI Enablement</span></a>
+      </nav>
       <div class="intro-text">
         <h1 id="intro-title">AI for enterprise <em>and PMOs.</em></h1>
         <p>Let’s go places.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/skills-demo/" class="btn btn-primary">Try all five areas →</a><a class="btn btn-ghost" href="/skills-demo/#get">Download all 85 skills</a></div>
       </div>
       <nav class="jump" aria-label="Explore Ondatrace">
-        <a href="#pmo-skills"><span class="jump-name">PMO Skills <span class="new-badge popular-badge"><span aria-hidden="true">🔥</span> Popular</span></span> <span class="jump-for">For project managers and PMOs</span></a>
-        <a href="#process-improvement"><span class="jump-name">Process Improvement</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
-        <a href="#cx-skills"><span class="jump-name">Customer Experience</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
-        <a href="#corporate-skills"><span class="jump-name">Corporate Skills</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
-        <a href="#ai-enablement"><span class="jump-name">AI Enablement</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
+        <a href="#get-pmo-skills" data-area="pmo"><span class="jump-name"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pmo"></use></svg>PMO Skills <span class="new-badge popular-badge"><span aria-hidden="true">🔥</span> Popular</span></span> <span class="jump-for">For project managers and PMOs</span></a>
+        <a href="#process-improvement" data-area="process"><span class="jump-name"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-process"></use></svg>Process Improvement</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
+        <a href="#cx-skills" data-area="cx"><span class="jump-name"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-cx"></use></svg>Customer Experience</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
+        <a href="#corporate-skills" data-area="corporate"><span class="jump-name"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-corporate"></use></svg>Corporate Skills</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
+        <a href="#ai-enablement" data-area="ai"><span class="jump-name"><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-ai"></use></svg>AI Enablement</span> <span class="jump-for"><span class="new-badge">New</span> 15 skills</span></a>
       </nav>
     </section>
 
@@ -77,8 +93,8 @@
         <p class="merged-note all-skills" id="all-skills"><span class="new-badge">New</span> <strong>Want all five in Claude?</strong> All Skills is one plugin with all 85 skills in it. Describe what you’re working on and Claude picks the one that fits. If you only need one area, get that one below instead. <a href="https://claude.ai/customize/plugins/id/791e3be3-2282-4934-9ef4-74222d7bd9c2%40anthropic-plugin-directory?via=directory" target="_blank" rel="noopener" aria-label="Get the All Skills plugin on Claude Marketplace">Claude Marketplace</a> · <a href="https://github.com/jsconu/ondatrace_skills" target="_blank" rel="noopener" aria-label="View All Skills on GitHub">GitHub</a> <span class="title-count" title="GitHub downloads plus Claude Marketplace installs" data-min="25" hidden><span id="all-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 1/2027</small></span></p>
         <div class="sk-grid">
           <div class="sk-rail" aria-hidden="true"><span>Try it</span><span>Claude</span><span>ChatGPT, Gemini, Copilot</span><span>Source and setup</span><span>Awesome list</span></div>
-        <article class="sk-col" id="get-pmo-skills">
-          <h3>PMO Skills</h3>
+        <article class="sk-col" id="get-pmo-skills" data-area="pmo" tabindex="-1">
+          <h3><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-pmo"></use></svg>PMO Skills</h3>
           <p class="sk-tag"><span class="new-badge popular-badge"><span aria-hidden="true">🔥</span> Popular</span> <span class="sk-count">25 skills</span> <span class="title-count" title="GitHub downloads (likely tests excluded) plus Claude Marketplace installs" hidden><span id="pmo-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 11/2026</small></span></p>
           <p class="sk-desc">Planning, weekly status, risks, portfolio reviews and follow-up.</p>
           <div class="sk-row"><span class="sk-label">Try it</span><span class="sk-links"><a href="/skills-demo/?area=pmo" target="_blank" rel="noopener" aria-label="Try the PMO Skills demo">Try the demo</a></span></div>
@@ -87,8 +103,8 @@
           <div class="sk-row"><span class="sk-label">Source and setup</span><span class="sk-links"><a href="https://github.com/jsconu/pmo-skills" target="_blank" rel="noopener" aria-label="View PMO Skills on GitHub">GitHub</a><a href="https://github.com/jsconu/pmo-skills#step-1-install-the-skills" target="_blank" rel="noopener" aria-label="PMO Skills setup for Claude Code, Codex, Cursor and other coding agents">All setup options</a><a href="https://www.agensi.io/r/JUSTIN?to=/creators/justin&amp;utm_source=ondatrace-home-pmo-skills" target="_blank" rel="sponsored noopener" aria-label="Get PMO Skills on Agensi">Agensi</a></span></div>
           <div class="sk-row"><span class="sk-label">Awesome list</span><span class="sk-links"><a href="https://github.com/jsconu/awesome-project-management-skills" target="_blank" rel="noopener" aria-label="Browse Awesome Project Management Skills">Awesome Project Management</a></span></div>
         </article>
-        <article class="sk-col" id="process-improvement">
-          <h3>Process Improvement</h3>
+        <article class="sk-col" id="process-improvement" data-area="process" tabindex="-1">
+          <h3><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-process"></use></svg>Process Improvement</h3>
           <p class="sk-tag"><span class="new-badge">New</span> <span class="sk-count">15 skills</span> <span class="title-count" title="GitHub downloads plus Claude Marketplace installs" data-min="25" hidden><span id="process-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 1/2027</small></span></p>
           <p class="sk-desc">Find where work gets stuck, test a fix and check whether it helped.</p>
           <div class="sk-row"><span class="sk-label">Try it</span><span class="sk-links"><a href="/skills-demo/?area=process" target="_blank" rel="noopener" aria-label="Try the Process Improvement Skills demo">Try the demo</a></span></div>
@@ -97,8 +113,8 @@
           <div class="sk-row"><span class="sk-label">Source and setup</span><span class="sk-links"><a href="https://github.com/jsconu/process-improvement-skills" target="_blank" rel="noopener" aria-label="View Process Improvement Skills on GitHub">GitHub</a></span></div>
           <div class="sk-row"><span class="sk-label">Awesome list</span><span class="sk-links"><a href="https://github.com/jsconu/awesome-process-improvement-skills" target="_blank" rel="noopener" aria-label="Browse Awesome Process Improvement Skills">Awesome Process Improvement</a></span></div>
         </article>
-        <article class="sk-col" id="cx-skills">
-          <h3>Customer Experience</h3>
+        <article class="sk-col" id="cx-skills" data-area="cx" tabindex="-1">
+          <h3><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-cx"></use></svg>Customer Experience</h3>
           <p class="sk-tag"><span class="new-badge">New</span> <span class="sk-count">15 skills</span> <span class="title-count" title="GitHub downloads plus Claude Marketplace installs" data-min="25" hidden><span id="cx-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 1/2027</small></span></p>
           <p class="sk-desc">Check promises, find out why customers keep calling and fix a rough onboarding.</p>
           <div class="sk-row"><span class="sk-label">Try it</span><span class="sk-links"><a href="/skills-demo/?area=cx" target="_blank" rel="noopener" aria-label="Try the Customer Experience Skills demo">Try the demo</a></span></div>
@@ -107,8 +123,8 @@
           <div class="sk-row"><span class="sk-label">Source and setup</span><span class="sk-links"><a href="https://github.com/jsconu/customer-experience-skills" target="_blank" rel="noopener" aria-label="View Customer Experience Skills on GitHub">GitHub</a></span></div>
           <div class="sk-row"><span class="sk-label">Awesome list</span><span class="sk-links"><a href="https://github.com/jsconu/awesome-customer-experience-skills" target="_blank" rel="noopener" aria-label="Browse Awesome Customer Experience Skills">Awesome Customer Experience</a></span></div>
         </article>
-        <article class="sk-col" id="corporate-skills">
-          <h3>Corporate Skills</h3>
+        <article class="sk-col" id="corporate-skills" data-area="corporate" tabindex="-1">
+          <h3><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-corporate"></use></svg>Corporate Skills</h3>
           <p class="sk-tag"><span class="new-badge">New</span> <span class="sk-count">15 skills</span> <span class="title-count" title="GitHub downloads plus Claude Marketplace installs" data-min="25" hidden><span id="corporate-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 1/2027</small></span></p>
           <p class="sk-desc">Decode a vague email, skip a meeting or write the reply you’ve been avoiding.</p>
           <div class="sk-row"><span class="sk-label">Try it</span><span class="sk-links"><a href="/skills-demo/?area=corporate" target="_blank" rel="noopener" aria-label="Try the Corporate Skills demo">Try the demo</a></span></div>
@@ -117,8 +133,8 @@
           <div class="sk-row"><span class="sk-label">Source and setup</span><span class="sk-links"><a href="https://github.com/jsconu/corporate-skills" target="_blank" rel="noopener" aria-label="View Corporate Skills on GitHub">GitHub</a></span></div>
           <div class="sk-row"><span class="sk-label">Awesome list</span><span class="sk-links"><a href="https://github.com/jsconu/awesome-workplace-skills" target="_blank" rel="noopener" aria-label="Browse Awesome Workplace Skills">Awesome Workplace</a></span></div>
         </article>
-        <article class="sk-col" id="ai-enablement">
-          <h3>AI Enablement</h3>
+        <article class="sk-col" id="ai-enablement" data-area="ai" tabindex="-1">
+          <h3><svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-ai"></use></svg>AI Enablement</h3>
           <p class="sk-tag"><span class="new-badge">New</span> <span class="sk-count">15 skills</span> <span class="title-count" title="GitHub downloads plus Claude Marketplace installs" data-min="25" hidden><span id="ai-downloads">…</span> <span class="count-label">downloads</span> <small class="title-since">since 1/2027</small></span></p>
           <p class="sk-desc">Interview a team, choose one task to test and decide how to measure it.</p>
           <div class="sk-row"><span class="sk-label">Try it</span><span class="sk-links"><a href="/skills-demo/?area=ai" target="_blank" rel="noopener" aria-label="Try the AI Enablement Skills demo">Try the demo</a></span></div>
@@ -275,7 +291,7 @@
       document.addEventListener("visibilitychange", refresh);
     })();
   </script>
-  <script src="traces.js?v=14" defer></script>
+  <script src="traces.js?v=15" defer></script>
   <script src="/visits.js?v=sample-week-1" defer></script>
 </body>
 </html>

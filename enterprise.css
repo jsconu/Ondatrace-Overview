@@ -247,3 +247,34 @@ h1{font-size:min(11.9vw,68px)}
 .sk-row{display:block;padding-left:16px}
 .sk-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+/* Five skill ships: the same insignias identify each hero link and table column. */
+.category-symbols{position:absolute;width:0;height:0;overflow:hidden}
+[data-area="pmo"]{--area-accent:#e6bd73;--area-ink:#79500d;--area-wash:#fff4da}
+[data-area="process"]{--area-accent:#83e5d5;--area-ink:#086d65;--area-wash:#e2f6f0}
+[data-area="cx"]{--area-accent:#f2ada2;--area-ink:#a44b50;--area-wash:#fdebec}
+[data-area="corporate"]{--area-accent:#c5b5ee;--area-ink:#6c54a0;--area-wash:#f0eafd}
+[data-area="ai"]{--area-accent:#9dd6fc;--area-ink:#286f9e;--area-wash:#e5f3fb}
+.category-icon{display:inline-block;flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.23em}
+.jump-name .category-icon{color:var(--area-accent);margin-right:.45em}
+.sk-col h3 .category-icon{color:var(--area-ink);margin-right:.35em;width:1em;height:1em}
+.intro-text,.jump{position:relative;z-index:2}
+.jump{position:absolute}
+.fleet-links{position:absolute;z-index:1;pointer-events:none;inset:0 0 0 auto;width:71%;height:auto;aspect-ratio:16/9;margin-block:auto}
+.fleet-links[hidden],.fleet-link[hidden]{display:none}
+.fleet-link{position:absolute;pointer-events:auto;display:block;transform:translate(-50%,-50%);border-radius:20%;outline:0;text-decoration:none;min-width:44px;min-height:44px}
+.fleet-link:focus-visible{outline:2px solid var(--area-accent);outline-offset:2px}
+.fleet-tooltip{display:none;position:absolute;left:50%;bottom:2%;transform:translateX(-50%);padding:5px 10px;border:1px solid var(--area-accent);border-radius:6px;color:#fff;background:#09282d;font:600 12px/1.3 Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 12px #00131580}
+.fleet-link:hover .fleet-tooltip,.fleet-link:focus-visible .fleet-tooltip{display:block}
+.sk-col{transition:background-color .55s,box-shadow .55s;scroll-margin-top:18px}
+.sk-col.sk-highlight{background-color:var(--area-wash);box-shadow:inset 0 0 0 2px var(--area-ink),0 3px 20px #082b2316;position:relative;z-index:1}
+.sk-col:focus{outline:none}
+.sk-col:focus-visible{outline:2px solid var(--area-ink);outline-offset:3px}
+@media(min-width:1040px){.sk-col{scroll-margin-top:60px}}
+@media(max-width:760px){
+ .fleet-links{inset:auto 0 200px;width:100%;height:59vw;aspect-ratio:auto;margin:0}
+ .jump-name .category-icon{width:1.2em;height:1.2em}
+ .fleet-tooltip{font-size:11px}
+}
+.intro-text{pointer-events:none}
+.intro-text a{pointer-events:auto}
