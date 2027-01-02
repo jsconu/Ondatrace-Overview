@@ -6,9 +6,8 @@
 - [Process Improvement Skills](https://ondatrace.com/#process-improvement): 15 free skills for diagnosing and redesigning recurring work, MIT licensed.
 - [Customer Experience Skills](https://ondatrace.com/#cx-skills): 15 free skills for support, implementation and customer success teams, MIT licensed.
 - [Corporate Skills](https://ondatrace.com/#corporate-skills): 15 free skills for everyday office communication and decisions, MIT licensed.
-- [Delivery Agents](https://github.com/jsconu/ondatrace-delivery-agents): team shared memory, evidence-backed risk and timeline review, decisions, coaching and industry research. AGPL-3.0; shared-folder Claude skill, self-hosted MCP, or optional paid managed MCP hosting.
 - [PMO Skills source](https://github.com/jsconu/pmo-skills)
-- [Delivery Agents source](https://github.com/jsconu/ondatrace-delivery-agents)
+- [Delivery Agents source](https://github.com/jsconu/ondatrace-delivery-agents): optional team add-on to PMO Skills that keeps shared project memory in SharePoint. AGPL-3.0.
 - [Consulting and assisted setup](https://ondatrace.com/#consulting)
 
 ## Community directories
@@ -19,7 +18,6 @@
 - [Awesome Customer Experience Skills](https://github.com/jsconu/awesome-customer-experience-skills): curated AI skills for support, onboarding and renewals, mostly from independent creators.
 
 ## Demos and documentation
-- [Delivery Agents demo](https://ondatrace.com/try/): fictional data.
 - [PMO Skills demo](https://ondatrace.com/try-skills/): fictional scenarios.
 - [Trust and data flow](https://ondatrace.com/trust/)
 - [Privacy](https://ondatrace.com/privacy/)

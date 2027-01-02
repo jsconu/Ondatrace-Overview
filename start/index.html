@@ -1,109 +1,15 @@
----
-# Header, footer and stylesheet version come from _includes/ and _config.yml.
----
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <title>Catch project risks early | Ondatrace</title>
-  <meta name="description" content="Check deadlines against evidence from email, chat, meetings and project tools. Keep the findings and decisions available to your team.">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v={{ site.css_version }}">
-  <style>
-    .lp-hero { padding: 40px 0 28px; background: var(--hero-gradient); }
-    .lp-hero h1 { font-size: 2.3rem; line-height: 1.12; margin: 10px 0 14px; max-width: 720px; }
-    .lp-lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 640px; margin: 0 0 22px; }
-    .lp-note { color: var(--ink-soft); font-size: .95rem; margin: 10px 0 0; }
-    .lp-finding { max-width: 640px; margin: 28px 0 0; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 18px 20px; }
-    .lp-finding .lp-tag { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 0 0 6px; }
-    .lp-finding h2 { font-size: 1.2rem; margin: 0 0 8px; }
-    .lp-finding p { margin: 0 0 10px; color: var(--ink-soft); }
-    .lp-finding ul { margin: 0 0 10px; padding-left: 18px; color: var(--ink-soft); }
-    .lp-finding .lp-next { margin: 0; color: var(--ink); }
-    .lp-caption { color: var(--ink-soft); font-size: .9rem; margin: 8px 0 0; max-width: 640px; }
-    .lp-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
-    .lp-steps li { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
-    .lp-steps b { display: block; font-family: var(--font-display); margin-bottom: 6px; }
-    .lp-steps span { color: var(--ink-soft); }
-    .lp-points { max-width: 680px; display: grid; gap: 14px; margin: 0 0 28px; }
-    .lp-points p { margin: 0; color: var(--ink-soft); }
-    .lp-points b { color: var(--ink); }
-    .lp-section { padding: 44px 0; }
-    .lp-section h2 { font-size: 1.6rem; margin: 0 0 18px; }
-    @media (max-width: 760px) {
-      .lp-hero { padding: 28px 0 22px; }
-      .lp-hero h1 { font-size: 1.85rem; }
-      .lp-steps { grid-template-columns: 1fr; }
-      .lp-hero .btn-large { display: block; text-align: center; }
-      .lp-section { padding: 32px 0; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Skills | Ondatrace</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ondatrace.com/">
+  <script>location.replace('/' + location.search + '#pmo-skills');</script>
+  <noscript><meta http-equiv="refresh" content="0; url=/#pmo-skills"></noscript>
 </head>
 <body>
-  <a href="#top" class="skip-link">Skip to main content</a>
-
-  {% include topbar.html minimal="true" %}
-
-  <main id="top" tabindex="-1">
-    <section class="lp-hero">
-      <div class="wrap">
-        <p class="hero-eyebrow">For project managers and PMO leads</p>
-        <h1>Catch project risks hiding in your email, chat and meetings</h1>
-        <p class="lp-lede">Ondatrace Delivery Agents help project managers, product operations, and other teams see which deadlines and promises the evidence puts at risk.</p>
-        <div class="hero-ctas">
-          <a href="../try/" class="btn btn-primary btn-large" rel="noopener" target="_blank">Try the team demo</a>
-          <a href="/#hosted" class="btn btn-ghost btn-large" rel="noopener" target="_blank">Ask about hosting</a>
-        </div>
-        <p class="lp-note">See a team review with fictional project data. Delivery Agents are available as open-source software today.</p>
-
-        <figure class="lp-finding" aria-label="Example of a finding">
-          <p class="lp-tag">Needs your attention</p>
-          <h2>Payments API slip puts the Dec 1 launch at risk</h2>
-          <p>The vendor moved the payments API to Dec 12. The sponsor's email says the customer was promised Dec 1.</p>
-          <ul>
-            <li>Slack, #portal-launch, Nov 14</li>
-            <li>Email from the sponsor, Nov 13</li>
-          </ul>
-          <p class="lp-next"><b>Next step:</b> confirm the vendor's date and tell the sponsor before the customer hears it elsewhere.</p>
-        </figure>
-        <p class="lp-caption">An example finding. Two messages in two different tools, a day apart. Each one looks harmless until you put them side by side.</p>
-      </div>
-    </section>
-
-    <section class="lp-section section-alt">
-      <div class="wrap">
-        <h2>How it works</h2>
-        <ol class="lp-steps">
-          <li><b>1. Start with one project and a deadline</b><span>Pick the plans, messages and meeting notes that explain the commitment.</span></li>
-          <li><b>2. Check the evidence across tools</b><span>Compare the promised date with the delivery forecast and the needs of downstream teams.</span></li>
-          <li><b>3. Record the decision and revisit it</b><span>Keep the evidence and the next step available for the next team review.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="lp-section">
-      <div class="wrap">
-        <h2>Where a team workspace helps</h2>
-        <div class="lp-points">
-          <p><b>Keep a shared history.</b> Teammates can return to the dates, decisions and evidence they have permission to see.</p>
-          <p><b>The same rules every time.</b> Each finding names what's at risk, shows the messages behind it and suggests a next step you can judge for yourself.</p>
-          <p><b>Choose your sources.</b> Use material your team is authorized to share.</p>
-        </div>
-        <div class="hero-ctas">
-          <a href="../try/" class="btn btn-primary btn-large" rel="noopener" target="_blank">Try the team demo</a>
-          <a href="/#hosted" class="btn btn-ghost btn-large" rel="noopener" target="_blank">Ask about hosting</a>
-        </div>
-        <p class="lp-note">Working individually? <a href="/#pmo-skills" rel="noopener" target="_blank">Get the free PMO Skills</a> for your own assistant.</p>
-      </div>
-    </section>
-  </main>
-
-  {% include footer.html minimal="true" %}
-  <script src="/visits.js" defer></script>
+  <p>This page has moved. <a href="/#pmo-skills">See the AI skills</a>.</p>
 </body>
 </html>
