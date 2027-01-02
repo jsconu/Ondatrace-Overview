@@ -196,7 +196,7 @@ h1{font-size:min(11.9vw,68px)}
 .enable-intro h2{font-size:clamp(40px,4.6vw,76px);margin:18px 0 22px}
 .enable-intro p{max-width:680px;font-size:18px;color:var(--muted)}
 .enable-intro .enable-lede{font:normal clamp(24px,2.2vw,34px)/1.28 var(--serif);letter-spacing:-.015em;color:var(--ink);margin-bottom:18px}
-.enable-intro .status-label{display:inline-block;border:1px solid #a65510;color:#8a430a;border-radius:999px;padding:6px 14px;font:600 14px/1.2 Arial,sans-serif}
+.status-label{display:inline-block;border:1px solid #a65510;color:#8a430a;border-radius:999px;padding:6px 14px;font:600 14px/1.2 Arial,sans-serif}
 .org-example{border-top:1px solid var(--line);width:min(88%,1280px);margin:clamp(24px,3vw,48px) auto 0}
 .org-example .wrap{padding:clamp(36px,4vw,64px) 6% clamp(52px,5vw,90px) 0}
 .org-example .org-visuals{margin:clamp(40px,4.4vw,70px) 0 40px}
@@ -213,3 +213,8 @@ h1{font-size:min(11.9vw,68px)}
 #pmo-skills>.hub-products{padding-top:clamp(24px,3vw,52px)}
 #pmo-skills .hub-product:first-child{border-top:0}
 #pmo-title{font-size:clamp(40px,4.6vw,76px)}
+#more-skills{border-top:1px solid var(--line);padding:clamp(56px,6vw,100px) 0}
+.collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 8%}
+.collection-grid h2{font-size:clamp(34px,3.6vw,58px);margin:18px 0 20px}
+.collection-grid p:last-child{font-size:18px;color:var(--muted);max-width:480px}
+@media(max-width:760px){.collection-grid{grid-template-columns:100%}}
