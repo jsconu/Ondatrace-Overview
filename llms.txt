@@ -3,6 +3,9 @@
 
 ## Current offerings
 - [PMO Skills](https://ondatrace.com/#pmo-skills): 25 free individual skills, MIT licensed; for Claude, ChatGPT, Gemini, Copilot and other capable assistants.
+- [Process Improvement Skills](https://ondatrace.com/#process-improvement): 15 free skills for diagnosing and redesigning recurring work, MIT licensed.
+- [Customer Experience Skills](https://ondatrace.com/#cx-skills): 15 free skills for support, implementation and customer success teams, MIT licensed.
+- [Corporate Skills](https://ondatrace.com/#corporate-skills): 15 free skills for everyday office communication and decisions, MIT licensed.
 - [Delivery Agents](https://ondatrace.com/#ondatrace): team shared memory, evidence-backed risk and timeline review, decisions, coaching and industry research. AGPL-3.0; shared-folder Claude skill, self-hosted MCP, or optional paid managed MCP hosting.
 - [PMO Skills source](https://github.com/jsconu/pmo-skills)
 - [Delivery Agents source](https://github.com/jsconu/ondatrace-delivery-agents)

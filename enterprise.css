@@ -213,9 +213,14 @@ h1{font-size:min(11.9vw,68px)}
 #pmo-skills>.hub-products{padding-top:clamp(24px,3vw,52px)}
 #pmo-skills .hub-product:first-child{border-top:0}
 #pmo-title{font-size:clamp(40px,4.6vw,76px)}
-#more-skills{border-top:1px solid var(--line);padding:clamp(56px,6vw,100px) 0}
-.collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 8%}
-.collection-grid h2{font-size:clamp(34px,3.6vw,58px);margin:18px 0 20px}
-.collection-grid p:last-child{font-size:18px;color:var(--muted);max-width:480px}
-@media(max-width:760px){.collection-grid{grid-template-columns:100%}}
 .merged-note{background:#e9f4f0;border-radius:12px;padding:16px 18px}
+#more-skills .hub-product:first-child{border-top:1px solid var(--line)}
+.collection-title{font-size:clamp(34px,3.6vw,58px)!important}
+@media(min-width:761px){.jump{gap:1.2em 2.4em}}
+@media(max-width:760px){
+.jump-name{white-space:normal}
+.intro{padding-bottom:calc(57vw + 226px)}
+.fleet{bottom:200px}
+}
+.jump-for .new-badge{margin:0 .3em 0 0;top:-.08em}
+@media(min-width:761px) and (max-width:1000px){.jump{gap:12px}.jump .jump-name{white-space:normal;font-size:11px;letter-spacing:0}}
