@@ -84,6 +84,63 @@
   ];
   const cloth=[];
   const wind=Math.random()*100;
+  // Restore the original ivory fabric where the painted compass stars were.
+  // Interpolate the surrounding lit folds, keeping a little nearby cloth grain.
+  // Only the three affected pieces of animated sailcloth are touched.
+  const compassMarks={340:[414,101,19,19],265:[315,130,13,14],464:[507,132,12,13]};
+  function removeCompass(piece,left,top,mark){
+    const c=piece.getContext('2d'),w=piece.width,h=piece.height;
+    const data=c.getImageData(0,0,w,h), pixels=data.data,original=new Uint8ClampedArray(pixels);
+    const [mx,my,rx,ry]=mark.map((v,i)=>(v-(i===0?left:i===1?top:0))*3);
+    const read=(x,y,k)=>original[(Math.max(0,Math.min(h-1,Math.round(y)))*w+Math.max(0,Math.min(w-1,Math.round(x))))*4+k];
+    for(let y=Math.max(0,Math.floor(my-ry));y<Math.min(h,Math.ceil(my+ry));y++){
+      for(let x=Math.max(0,Math.floor(mx-rx));x<Math.min(w,Math.ceil(mx+rx));x++){
+        const u=(x-mx)/rx,v=(y-my)/ry,r=Math.hypot(u,v);
+        if(r>=1)continue;
+        const i=(y*w+x)*4;if(!original[i+3])continue;
+        const amount=Math.min(1,(1-r)*7);
+        const dx=rx*Math.sqrt(Math.max(0,1-v*v))+3;
+        const dy=ry*Math.sqrt(Math.max(0,1-u*u))+3;
+        const L=mx-dx,R=mx+dx,T=my-dy,B=my+dy;
+        const a=(x-L)/(R-L),b=(y-T)/(B-T);
+        const wh=read(L,y,3)*read(R,y,3),wv=read(x,T,3)*read(x,B,3);
+        if(!wh&&!wv)continue;
+        for(let k=0;k<3;k++){
+          const horizontal=read(L,y,k)*(1-a)+read(R,y,k)*a;
+          const vertical=read(x,T,k)*(1-b)+read(x,B,k)*b;
+          const base=(horizontal*wh+vertical*wv)/(wh+wv);
+          const donor=wh?L-3:x, donorY=wh?y:T-3;
+          const grain=read(donor,donorY,k)-(read(donor-1,donorY,k)+read(donor+1,donorY,k))*.5;
+          pixels[i+k]=pixels[i+k]*(1-amount)+(base+grain*.55)*amount;
+        }
+      }
+    }
+    c.putImageData(data,0,0);
+  }
+  function wovenSail(piece,left,top,index){
+    const out=document.createElement('canvas');out.width=piece.width;out.height=piece.height;
+    const c=out.getContext('2d');c.drawImage(piece,0,0);
+    const mask=document.createElement('canvas');mask.width=out.width;mask.height=out.height;
+    const ink=mask.getContext('2d');
+    // Follow the tilt of the yard and the curvature of the actual cloth.
+    ink.translate((414-left)*3,(101-top)*3);
+    ink.transform(5.1,1.04,-.38,5.0,0,0);
+    ink.translate(-12,-12);
+    ink.strokeStyle='white';ink.lineWidth=2.25;ink.lineCap='round';ink.lineJoin='round';
+    ink.stroke(insignias[index]);
+    const stamp=ink.getImageData(0,0,out.width,out.height).data;
+    const img=c.getImageData(0,0,out.width,out.height),pixels=img.data;
+    // The symbol is dyed into the fabric, not painted above it: modulate
+    // its thread color by each pixel's existing lighting, fold and grain.
+    const dye=[[.43,.26,.09],[.09,.41,.32],[.49,.17,.19],[.32,.23,.49],[.10,.29,.54]][index];
+    for(let y=0,i=0;y<out.height;y++)for(let x=0;x<out.width;x++,i+=4){
+      if(!stamp[i+3]||!pixels[i+3])continue;
+      const weave=.88+.075*Math.sin(x*2.4)+.045*Math.cos(y*2.8);
+      const opacity=stamp[i+3]/255*weave;
+      for(let k=0;k<3;k++)pixels[i+k]*=1-opacity*(1-dye[k]);
+    }
+    c.putImageData(img,0,0);return out;
+  }
   function cutFabric(brushes) {
     function cut(left,right,top,bottom,path,flag,end=top) {
       const shape=new Path2D(path);
@@ -93,6 +150,8 @@
       const c=piece.getContext('2d');
       c.scale(3,3);c.translate(-left,-top);
       c.clip(shape);c.drawImage(image,0,0,640,360);
+      if(!flag&&compassMarks[left])removeCompass(piece,left,top,compassMarks[left]);
+      const variants=!flag&&left===340?insignias.map((_,i)=>wovenSail(piece,left,top,i)):null;
       if(!flag){
         const brush=brushes[owner(left)];
         brush.save();
@@ -100,16 +159,17 @@
         brush.fill(shape);
         brush.restore();
       }
-      cloth.push({piece,left,right,top,bottom,flag,end,phase:Math.random()*6.28});
+      cloth.push({piece,variants,left,right,top,bottom,flag,end,phase:Math.random()*6.28});
     }
     for(const [l,t,r,e,b,p] of sails) cut(l,r,t,b,p,false,e);
     for(const args of pennants) cut(...args,true);
   }
-  function billow(ctx,t,w,id) {
+  function billow(ctx,t,w,id,index) {
     // Incommensurate gusts give the fleet a shared breeze without a short loop.
     const gust=.82+.18*Math.sin(.83*t+wind)+.13*Math.sin(1.91*t+wind*.3);
     const scale=w/640;
-    for(const {piece,left,right,top,bottom,flag,end,phase} of cloth){
+    for(const {piece:plain,variants,left,right,top,bottom,flag,end,phase} of cloth){
+      const piece=variants?.[index]||plain;
       if(owner(left)!==id)continue;
       const span=right-left, height=bottom-top;
       const speed=flag?4.3:2.1;
@@ -204,13 +264,6 @@
   ];
   const courses=formation.map(([x,y,z])=>
     route(x,y,[x-7,x+7,y-5,y+5,z*.98,z*1.03],[x-10,x+10,y-7,y+7,z*.93,z*.97],z));
-  function insignia(c,index){
-    // The same line-art symbol used in the hero links and skills table,
-    // painted on the ivory cloth of the main sail.
-    c.save();c.translate(386,91);c.scale(1.7,1.7);
-    c.lineWidth=2; c.strokeStyle=['#68400d','#064d4a','#763c3e','#4e426e','#174766'][index];
-    c.lineCap='round';c.lineJoin='round';c.stroke(insignias[index]);c.restore();
-  }
   function positionLink(index,pose,hide=false){
     const link=shipLinks[index]; if(!link)return;
     const {x,y,z}=pose;
@@ -315,7 +368,7 @@
       });
       cutFabric(layers.map(layer=>layer.getContext('2d')));
     }
-    function render(c,id){
+    function render(c,id,index=0){
       c.save();
       c.globalCompositeOperation='screen';
       c.globalAlpha=.46+.12*Math.sin(4.7*time+wind+id);
@@ -325,7 +378,7 @@
       c.restore();
       exhaust(c,time,id);
       c.drawImage(layers[id],0,0,640,360);
-      billow(c,time,w,id);
+      billow(c,time,w,id,index);
     }
     const poses=reduce.matches ? formation.map(([x,y,z])=>({x,y,z})) : courses.map(course=>course(time));
     function drawShip(index,pose){
@@ -333,8 +386,7 @@
       ctx.translate(pose.x,pose.y);
       ctx.scale(pose.z,pose.z);
       ctx.translate(-380,-155);
-      render(ctx,0);
-      insignia(ctx,index);
+      render(ctx,0,index);
       ctx.restore();
     }
     const f=flight.progress;
@@ -348,8 +400,7 @@
     if(f>0&&f<1){
       lead.setTransform(w/640,0,0,h/360,0,0);
       lead.clearRect(0,0,640,360);
-      render(lead,0);
-      insignia(lead,0);
+      render(lead,0,0);
       const rect=fleet.getBoundingClientRect(),unit=rect.width/640;
       const sx=rect.left+main.x*unit, sy=rect.top+scrollY+main.y*unit;
       const size=main.z*unit*(1-f)+flight.size/400*f;
