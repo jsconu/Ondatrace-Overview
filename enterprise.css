@@ -233,7 +233,13 @@ h1{font-size:min(11.9vw,68px)}
 .sk-label,.sk-rail span{color:var(--muted);font-size:14px}
 .sk-links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .sk-links a{text-decoration-color:#8fb5ae;text-decoration-thickness:1px;padding:2px 0}
-.sk-notes{display:grid;gap:18px;margin-top:30px;max-width:860px}
+.sk-notes{display:grid;gap:22px;margin-top:30px}
+.sk-notes .card-more{max-width:860px}
+.sk-explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.sk-explain .merged-note{display:flex;flex-direction:column;gap:12px;padding:24px;font-size:16px}
+.sk-explain h3{font-size:27px;line-height:1.1;letter-spacing:-.025em}
+.sk-explain span:empty{position:absolute}
+.sk-actions{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:auto;padding-top:4px;font-weight:600;font-size:15px}
 @media(min-width:1040px){
 .sk-grid{grid-template-columns:118px repeat(5,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:0;border-bottom:1px solid var(--line)}
 .sk-rail{display:grid;grid-row:4/span 5;grid-template-rows:subgrid}
