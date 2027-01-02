@@ -185,18 +185,13 @@ h1{font-size:min(11.9vw,68px)}
 .title-since{font-size:13px;margin-left:.2em}
 
 /* Skills-first homepage */
-#pmo-skills,#ai-enablement{position:relative}
+.sk-section,#org-section{position:relative}
 #pmo-skills>span[aria-hidden]{position:absolute;top:0}
 .feature p a.btn{margin-right:8px}
 .feature .card-note{font-size:14px;color:var(--muted)}
 .hub-product .skill-title{font-size:clamp(30px,2.9vw,46px);line-height:1.08}
 .hub-product .btn:after{flex:none}
-#ai-enablement{border-top:1px solid var(--line)}
-.enable-intro{padding:clamp(56px,6vw,100px) 0 clamp(20px,2vw,36px)}
-.enable-intro h2{font-size:clamp(40px,4.6vw,76px);margin:18px 0 22px}
-.enable-intro p{max-width:680px;font-size:18px;color:var(--muted)}
-.enable-intro .enable-lede{font:normal clamp(24px,2.2vw,34px)/1.28 var(--serif);letter-spacing:-.015em;color:var(--ink);margin-bottom:18px}
-.status-label{display:inline-block;border:1px solid #a65510;color:#8a430a;border-radius:999px;padding:6px 14px;font:600 14px/1.2 Arial,sans-serif}
+
 .org-example{border-top:1px solid var(--line);width:min(88%,1280px);margin:clamp(24px,3vw,48px) auto 0}
 .org-example .wrap{padding:clamp(36px,4vw,64px) 6% clamp(52px,5vw,90px) 0}
 .org-example .org-visuals{margin:clamp(40px,4.4vw,70px) 0 40px}
@@ -210,12 +205,7 @@ h1{font-size:min(11.9vw,68px)}
 .feature .btn{width:100%;margin-right:0}
 }
 .hub-product .btn-kind{text-align:left}
-#pmo-skills>.hub-products{padding-top:clamp(24px,3vw,52px)}
-#pmo-skills .hub-product:first-child{border-top:0}
-#pmo-title{font-size:clamp(40px,4.6vw,76px)}
 .merged-note{background:#e9f4f0;border-radius:12px;padding:16px 18px}
-#more-skills .hub-product:first-child{border-top:1px solid var(--line)}
-.collection-title{font-size:clamp(34px,3.6vw,58px)!important}
 @media(min-width:761px){.jump{gap:1.2em 2.4em}}
 @media(max-width:760px){
 .jump-name{white-space:normal}
@@ -224,3 +214,35 @@ h1{font-size:min(11.9vw,68px)}
 }
 .jump-for .new-badge{margin:0 .3em 0 0;top:-.08em}
 @media(min-width:761px) and (max-width:1000px){.jump{gap:12px}.jump .jump-name{white-space:normal;font-size:11px;letter-spacing:0}}
+
+/* Skill collections: columns on wide screens, cards on small ones */
+.sk-section .wrap{padding:clamp(48px,5vw,84px) 0 clamp(40px,4vw,64px)}
+#skills-title{font-size:clamp(36px,4vw,64px)}
+.sk-lede{color:var(--muted);max-width:720px;margin:16px 0 32px}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.sk-rail{display:none}
+.sk-col{border:1px solid var(--line);border-radius:14px;padding:22px 20px 8px;background:#fff}
+.sk-col h3{font-size:27px;line-height:1.1;letter-spacing:-.025em}
+.sk-tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:10px;font-size:14px;color:var(--muted)}
+.sk-tag .new-badge{margin:0;top:0;font-size:11px;letter-spacing:.06em}
+.sk-tag .title-count{display:inline;margin:0;padding:0;border:0;font-size:14px;vertical-align:baseline;white-space:normal}
+.sk-tag .title-count[hidden]{display:none}
+.sk-desc{font-size:15px;line-height:1.45;margin:12px 0 16px}
+.sk-row{display:grid;grid-template-columns:38% 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.sk-label,.sk-rail span{color:var(--muted);font-size:14px}
+.sk-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.sk-links a{text-decoration-color:#8fb5ae;text-decoration-thickness:1px;padding:2px 0}
+.sk-notes{display:grid;gap:18px;margin-top:30px;max-width:860px}
+@media(min-width:1040px){
+.sk-grid{grid-template-columns:118px repeat(5,minmax(0,1fr));grid-template-rows:repeat(8,auto);gap:0;border-bottom:1px solid var(--line)}
+.sk-rail{display:grid;grid-row:4/span 5;grid-template-rows:subgrid}
+.sk-rail span,.sk-row{border-top:1px solid var(--line);padding:13px 12px 13px 0}
+.sk-rail span{line-height:1.35;padding-top:15px}
+.sk-links{display:grid;gap:9px;justify-items:start}
+.sk-col{display:grid;grid-row:1/span 8;grid-template-rows:subgrid;border:0;border-left:1px solid var(--line);border-radius:0;padding:0;background:none;scroll-margin-top:210px}
+.sk-col h3{font-size:clamp(21px,1.85vw,28px);padding:4px 12px 0 16px}
+.sk-tag{padding:0 12px 0 16px;align-content:start}
+.sk-desc{padding:0 12px 0 16px}
+.sk-row{display:block;padding-left:16px}
+.sk-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
