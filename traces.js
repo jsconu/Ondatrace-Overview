@@ -44,6 +44,8 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   canvas.style.cssText='display:block;width:100%;height:100%';
+  // Do not flash the original compass-marked artwork while fabric is prepared.
+  fleet.style.backgroundImage='none';
   const hull = new Path2D(
     'M199 177L203 169L208 174L206 190L200 190Z M211 169L218 160L223 169L221 183L212 185Z M228 160L235 148L243 162L241 179L229 180Z M188 226L192 199 219 181 240 174 270 185 291 200 287 221 317 215 344 224 390 207 410 210 459 193 481 186 513 175 548 160 539 176 520 201 494 220 464 255 Q456 264 435 269 L234 298 232 281 221 282 208 262 196 253Z '+
     'M249 178 Q263 165 257 148 L331 164 Q325 174 331 197 Q299 180 249 178Z '+
@@ -87,7 +89,7 @@
   // Restore the original ivory fabric where the painted compass stars were.
   // Interpolate the surrounding lit folds, keeping a little nearby cloth grain.
   // Only the three affected pieces of animated sailcloth are touched.
-  const compassMarks={340:[414,101,19,19],265:[315,130,13,14],464:[507,132,12,13]};
+  const compassMarks={340:[414,101,21,21],265:[315,130,15,15],464:[507,132,15,16]};
   function removeCompass(piece,left,top,mark){
     const c=piece.getContext('2d'),w=piece.width,h=piece.height;
     const data=c.getImageData(0,0,w,h), pixels=data.data,original=new Uint8ClampedArray(pixels);
@@ -113,6 +115,26 @@
           const grain=read(donor,donorY,k)-(read(donor-1,donorY,k)+read(donor+1,donorY,k))*.5;
           pixels[i+k]=pixels[i+k]*(1-amount)+(base+grain*.55)*amount;
         }
+      }
+    }
+    // Small turquoise or dark threads at the tips can survive the feathered
+    // border. Replace them with neighboring cream-colored threads.
+    const restored=new Uint8ClampedArray(pixels);
+    for(let y=Math.max(0,Math.floor(my-ry*1.2));y<Math.min(h,Math.ceil(my+ry*1.2));y++){
+      for(let x=Math.max(0,Math.floor(mx-rx*1.2));x<Math.min(w,Math.ceil(mx+rx*1.2));x++){
+        const i=(y*w+x)*4;
+        if(!restored[i+3]||Math.hypot((x-mx)/rx,(y-my)/ry)>1.2)continue;
+        if(restored[i]>restored[i+1]*1.03&&restored[i]>restored[i+2]*1.12)continue;
+        let total=0,colors=[0,0,0];
+        for(const distance of [5,10,16,24,32])for(let a=0;a<8;a++){
+          const sx=Math.round(x+distance*Math.cos(a*Math.PI/4)),sy=Math.round(y+distance*Math.sin(a*Math.PI/4));
+          if(sx<0||sy<0||sx>=w||sy>=h)continue;
+          const j=(sy*w+sx)*4;
+          if(restored[j+3]<240||restored[j]<=restored[j+1]*1.05||restored[j+1]<=restored[j+2]*1.08)continue;
+          const weight=1/(distance*distance);total+=weight;
+          for(let k=0;k<3;k++)colors[k]+=restored[j+k]*weight;
+        }
+        if(total)for(let k=0;k<3;k++)pixels[i+k]=colors[k]/total;
       }
     }
     c.putImageData(data,0,0);
@@ -448,7 +470,7 @@
     if(flight.progress>0&&flight.progress<1)draw(0);
     else flagship.style.display='none';
   }};
-  image.onerror=()=>{flight.redraw=null;flight.schedule()};
+  image.onerror=()=>{fleet.style.backgroundImage='';flight.redraw=null;flight.schedule()};
   image.src='img/space-fleet.webp';
   new ResizeObserver(update).observe(fleet);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(fleet);
