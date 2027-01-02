@@ -21,17 +21,17 @@
     "marketplaceInstalls": 0
   },
   "process": {
-    "count": 0,
+    "count": 2,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 0,
+    "githubDownloads": 2,
     "marketplaceInstalls": 0
   },
   "cx": {
-    "count": 0,
+    "count": 2,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 0,
+    "githubDownloads": 2,
     "marketplaceInstalls": 0
   },
   "corporate": {
