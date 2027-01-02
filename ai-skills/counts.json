@@ -21,38 +21,38 @@
     "marketplaceInstalls": 0
   },
   "process": {
-    "count": 2,
+    "count": 5,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 2,
+    "githubDownloads": 5,
     "marketplaceInstalls": 0
   },
   "cx": {
-    "count": 2,
+    "count": 4,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 2,
+    "githubDownloads": 4,
     "marketplaceInstalls": 0
   },
   "corporate": {
-    "count": 2,
+    "count": 4,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 2,
+    "githubDownloads": 4,
     "marketplaceInstalls": 0
   },
   "ai": {
-    "count": 2,
+    "count": 4,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 2,
+    "githubDownloads": 4,
     "marketplaceInstalls": 0
   },
   "all": {
-    "count": 2,
+    "count": 4,
     "label": "downloads",
     "agensiUses": null,
-    "githubDownloads": 2,
+    "githubDownloads": 4,
     "marketplaceInstalls": 0
   }
 }
