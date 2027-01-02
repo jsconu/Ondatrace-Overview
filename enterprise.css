@@ -206,6 +206,7 @@ h1{font-size:min(11.9vw,68px)}
 }
 .hub-product .btn-kind{text-align:left}
 .merged-note{background:#e9f4f0;border-radius:12px;padding:16px 18px}
+.all-skills{max-width:860px;margin:0 0 32px}.all-skills .new-badge{margin:0 4px 0 0}
 @media(min-width:761px){.jump{gap:1.2em 2.4em}}
 @media(max-width:760px){
 .jump-name{white-space:normal}
