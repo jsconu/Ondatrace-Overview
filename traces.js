@@ -37,7 +37,7 @@
   if (!fleet) return;
   const shipLinks = [...document.querySelectorAll('.fleet-link')];
   const fleetNav = document.querySelector('.fleet-links');
-  const insignias = shipLinks.map(link => new Path2D(document.querySelector('#icon-'+link.dataset.area+' path').getAttribute('d')));
+  const shipNames = shipLinks.map(link => link.getAttribute('aria-label').replace(/^Explore /,''));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const image = new Image();
   const canvas = document.createElement('canvas');
@@ -139,30 +139,6 @@
     }
     c.putImageData(data,0,0);
   }
-  function wovenSail(piece,left,top,index){
-    const out=document.createElement('canvas');out.width=piece.width;out.height=piece.height;
-    const c=out.getContext('2d');c.drawImage(piece,0,0);
-    const mask=document.createElement('canvas');mask.width=out.width;mask.height=out.height;
-    const ink=mask.getContext('2d');
-    // Follow the tilt of the yard and the curvature of the actual cloth.
-    ink.translate((414-left)*3,(101-top)*3);
-    ink.transform(5.1,1.04,-.38,5.0,0,0);
-    ink.translate(-12,-12);
-    ink.strokeStyle='white';ink.lineWidth=2.25;ink.lineCap='round';ink.lineJoin='round';
-    ink.stroke(insignias[index]);
-    const stamp=ink.getImageData(0,0,out.width,out.height).data;
-    const img=c.getImageData(0,0,out.width,out.height),pixels=img.data;
-    // The symbol is dyed into the fabric, not painted above it: modulate
-    // its thread color by each pixel's existing lighting, fold and grain.
-    const dye=[[.43,.26,.09],[.09,.41,.32],[.49,.17,.19],[.32,.23,.49],[.10,.29,.54]][index];
-    for(let y=0,i=0;y<out.height;y++)for(let x=0;x<out.width;x++,i+=4){
-      if(!stamp[i+3]||!pixels[i+3])continue;
-      const weave=.88+.075*Math.sin(x*2.4)+.045*Math.cos(y*2.8);
-      const opacity=stamp[i+3]/255*weave;
-      for(let k=0;k<3;k++)pixels[i+k]*=1-opacity*(1-dye[k]);
-    }
-    c.putImageData(img,0,0);return out;
-  }
   function cutFabric(brushes) {
     function cut(left,right,top,bottom,path,flag,end=top) {
       const shape=new Path2D(path);
@@ -173,7 +149,6 @@
       c.scale(3,3);c.translate(-left,-top);
       c.clip(shape);c.drawImage(image,0,0,640,360);
       if(!flag&&compassMarks[left])removeCompass(piece,left,top,compassMarks[left]);
-      const variants=!flag&&left===340?insignias.map((_,i)=>wovenSail(piece,left,top,i)):null;
       if(!flag){
         const brush=brushes[owner(left)];
         brush.save();
@@ -181,17 +156,16 @@
         brush.fill(shape);
         brush.restore();
       }
-      cloth.push({piece,variants,left,right,top,bottom,flag,end,phase:Math.random()*6.28});
+      cloth.push({piece,left,right,top,bottom,flag,end,phase:Math.random()*6.28});
     }
     for(const [l,t,r,e,b,p] of sails) cut(l,r,t,b,p,false,e);
     for(const args of pennants) cut(...args,true);
   }
-  function billow(ctx,t,w,id,index) {
+  function billow(ctx,t,w,id) {
     // Incommensurate gusts give the fleet a shared breeze without a short loop.
     const gust=.82+.18*Math.sin(.83*t+wind)+.13*Math.sin(1.91*t+wind*.3);
     const scale=w/640;
-    for(const {piece:plain,variants,left,right,top,bottom,flag,end,phase} of cloth){
-      const piece=variants?.[index]||plain;
+    for(const {piece,left,right,top,bottom,flag,end,phase} of cloth){
       if(owner(left)!==id)continue;
       const span=right-left, height=bottom-top;
       const speed=flag?4.3:2.1;
@@ -286,6 +260,99 @@
   ];
   const courses=formation.map(([x,y,z])=>
     route(x,y,[x-7,x+7,y-5,y+5,z*.98,z*1.03],[x-10,x+10,y-7,y+7,z*.93,z*.97],z));
+  // Each hull carries its name in a brass-edged wooden nameboard, aligned
+  // to the rise of the original hull. Lettering stays readable at fleet scale.
+  function drawShipName(c,index){
+    c.save();c.translate(352,250);c.rotate(-.157);
+    c.font='bold 13px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
+    const name=shipNames[index],width=Math.min(174,c.measureText(name).width+16);
+    const plate=new Path2D();
+    plate.moveTo(-width/2+4,-9);plate.lineTo(width/2-4,-9);
+    plate.lineTo(width/2,-5);plate.lineTo(width/2,5);plate.lineTo(width/2-4,9);
+    plate.lineTo(-width/2+4,9);plate.lineTo(-width/2,5);plate.lineTo(-width/2,-5);plate.closePath();
+    const wood=c.createLinearGradient(0,-9,0,9);
+    wood.addColorStop(0,'#29403a');wood.addColorStop(.48,'#152c2b');wood.addColorStop(1,'#0b1718');
+    c.fillStyle=wood;c.shadowColor='#090b09';c.shadowBlur=1.8;c.shadowOffsetY=1;c.fill(plate);
+    c.shadowBlur=0;c.shadowOffsetY=0;c.lineWidth=.9;c.strokeStyle='#b68b4e';c.stroke(plate);
+    c.fillStyle='#e9d6a7';c.fillText(name,0,.6,width-11);
+    c.restore();
+  }
+
+  // A small, diverse crew in period-inspired work clothes: individual
+  // complexions, hair styles, jackets and hair coverings are varied by ship.
+  // Figures are drawn in the artwork's coordinate system and move with it.
+  const crewStyles=[
+    {skin:'#b8794f',hair:'#241f1c',coat:'#467e73',pants:'#342c24',style:'braid'},
+    {skin:'#744a38',hair:'#211c18',coat:'#b4844f',pants:'#303a38',style:'short'},
+    {skin:'#e4b58a',hair:'#6a3825',coat:'#875c65',pants:'#26383b',style:'bun'},
+    {skin:'#c79765',hair:'#2c2421',coat:'#9e916b',pants:'#394545',style:'wrap'},
+    {skin:'#9c6346',hair:'#322521',coat:'#506a99',pants:'#252a2b',style:'short'},
+    {skin:'#efc6a1',hair:'#a87547',coat:'#46716d',pants:'#5a4032',style:'long'},
+    {skin:'#593b2c',hair:'#22201c',coat:'#9b6453',pants:'#2f3938',style:'bun'},
+    {skin:'#d6a176',hair:'#332921',coat:'#81835d',pants:'#3e3227',style:'short'}
+  ];
+  function sailor(c,x,y,size,style,phase,task,direction=1){
+    c.save();c.translate(x,y);c.scale(size*direction,size);
+    const step=Math.sin(phase), lean=task==='climb'?.45:task==='haul'?.7*Math.sin(phase):.2*step;
+    const stroke=(color,width,points)=>{
+      c.beginPath();c.moveTo(points[0][0],points[0][1]);
+      for(let j=1;j<points.length;j++)c.lineTo(points[j][0],points[j][1]);
+      c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke();
+    };
+    const leg=task==='walk'?step*1.5:task==='climb'?step*.9:.25*step;
+    // Boots and articulated legs.
+    stroke('#171d1c',1.65,[[-.85,-4.5],[-1.1-leg,-2.4],[-1.05-leg,0],[-.1-leg,0]]);
+    stroke(style.pants,1.12,[[-.85,-4.5],[-1.1-leg,-2.4],[-1.05-leg,-.45]]);
+    stroke('#151c1a',1.65,[[.85,-4.5],[1.1+leg,-2.6],[1.2+leg,task==='climb'?-1.2:0],[2+leg,task==='climb'?-1.2:0]]);
+    stroke(style.pants,1.12,[[.85,-4.5],[1.1+leg,-2.6],[1.2+leg,-.55]]);
+    // Jacket, shaded hem and warm highlights from cabin lanterns.
+    c.beginPath();c.moveTo(-1.5+lean,-8.7);c.quadraticCurveTo(0+lean,-9.4,1.6+lean,-8.7);
+    c.lineTo(1.3,-4.7);c.lineTo(-1.2,-4.7);c.closePath();
+    c.fillStyle=style.coat;c.fill();c.lineWidth=.35;c.strokeStyle='#212822';c.stroke();
+    stroke('#e0ba7955',.43,[[lean-1.05,-8.25],[-.8,-5.3]]);
+    stroke('#25241f',.45,[[-1.08,-5],[1.15,-5]]);
+    // Arms alternate between walking, pulling ropes and climbing.
+    let handL=[-2.0,-5.6+step*.85],handR=[2.0,-5.6-step*.85];
+    if(task==='haul'){handL=[2.9,-7.9+step*.9];handR=[3.4,-6.9+step*.6]}
+    if(task==='climb'){handL=[-1.9,-11.3+step*1.35];handR=[2.0,-11.3-step*1.35]}
+    for(const [sign,hand] of [[-1,handL],[1,handR]]){
+      stroke('#222a24',1.35,[[lean+sign*1.28,-8.15],[sign*1.95,(hand[1]-8.15)*.5],hand]);
+      stroke(style.coat,.93,[[lean+sign*1.28,-8.15],[sign*1.95,(hand[1]-8.15)*.5],hand]);
+      c.beginPath();c.arc(hand[0],hand[1],.53,0,Math.PI*2);c.fillStyle=style.skin;c.fill();
+    }
+    // Face and individual hair silhouettes.
+    if(style.style==='long'||style.style==='braid'){
+      stroke(style.hair,1.35,[[lean-1,-11],[lean-1.6,-9.4],[lean-1.2,-7.9]]);
+      if(style.style==='long')stroke(style.hair,1.3,[[lean+.95,-10.8],[lean+1.5,-9],[lean+1.25,-8]]);
+    }
+    c.fillStyle=style.skin;c.beginPath();c.ellipse(lean,-10.5,1.23,1.48,.1,0,Math.PI*2);c.fill();
+    c.beginPath();c.ellipse(lean-.06,-11.1,1.3,.85,0,Math.PI,2*Math.PI);
+    c.fillStyle=style.style==='wrap'?'#c3aa78':style.hair;c.fill();
+    if(style.style==='bun'){c.beginPath();c.arc(lean-.95,-11.7,.57,0,Math.PI*2);c.fill()}
+    if(style.style==='wrap')stroke('#c3aa78',.55,[[lean-1,-11.04],[lean+1,-10.98]]);
+    c.fillStyle='#261f1b';c.fillRect(lean+.47,-10.62,.29,.29);
+    c.restore();
+  }
+  function drawCrew(c,t,index){
+    const person=i=>crewStyles[(i+index*3)%crewStyles.length];
+    const q=t+index*1.73;
+    // Pairs of deckhands move and haul along the rail in independent cycles.
+    sailor(c,288+8*Math.sin(q*.55),216,1.04,person(0),q*3,'walk',Math.cos(q*.55)>0?1:-1);
+    sailor(c,330+5*Math.sin(q*.38+2),218,.97,person(1),q*2.6+1,'haul',1);
+    sailor(c,419+7*Math.sin(q*.48+1),202,.92,person(2),q*3.2,'walk',Math.cos(q*.48+1)>0?1:-1);
+    sailor(c,461,187,.87,person(3),q*2.1,'haul',-1);
+    // A climber alternates reaches along the main shrouds.
+    const climb=.49+.30*Math.sin(q*.32);
+    sailor(c,345+34*climb,216-79*climb,.88,person(4),q*3.0,'climb',1);
+    // The cabin crew periodically rise into the warm window light.
+    for(const [j,x,y] of [[0,216,192],[1,231,192],[2,246,210]]){
+      const pop=.5+.5*Math.sin(q*(.55+j*.09)+j*2.5);
+      if(pop<.25)continue;
+      c.save();c.beginPath();c.roundRect(x-2.2,y-6.3,4.4,7.5,.7);c.clip();
+      sailor(c,x,y+7-5*pop,.69,person(5+j),q*1.7+j,'rest',1);
+      c.restore();
+    }
+  }
   function positionLink(index,pose,hide=false){
     const link=shipLinks[index]; if(!link)return;
     const {x,y,z}=pose;
@@ -400,7 +467,8 @@
       c.restore();
       exhaust(c,time,id);
       c.drawImage(layers[id],0,0,640,360);
-      billow(c,time,w,id,index);
+      billow(c,time,w,id);
+      if(id===0){drawCrew(c,time,index);drawShipName(c,index);}
     }
     const poses=reduce.matches ? formation.map(([x,y,z])=>({x,y,z})) : courses.map(course=>course(time));
     function drawShip(index,pose){
