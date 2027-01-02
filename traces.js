@@ -44,7 +44,7 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   canvas.style.cssText='display:block;width:100%;height:100%';
-  // Do not flash the original compass-marked artwork while fabric is prepared.
+  // Do not flash the original three-ship artwork while the fleet is prepared.
   fleet.style.backgroundImage='none';
   const hull = new Path2D(
     'M199 177L203 169L208 174L206 190L200 190Z M211 169L218 160L223 169L221 183L212 185Z M228 160L235 148L243 162L241 179L229 180Z M188 226L192 199 219 181 240 174 270 185 291 200 287 221 317 215 344 224 390 207 410 210 459 193 481 186 513 175 548 160 539 176 520 201 494 220 464 255 Q456 264 435 269 L234 298 232 281 221 282 208 262 196 253Z '+
@@ -86,59 +86,6 @@
   ];
   const cloth=[];
   const wind=Math.random()*100;
-  // Restore the original ivory fabric where the painted compass stars were.
-  // Interpolate the surrounding lit folds, keeping a little nearby cloth grain.
-  // Only the three affected pieces of animated sailcloth are touched.
-  const compassMarks={340:[414,101,21,21],265:[315,130,15,15],464:[507,132,15,16]};
-  function removeCompass(piece,left,top,mark){
-    const c=piece.getContext('2d'),w=piece.width,h=piece.height;
-    const data=c.getImageData(0,0,w,h), pixels=data.data,original=new Uint8ClampedArray(pixels);
-    const [mx,my,rx,ry]=mark.map((v,i)=>(v-(i===0?left:i===1?top:0))*3);
-    const read=(x,y,k)=>original[(Math.max(0,Math.min(h-1,Math.round(y)))*w+Math.max(0,Math.min(w-1,Math.round(x))))*4+k];
-    for(let y=Math.max(0,Math.floor(my-ry));y<Math.min(h,Math.ceil(my+ry));y++){
-      for(let x=Math.max(0,Math.floor(mx-rx));x<Math.min(w,Math.ceil(mx+rx));x++){
-        const u=(x-mx)/rx,v=(y-my)/ry,r=Math.hypot(u,v);
-        if(r>=1)continue;
-        const i=(y*w+x)*4;if(!original[i+3])continue;
-        const amount=Math.min(1,(1-r)*7);
-        const dx=rx*Math.sqrt(Math.max(0,1-v*v))+3;
-        const dy=ry*Math.sqrt(Math.max(0,1-u*u))+3;
-        const L=mx-dx,R=mx+dx,T=my-dy,B=my+dy;
-        const a=(x-L)/(R-L),b=(y-T)/(B-T);
-        const wh=read(L,y,3)*read(R,y,3),wv=read(x,T,3)*read(x,B,3);
-        if(!wh&&!wv)continue;
-        for(let k=0;k<3;k++){
-          const horizontal=read(L,y,k)*(1-a)+read(R,y,k)*a;
-          const vertical=read(x,T,k)*(1-b)+read(x,B,k)*b;
-          const base=(horizontal*wh+vertical*wv)/(wh+wv);
-          const donor=wh?L-3:x, donorY=wh?y:T-3;
-          const grain=read(donor,donorY,k)-(read(donor-1,donorY,k)+read(donor+1,donorY,k))*.5;
-          pixels[i+k]=pixels[i+k]*(1-amount)+(base+grain*.55)*amount;
-        }
-      }
-    }
-    // Small turquoise or dark threads at the tips can survive the feathered
-    // border. Replace them with neighboring cream-colored threads.
-    const restored=new Uint8ClampedArray(pixels);
-    for(let y=Math.max(0,Math.floor(my-ry*1.2));y<Math.min(h,Math.ceil(my+ry*1.2));y++){
-      for(let x=Math.max(0,Math.floor(mx-rx*1.2));x<Math.min(w,Math.ceil(mx+rx*1.2));x++){
-        const i=(y*w+x)*4;
-        if(!restored[i+3]||Math.hypot((x-mx)/rx,(y-my)/ry)>1.2)continue;
-        if(restored[i]>restored[i+1]*1.03&&restored[i]>restored[i+2]*1.12)continue;
-        let total=0,colors=[0,0,0];
-        for(const distance of [5,10,16,24,32])for(let a=0;a<8;a++){
-          const sx=Math.round(x+distance*Math.cos(a*Math.PI/4)),sy=Math.round(y+distance*Math.sin(a*Math.PI/4));
-          if(sx<0||sy<0||sx>=w||sy>=h)continue;
-          const j=(sy*w+sx)*4;
-          if(restored[j+3]<240||restored[j]<=restored[j+1]*1.05||restored[j+1]<=restored[j+2]*1.08)continue;
-          const weight=1/(distance*distance);total+=weight;
-          for(let k=0;k<3;k++)colors[k]+=restored[j+k]*weight;
-        }
-        if(total)for(let k=0;k<3;k++)pixels[i+k]=colors[k]/total;
-      }
-    }
-    c.putImageData(data,0,0);
-  }
   function cutFabric(brushes) {
     function cut(left,right,top,bottom,path,flag,end=top) {
       const shape=new Path2D(path);
@@ -148,7 +95,6 @@
       const c=piece.getContext('2d');
       c.scale(3,3);c.translate(-left,-top);
       c.clip(shape);c.drawImage(image,0,0,640,360);
-      if(!flag&&compassMarks[left])removeCompass(piece,left,top,compassMarks[left]);
       if(!flag){
         const brush=brushes[owner(left)];
         brush.save();
@@ -260,22 +206,39 @@
   ];
   const courses=formation.map(([x,y,z])=>
     route(x,y,[x-7,x+7,y-5,y+5,z*.98,z*1.03],[x-10,x+10,y-7,y+7,z*.93,z*.97],z));
-  // Each hull carries its name in a brass-edged wooden nameboard, aligned
-  // to the rise of the original hull. Lettering stays readable at fleet scale.
+  // Letter the names directly onto the planking, without a backing panel.
+  // Rasterize ink once at artwork resolution, allowing the original wood
+  // grain, highlights, and shadows to affect the hand-painted lettering.
+  const namePaint=[];
+  function makeNamePaint(index){
+    const left=257,top=221,width=198,height=59,scale=3;
+    const source=document.createElement('canvas');
+    source.width=width*scale;source.height=height*scale;
+    const surface=source.getContext('2d');
+    surface.scale(scale,scale);surface.translate(-left,-top);
+    surface.drawImage(image,0,0,640,360);
+    const wood=surface.getImageData(0,0,source.width,source.height).data;
+    const mask=document.createElement('canvas');mask.width=source.width;mask.height=source.height;
+    const pen=mask.getContext('2d');
+    pen.scale(scale,scale);pen.translate(352-left,250-top);pen.rotate(-.157);pen.transform(1,0,-.10,1,0,0);
+    const name=shipNames[index].toUpperCase();
+    pen.font='bold 14px Georgia, serif';pen.textBaseline='middle';pen.textAlign='center';
+    pen.fillStyle='white';pen.fillText(name,0,0,174);
+    const ink=pen.getImageData(0,0,mask.width,mask.height),pixels=ink.data;
+    for(let y=0,i=0;y<mask.height;y++)for(let x=0;x<mask.width;x++,i+=4){
+      if(!pixels[i+3])continue;
+      const lum=(wood[i]*.2126+wood[i+1]*.7152+wood[i+2]*.0722)/255;
+      const grain=.91+.055*Math.sin(x*1.8+y*.13)+.035*Math.cos(y*2.4);
+      const light=.74+.30*lum;
+      pixels[i]=245*light;pixels[i+1]=224*light;pixels[i+2]=176*light;
+      pixels[i+3]*=grain*.96;
+    }
+    pen.putImageData(ink,0,0);
+    return {mask,left,top,width,height};
+  }
   function drawShipName(c,index){
-    c.save();c.translate(352,250);c.rotate(-.157);
-    c.font='bold 13px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
-    const name=shipNames[index],width=Math.min(174,c.measureText(name).width+16);
-    const plate=new Path2D();
-    plate.moveTo(-width/2+4,-9);plate.lineTo(width/2-4,-9);
-    plate.lineTo(width/2,-5);plate.lineTo(width/2,5);plate.lineTo(width/2-4,9);
-    plate.lineTo(-width/2+4,9);plate.lineTo(-width/2,5);plate.lineTo(-width/2,-5);plate.closePath();
-    const wood=c.createLinearGradient(0,-9,0,9);
-    wood.addColorStop(0,'#29403a');wood.addColorStop(.48,'#152c2b');wood.addColorStop(1,'#0b1718');
-    c.fillStyle=wood;c.shadowColor='#090b09';c.shadowBlur=1.8;c.shadowOffsetY=1;c.fill(plate);
-    c.shadowBlur=0;c.shadowOffsetY=0;c.lineWidth=.9;c.strokeStyle='#b68b4e';c.stroke(plate);
-    c.fillStyle='#e9d6a7';c.fillText(name,0,.6,width-11);
-    c.restore();
+    const paint=namePaint[index]||(namePaint[index]=makeNamePaint(index));
+    c.drawImage(paint.mask,paint.left,paint.top,paint.width,paint.height);
   }
 
   // A small, diverse crew in period-inspired work clothes: individual
