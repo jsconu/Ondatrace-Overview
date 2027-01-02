@@ -19,5 +19,40 @@
     "agensiUses": null,
     "githubDownloads": 9,
     "marketplaceInstalls": 0
+  },
+  "process": {
+    "count": 0,
+    "label": "downloads",
+    "agensiUses": null,
+    "githubDownloads": 0,
+    "marketplaceInstalls": 0
+  },
+  "cx": {
+    "count": 0,
+    "label": "downloads",
+    "agensiUses": null,
+    "githubDownloads": 0,
+    "marketplaceInstalls": 0
+  },
+  "corporate": {
+    "count": 0,
+    "label": "downloads",
+    "agensiUses": null,
+    "githubDownloads": 0,
+    "marketplaceInstalls": 0
+  },
+  "ai": {
+    "count": 0,
+    "label": "downloads",
+    "agensiUses": null,
+    "githubDownloads": 0,
+    "marketplaceInstalls": 0
+  },
+  "all": {
+    "count": 0,
+    "label": "downloads",
+    "agensiUses": null,
+    "githubDownloads": 0,
+    "marketplaceInstalls": 0
   }
 }
