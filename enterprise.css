@@ -218,8 +218,7 @@ h1{font-size:min(11.9vw,68px)}
 
 /* Skill collections: columns on wide screens, cards on small ones */
 .sk-section .wrap{padding:clamp(48px,5vw,84px) 0 clamp(40px,4vw,64px)}
-#skills-title{font-size:clamp(36px,4vw,64px)}
-.sk-lede{color:var(--muted);max-width:720px;margin:16px 0 32px}
+#skills-title{font-size:clamp(36px,4vw,64px);margin-bottom:28px}
 .sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
 .sk-rail{display:none}
 .sk-col{border:1px solid var(--line);border-radius:14px;padding:22px 20px 8px;background:#fff}
